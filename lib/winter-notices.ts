@@ -23,7 +23,7 @@ export function getExamWinterCover(localeInput: string): Pick<PopupEvent, "poste
     posterOverlay: {
       placement: "top", tone: "ink",
       kicker: "EXAM SEASON SPECIAL",
-      titleLines: locale === "ko" ? ["수고한 너를 위한,", "선샤인 수능 Event"] : ["SUNSHINE", exam.title[locale]],
+      titleLines: locale === "ko" ? ["수고한 너를 위한", "선샤인 수능 Event"] : ["SUNSHINE", exam.title[locale]],
       sub: exam.subtitle[locale],
     },
   };
