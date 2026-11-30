@@ -45,6 +45,7 @@ test("Exam popup, board and admin seed match the new source and all four exclusi
 test("The new photo-only exam update is guarded and never resets event content", () => {
   const patch = buildExamPosterUpdate({ ...seed, photoUrl: "/events/exam-special-2026-v4.webp" }, seed);
   assert.deepEqual(patch, { photoUrl: EXAM_WINTER_POSTER });
+  assert.deepEqual(buildExamPosterUpdate({ ...seed, photoUrl: "/events/exam-celebration-film-2026-v1.webp" }, seed), patch);
   assert.deepEqual(buildExamPosterUpdate({ ...seed, ...patch }, seed), patch);
   assert.throws(() => buildExamPosterUpdate({ ...seed, photoUrl: "/uploads/custom.webp" }, seed), /customized/);
   assert.throws(() => buildExamPosterUpdate(seed, { ...seed, slug: "other" }), /Unexpected/);
@@ -72,6 +73,16 @@ test("December calendar contains all 31 days with the five correct closures", ()
     assert.equal(copy.weekdaysShort.length, 7);
     if (locale !== "ko") assert.doesNotMatch(JSON.stringify(copy), /[가-힣]/);
   }
+});
+
+test("The calendar hides native scrollbars without clipping content on short screens", () => {
+  const source = readFileSync(new URL("../components/NoticeEventPopup.tsx", import.meta.url), "utf8");
+  const content = source.split("data-notice-content")[1].split(">", 1)[0];
+  assert.match(content, /variant === "december"/);
+  assert.ok(content.includes("[scrollbar-width:none]"));
+  assert.ok(content.includes("[&::-webkit-scrollbar]:hidden"));
+  assert.match(content, /overflow-y-auto/);
+  assert.doesNotMatch(content, /overflow-hidden/);
 });
 
 test("The time-limited notice is visible on November 30 but expires at Korean midnight on January 1", () => {

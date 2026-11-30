@@ -9,7 +9,7 @@ import { EventPriceSheet } from "@/components/EventPriceTables";
 import { POPUP_EVENTS } from "@/lib/event-popup";
 import { DecemberHoursDetail } from "@/components/DecemberHoursDetail";
 import { getDecemberEvent } from "@/lib/december-event";
-import { getExamWinterCover } from "@/lib/winter-notices";
+import { EXAM_POSTER_QUALITY, getExamWinterCover } from "@/lib/winter-notices";
 import { useLocale } from "next-intl";
 
 /** 게시판 항목 ↔ 팝업 이벤트 — 가격표를 팝업과 같은 데이터로 그린다 */
@@ -185,6 +185,7 @@ export function EventsBoard({
                             width={img.width ?? 1024}
                             height={img.height ?? 1536}
                             sizes="(min-width: 768px) 672px, 100vw"
+                            quality={e.slug === "exam-2026" ? EXAM_POSTER_QUALITY : undefined}
                             className="h-auto w-full max-w-2xl"
                           />
                           {e.slug === "exam-2026" && (

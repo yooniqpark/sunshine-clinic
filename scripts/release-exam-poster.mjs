@@ -5,10 +5,10 @@ import path from "node:path";
 
 /** Photo-only update: do not reset custom copy, discounts, dates or visibility. */
 export function buildExamPosterUpdate(current, source) {
-  if (source.slug !== "managed-exam-special" || source.photoUrl !== "/events/exam-celebration-film-2026-v1.webp") {
+  if (source.slug !== "managed-exam-special" || source.photoUrl !== "/events/exam-celebration-sharp-2026-v2.webp") {
     throw new Error("Unexpected approved exam poster.");
   }
-  if (!["/events/exam-special-2026-v4.webp", source.photoUrl].includes(current.photoUrl)) {
+  if (!["/events/exam-special-2026-v4.webp", "/events/exam-celebration-film-2026-v1.webp", source.photoUrl].includes(current.photoUrl)) {
     throw new Error("Exam photo was customized; review before replacing it.");
   }
   return { photoUrl: source.photoUrl };

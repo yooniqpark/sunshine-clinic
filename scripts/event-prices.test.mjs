@@ -13,10 +13,13 @@ import {formatPrice} from '../lib/event-popup-i18n.ts';
 // TSX loads app components through CJS in this repository. Match its provider
 // resolution so ESM/CJS exports do not create two separate intl contexts.
 const {NextIntlClientProvider}=createRequire(import.meta.url)('next-intl');
+const {ImageConfigContext}=createRequire(import.meta.url)('next/dist/shared/lib/image-config-context.shared-runtime');
+const {imageConfigDefault}=createRequire(import.meta.url)('next/dist/shared/lib/image-config');
 
 function renderPrice(locale, component) {
-  return renderToStaticMarkup(createElement(NextIntlClientProvider,
-    {locale,messages:{},timeZone:'Asia/Seoul'},component));
+  return renderToStaticMarkup(createElement(ImageConfigContext.Provider,
+    {value:{...imageConfigDefault,qualities:[75,95]}},
+    createElement(NextIntlClientProvider,{locale,messages:{},timeZone:'Asia/Seoul'},component)));
 }
 
 test('every locale keeps its event cover beside the localized price sheet', () => {
@@ -41,6 +44,19 @@ test('mobile event popups start on the photo for every locale and reset it on ta
   assert.match(poster, /showPrice \? "hidden lg:block" : "flex lg:block"/);
   assert.match(price, /showPrice \? "flex" : "hidden lg:flex"/);
   assert.doesNotMatch(source, /locale\s*[!=]==?\s*["']ko["']/);
+});
+
+test('only the restored exam cover requests the high-quality image variant', () => {
+  assert.match(readFileSync(new URL('../next.config.ts',import.meta.url),'utf8'), /qualities:\s*\[75,\s*95\]/);
+  for (const locale of ['ko','en','ja','zh']) {
+    const messages=JSON.parse(readFileSync(new URL(`../messages/${locale}.json`,import.meta.url),'utf8'));
+    for (const slug of ['exam-2026','november-2026']) {
+      const item=messages.v2.events.items.find(event=>event.slug===slug);
+      const html=renderPrice(locale,createElement(EventsBoard,{items:[item],openTag:item.tag}));
+      assert.ok(html.includes(slug==='exam-2026'?'q=95':'q=75'));
+      if (slug==='exam-2026') assert.ok(html.includes('exam-celebration-sharp-2026-v2.webp'));
+    }
+  }
 });
 
 test('original-price strike applies only to numeric text, never the currency unit or parent', () => {
