@@ -289,7 +289,7 @@ export function EventTabsPopup({
               </div>
 
               <p
-                className="mt-3 rounded-xl px-4 py-2.5 text-[10px] leading-relaxed lg:mt-4 lg:text-[11px]"
+                className="mt-3 whitespace-pre-line rounded-xl px-4 py-2.5 text-[10px] leading-relaxed lg:mt-4 lg:text-[11px]"
                 style={{ background: t.noteBg, color: t.noteText }}
               >
                 {ev.closingCopy}
@@ -313,7 +313,7 @@ export function EventTabsPopup({
                     type="button"
                     onClick={() => setCatIdx(i)}
                     aria-current={on ? "true" : undefined}
-                    className="px-1 pb-[7px] pt-2 text-center transition lg:px-1.5 lg:pb-[9px] lg:pt-2.5"
+                    className="min-w-0 px-1 pb-[7px] pt-2 text-center transition lg:px-1.5 lg:pb-[9px] lg:pt-2.5"
                     style={{
                       background: on ? t.catOnBg : t.catBg,
                       color: on ? t.catOnText : t.catText,
@@ -322,7 +322,7 @@ export function EventTabsPopup({
                     <span className="block text-[8px] font-bold tracking-[0.14em] lg:text-[9px]">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="mt-0.5 block break-keep text-[10px] font-bold leading-tight lg:text-xs">
+                    <span className={`mt-0.5 block text-[10px] font-bold leading-tight lg:text-xs ${ev.categories.length > 3 ? "break-words" : "break-keep"}`}>
                       {c.name}
                     </span>
                   </button>
