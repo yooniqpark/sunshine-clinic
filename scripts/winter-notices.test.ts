@@ -20,6 +20,7 @@ test("Exam popup, board and admin seed match the new source and all four exclusi
   assert.equal(event.poster, EXAM_WINTER_POSTER);
   assert.equal(event.posterFit, "cover");
   assert.ok(event.posterOverlay);
+  assert.deepEqual(event.posterOverlay.titleLines, ["수고한 너를 위한", "선샤인 수능 Event"]);
   assert.deepEqual(event.categories[0].rows.map(row => row.event), ["10%", "20%"]);
   assert.equal(event.closingCopy, EXAM_WINTER_EXCLUSIONS);
   assert.equal(seed.body, EXAM_WINTER_EXCLUSIONS);
