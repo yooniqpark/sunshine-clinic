@@ -7,6 +7,9 @@ import { useState } from "react";
 import { ArrowUpRightIcon } from "@/components/icons";
 import { EventPriceSheet } from "@/components/EventPriceTables";
 import { POPUP_EVENTS } from "@/lib/event-popup";
+import { DecemberHoursDetail } from "@/components/DecemberHoursDetail";
+import { getDecemberEvent } from "@/lib/december-event";
+import { useLocale } from "next-intl";
 
 /** 게시판 항목 ↔ 팝업 이벤트 — 가격표를 팝업과 같은 데이터로 그린다 */
 const PRICE_SHEET_BY_SLUG: Record<string, string> = {
@@ -38,6 +41,7 @@ export function EventsBoard({
   openTag: string;
 }) {
   const contact = useClinicContact();
+  const locale = useLocale();
   const [openSlug, setOpenSlug] = useState<string | null>(items[0]?.slug ?? null);
 
   if (items.length === 0) {
@@ -53,7 +57,7 @@ export function EventsBoard({
       {items.map((e) => {
         const isOpen = openSlug === e.slug;
         const isNew = e.tag === openTag;
-        const priceEvent = POPUP_EVENTS.find(
+        const priceEvent = e.slug === "december-winter-2026" ? getDecemberEvent(locale) : POPUP_EVENTS.find(
           (p) => p.id === PRICE_SHEET_BY_SLUG[e.slug],
         );
         // 가격표를 실데이터로 그리는 항목은 커버 포스터만 이미지로 남긴다
@@ -158,6 +162,12 @@ export function EventsBoard({
                       ))}
                     </div>
                   </div>
+
+                  {e.slug === "december-hours-2026" && (
+                    <div className="mt-6 max-w-md rounded-2xl bg-[#f6f3ed] md:ml-[110px]">
+                      <DecemberHoursDetail />
+                    </div>
+                  )}
 
                   {/* 이벤트 이미지 — 커버 포스터 (가격표는 아래에서 실데이터로 렌더) */}
                   {coverImages.length > 0 && (

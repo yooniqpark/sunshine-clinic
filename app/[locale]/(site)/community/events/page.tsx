@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { EventsBoard, type EventEntry } from "./EventsBoard";
 import { pageSeo } from "@yooniqpark/clinic-core/lib/seo";
+import { getDecemberEvent } from "@/lib/december-event";
 
 export async function generateMetadata({
   params,
@@ -21,6 +22,12 @@ export default async function EventsPage({
   setRequestLocale(locale);
   const t = await getTranslations("v2.events");
   const items = (t.raw("items") as EventEntry[]).filter((item) => item.published !== false);
+  const december = getDecemberEvent(locale);
+  items.unshift({
+    tag: "EVENT", slug: "december-winter-2026", date: december.period,
+    title: december.title, excerpt: december.subtitle, body: [december.closingCopy],
+    images: [{ src: december.poster, label: december.posterAlt, width: 1129, height: 1393 }],
+  });
   const openTag = t("tagOpen");
 
   return (

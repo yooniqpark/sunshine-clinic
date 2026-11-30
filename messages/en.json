@@ -697,6 +697,17 @@
       "ctaSeeMore": "View details",
       "items": [
         {
+          "tag": "NOTICE",
+          "slug": "december-hours-2026",
+          "date": "2026.12",
+          "title": "December Clinic Schedule",
+          "excerpt": "Closed every Sunday and Friday, December 25",
+          "body": [
+            "Closed every Sunday and Friday, December 25",
+            "Weekdays 10:00 – 20:00 / Saturday 10:00 – 16:00"
+          ]
+        },
+        {
           "tag": "BEST",
           "slug": "november-2026",
           "date": "2026.11",
@@ -739,16 +750,16 @@
           "tag": "EVENT",
           "slug": "exam-2026",
           "date": "2026.09.30",
-          "title": "Your Next Chapter — Exam Season Special",
-          "excerpt": "Exam students and their families get 10% off lifting and 20% off acne, pigmentation, redness, scars and pores — just show the exam admission ticket.",
+          "title": "Sunshine Exam Event",
+          "excerpt": "For exam students and their families · Bring your exam admission ticket",
           "body": [
-            "A discount event for exam students and their families. Show your exam admission ticket and receive 10% off lifting treatments and 20% off acne, pigmentation, redness, scar and pore treatments.",
-            "Anti-inflammatory injections, botox and insurance-covered care are excluded, and this cannot be combined with the November promotion. Please contact the clinic for details."
+            "For exam students and their families · Bring your exam admission ticket",
+            "Botox, anti-inflammatory injections, mole removal and insurance-covered care are excluded."
           ],
           "images": [
             {
-              "src": "/events/exam-special-2026-v3.jpg",
-              "label": "Exam Season Special",
+              "src": "/events/exam-special-2026-v4.webp",
+              "label": "Sunshine Exam Event",
               "width": 1080,
               "height": 1800
             }

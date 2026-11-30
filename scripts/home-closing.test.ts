@@ -44,7 +44,8 @@ test("the rail stays in normal flow before entry and on tablet, mobile or short 
 test("the home popup flow keeps promotions and no longer mounts the sedation notice", () => {
   const source = readFileSync(new URL("../components/HomePopups.tsx", import.meta.url), "utf8");
   assert.match(source, /EventTabsPopup/);
-  assert.doesNotMatch(source, /NoticeEventPopup|sedation-2026-07|variant="sedation"/);
+  assert.doesNotMatch(source, /sedation-2026-07|variant="sedation"/);
+  assert.match(source, /variant="december"/);
 });
 
 test("all supported locales have matching, nonempty closing content without Korean fallback", () => {

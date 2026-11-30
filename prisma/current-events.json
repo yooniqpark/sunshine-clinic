@@ -1,5 +1,41 @@
 [
   {
+    "slug": "managed-december-winter-2026",
+    "tag": "SUNSHINE DECEMBER · WINTER SPECIAL",
+    "title": "12월 WINTER SPECIAL",
+    "period": "2026.12",
+    "desc": "한 해의 마무리, 나를 위한 특별한 피부 관리",
+    "body": "더욱 아름답고 자신 있는 연말을 위한 선샤인의원 12월 특별 혜택.",
+    "bgColor": "#e5edf6",
+    "photoUrl": "/events/winter-blue-hat-white-scarf-v2.webp",
+    "bannerFocus": "center",
+    "published": true,
+    "sortIndex": -2,
+    "templateData": "{\"version\":1,\"template\":\"price-list\",\"tabLabel\":{\"ko\":\"DEC WINTER\",\"en\":\"DEC WINTER\",\"ja\":\"DEC WINTER\",\"zh\":\"DEC WINTER\"},\"ctaLabel\":{\"ko\":\"12월 혜택 · 가격 보기\",\"en\":\"View December offers\",\"ja\":\"12月の特別価格を見る\",\"zh\":\"查看十二月优惠\"},\"vatNote\":{\"ko\":\"\",\"en\":\"\",\"ja\":\"\",\"zh\":\"\"},\"closingCopy\":{\"ko\":\"더욱 아름답고 자신 있는 연말을 위한 선샤인의원 12월 특별 혜택.\",\"en\":\"Sunshine Clinic's December special offers for the year-end season.\",\"ja\":\"年末に向けたサンシャイン医院の12月特別メニュー。\",\"zh\":\"Sunshine诊所十二月年末特别优惠。\"},\"posterFit\":\"cover\",\"theme\":{\"accent\":\"#a63f36\",\"background\":\"#e5edf6\",\"panel\":\"#faf7f1\",\"text\":\"#23344b\"},\"sections\":[{\"id\":\"premium-lifting\",\"layout\":\"list\",\"menuLabel\":{\"ko\":\"프리미엄 리프팅\",\"en\":\"Premium Lifting\",\"ja\":\"プレミアムリフティング\",\"zh\":\"高端提拉\"},\"kicker\":{\"ko\":\"01 / PREMIUM LIFTING\",\"en\":\"01 / PREMIUM LIFTING\",\"ja\":\"01 / PREMIUM LIFTING\",\"zh\":\"01 / PREMIUM LIFTING\"},\"title\":{\"ko\":\"프리미엄 리프팅\",\"en\":\"Premium Lifting\",\"ja\":\"プレミアムリフティング\",\"zh\":\"高端提拉\"},\"description\":{\"ko\":\"탄탄한 피부, 섬세하게 완성하는 페이스라인\",\"en\":\"Firm skin, a carefully refined facial contour\",\"ja\":\"ハリのある肌、丁寧に整えるフェイスライン\",\"zh\":\"紧致肌肤，细致勾勒面部轮廓\"},\"columns\":[],\"rows\":[{\"id\":\"premium-lifting-1\",\"name\":{\"ko\":\"울쎄라 300샷 + 수면마취\",\"en\":\"Ulthera 300 shots + sedation\",\"ja\":\"ウルセラ300ショット + 鎮静麻酔\",\"zh\":\"超声刀300发 + 镇静麻醉\"},\"description\":{\"ko\":\"\",\"en\":\"\",\"ja\":\"\",\"zh\":\"\"},\"originalPrice\":\"\",\"eventPrice\":\"100만원\",\"prices\":[]},{\"id\":\"premium-lifting-2\",\"name\":{\"ko\":\"울쎄라 400샷 + 수면마취\",\"en\":\"Ulthera 400 shots + sedation\",\"ja\":\"ウルセラ400ショット + 鎮静麻酔\",\"zh\":\"超声刀400发 + 镇静麻醉\"},\"description\":{\"ko\":\"\",\"en\":\"\",\"ja\":\"\",\"zh\":\"\"},\"originalPrice\":\"\",\"eventPrice\":\"140만원\",\"prices\":[]},{\"id\":\"premium-lifting-3\",\"name\":{\"ko\":\"써마지 600샷 + 수면마취\",\"en\":\"Thermage 600 shots + sedation\",\"ja\":\"サーマジ600ショット + 鎮静麻酔\",\"zh\":\"热玛吉600发 + 镇静麻醉\"},\"description\":{\"ko\":\"\",\"en\":\"\",\"ja\":\"\",\"zh\":\"\"},\"originalPrice\":\"\",\"eventPrice\":\"190만원\",\"prices\":[]},{\"id\":\"premium-lifting-4\",\"name\":{\"ko\":\"써마지 900샷 + 수면마취\",\"en\":\"Thermage 900 shots + sedation\",\"ja\":\"サーマジ900ショット + 鎮静麻酔\",\"zh\":\"热玛吉900发 + 镇静麻醉\"},\"description\":{\"ko\":\"\",\"en\":\"\",\"ja\":\"\",\"zh\":\"\"},\"originalPrice\":\"\",\"eventPrice\":\"290만원\",\"prices\":[]},{\"id\":\"premium-lifting-5\",\"name\":{\"ko\":\"울쎄라 400샷 + 써마지 600샷 + 수면마취\",\"en\":\"Ulthera 400 shots + Thermage 600 shots + sedation\",\"ja\":\"ウルセラ400ショット + サーマジ600ショット + 鎮静麻酔\",\"zh\":\"超声刀400发 + 热玛吉600发 + 镇静麻醉\"},\"description\":{\"ko\":\"\",\"en\":\"\",\"ja\":\"\",\"zh\":\"\"},\"originalPrice\":\"\",\"eventPrice\":\"300만원\",\"prices\":[]},{\"id\":\"premium-lifting-6\",\"name\":{\"ko\":\"슈링크 600샷 + 턱라인 스킨보톡스\",\"en\":\"Shurink 600 shots + jawline skin botox\",\"ja\":\"シュリンク600ショット + フェイスラインスキンボトックス\",\"zh\":\"Shurink 600发 + 下颌线水光肉毒\"},\"description\":{\"ko\":\"\",\"en\":\"\",\"ja\":\"\",\"zh\":\"\"},\"originalPrice\":\"\",\"eventPrice\":\"25만원\",\"prices\":[]}]},{\"id\":\"steady-seller\",\"layout\":\"list\",\"menuLabel\":{\"ko\":\"스테디셀러\",\"en\":\"Steady Seller\",\"ja\":\"定番人気メニュー\",\"zh\":\"人气经典\"},\"kicker\":{\"ko\":\"02 / STEADY SELLER\",\"en\":\"02 / STEADY SELLER\",\"ja\":\"02 / STEADY SELLER\",\"zh\":\"02 / STEADY SELLER\"},\"title\":{\"ko\":\"스테디셀러\",\"en\":\"Steady Seller\",\"ja\":\"定番人気メニュー\",\"zh\":\"人气经典\"},\"description\":{\"ko\":\"겨울철 속건조부터 피부결, 탄력까지\",\"en\":\"Winter hydration, skin texture and firmness\",\"ja\":\"冬のインナードライから肌質、ハリまで\",\"zh\":\"从冬季内干到肤质与弹性\"},\"columns\":[],\"rows\":[{\"id\":\"steady-seller-1\",\"name\":{\"ko\":\"셀르디엠 1병 + 스킨보톡스\",\"en\":\"Cellredm 1 vial + skin botox\",\"ja\":\"セルディエム1本 + スキンボトックス\",\"zh\":\"Cellredm 1瓶 + 水光肉毒\"},\"description\":{\"ko\":\"\",\"en\":\"\",\"ja\":\"\",\"zh\":\"\"},\"originalPrice\":\"80만원\",\"eventPrice\":\"49만원\",\"prices\":[]},{\"id\":\"steady-seller-2\",\"name\":{\"ko\":\"엘라비에 리투오 1병 + 스킨보톡스\",\"en\":\"Elravie Re2O 1 vial + skin botox\",\"ja\":\"エラビエ リトゥオ1本 + スキンボトックス\",\"zh\":\"Elravie Re2O 1瓶 + 水光肉毒\"},\"description\":{\"ko\":\"\",\"en\":\"\",\"ja\":\"\",\"zh\":\"\"},\"originalPrice\":\"90만원\",\"eventPrice\":\"59만원\",\"prices\":[]},{\"id\":\"steady-seller-3\",\"name\":{\"ko\":\"리쥬란HB 2CC + 더마샤인으로 진행\",\"en\":\"Rejuran HB 2cc with Derma Shine\",\"ja\":\"リジュランHB 2cc・ダーマシャイン使用\",\"zh\":\"丽珠兰HB 2cc · 使用Derma Shine\"},\"description\":{\"ko\":\"\",\"en\":\"\",\"ja\":\"\",\"zh\":\"\"},\"originalPrice\":\"45만원\",\"eventPrice\":\"19만원\",\"prices\":[]}]},{\"id\":\"filler-encore\",\"layout\":\"list\",\"menuLabel\":{\"ko\":\"필러 앵콜\",\"en\":\"Filler Encore\",\"ja\":\"フィラー アンコール\",\"zh\":\"填充返场\"},\"kicker\":{\"ko\":\"03 / FILLER ENCORE\",\"en\":\"03 / FILLER ENCORE\",\"ja\":\"03 / FILLER ENCORE\",\"zh\":\"03 / FILLER ENCORE\"},\"title\":{\"ko\":\"필러 앵콜\",\"en\":\"Filler Encore\",\"ja\":\"フィラー アンコール\",\"zh\":\"填充返场\"},\"description\":{\"ko\":\"뉴라미스 필러 부위별 맞춤 디자인\",\"en\":\"Neuramis filler, tailored to each area\",\"ja\":\"ニューラミスフィラー、部位別のデザイン\",\"zh\":\"Neuramis填充 · 分部位定制设计\"},\"columns\":[],\"rows\":[{\"id\":\"filler-encore-1\",\"name\":{\"ko\":\"눈밑 필러\",\"en\":\"Under-eye filler\",\"ja\":\"目の下フィラー\",\"zh\":\"眼下填充\"},\"description\":{\"ko\":\"1cc\",\"en\":\"1cc\",\"ja\":\"1cc\",\"zh\":\"1cc\"},\"originalPrice\":\"30만원\",\"eventPrice\":\"15만원\",\"prices\":[]},{\"id\":\"filler-encore-2\",\"name\":{\"ko\":\"앞광대 필러\",\"en\":\"Front-cheek filler\",\"ja\":\"頬前面フィラー\",\"zh\":\"前颧部填充\"},\"description\":{\"ko\":\"1cc\",\"en\":\"1cc\",\"ja\":\"1cc\",\"zh\":\"1cc\"},\"originalPrice\":\"30만원\",\"eventPrice\":\"15만원\",\"prices\":[]},{\"id\":\"filler-encore-3\",\"name\":{\"ko\":\"팔자 필러\",\"en\":\"Nasolabial fold filler\",\"ja\":\"ほうれい線フィラー\",\"zh\":\"法令纹填充\"},\"description\":{\"ko\":\"1cc\",\"en\":\"1cc\",\"ja\":\"1cc\",\"zh\":\"1cc\"},\"originalPrice\":\"30만원\",\"eventPrice\":\"15만원\",\"prices\":[]},{\"id\":\"filler-encore-4\",\"name\":{\"ko\":\"입술 필러\",\"en\":\"Lip filler\",\"ja\":\"リップフィラー\",\"zh\":\"唇部填充\"},\"description\":{\"ko\":\"1cc\",\"en\":\"1cc\",\"ja\":\"1cc\",\"zh\":\"1cc\"},\"originalPrice\":\"30만원\",\"eventPrice\":\"15만원\",\"prices\":[]}]}]}",
+    "startsAt": null,
+    "endsAt": "2026-12-31T14:59:59.999Z",
+    "translations": [
+      {
+        "locale": "en",
+        "title": "December WINTER SPECIAL",
+        "desc": "A special moment of skin care to close the year",
+        "body": "Sunshine Clinic's December special offers for the year-end season."
+      },
+      {
+        "locale": "ja",
+        "title": "12月 WINTER SPECIAL",
+        "desc": "一年の締めくくりに、自分のための特別なスキンケア",
+        "body": "年末に向けたサンシャイン医院の12月特別メニュー。"
+      },
+      {
+        "locale": "zh",
+        "title": "12月 WINTER SPECIAL",
+        "desc": "岁末时光，给自己一份特别的肌肤呵护",
+        "body": "Sunshine诊所十二月年末特别优惠。"
+      }
+    ]
+  },
+  {
     "slug": "managed-november-2026",
     "tag": "SUNSHINE NOVEMBER",
     "title": "11월 프로모션",
@@ -78,16 +114,16 @@
   {
     "slug": "managed-exam-special",
     "tag": "EXAM SEASON SPECIAL",
-    "title": "수고한 너를 위한, 수험생 할인 이벤트",
+    "title": "선샤인 수능 Event",
     "period": "수험표 지참 시",
-    "desc": "수험생 본인과 수험생 가족까지, 수험표 지참 시.",
-    "body": "염증주사 · 보톡스 · 보험진료는 할인 대상에서 제외되며, 11월 프로모션과 중복 적용은 불가합니다.",
+    "desc": "수능생 및 수능생 가족 모두 포함 · 수험표 지참",
+    "body": "보톡스 · 염증주사 · 점 제거 · 보험진료 등은 할인 대상에서 제외됩니다.",
     "bgColor": "#f8f5ef",
-    "photoUrl": "/events/exam-special-2026-v3.jpg",
+    "photoUrl": "/events/exam-special-2026-v4.webp",
     "bannerUrl": null,
     "bannerFocus": "center",
     "imageUrl": null,
-    "templateData": "{\"version\":1,\"template\":\"price-list\",\"tabLabel\":{\"ko\":\"EXAM SPECIAL\",\"en\":\"EXAM SPECIAL\",\"ja\":\"EXAM SPECIAL\",\"zh\":\"EXAM SPECIAL\"},\"ctaLabel\":{\"ko\":\"수험생 할인 자세히 보기\",\"en\":\"See the exam-season discount\",\"ja\":\"受験生割引を詳しく見る\",\"zh\":\"查看考生折扣详情\"},\"vatNote\":{\"ko\":\"부가세(VAT) 별도\",\"en\":\"VAT not included\",\"ja\":\"VAT別途\",\"zh\":\"不含增值税\"},\"closingCopy\":{\"ko\":\"염증주사 · 보톡스 · 보험진료는 할인 대상에서 제외되며, 11월 프로모션과 중복 적용은 불가합니다.\",\"en\":\"Anti-inflammatory injections, botox and insurance-covered care are excluded, and this cannot be combined with the November promotion.\",\"ja\":\"炎症注射・ボトックス・保険診療は割引対象外で、11月プロモーションとの併用はできません。\",\"zh\":\"消炎针、肉毒及医保诊疗不在折扣范围内，且不可与11月优惠活动叠加使用。\"},\"posterFit\":\"cover\",\"theme\":{\"accent\":\"#8a6a2f\",\"background\":\"#f8f5ef\",\"panel\":\"#f8f5ef\",\"text\":\"#22283a\"},\"sections\":[{\"id\":\"section-exam-discount\",\"layout\":\"list\",\"menuLabel\":{\"ko\":\"수험생 할인\",\"en\":\"Exam student discount\",\"ja\":\"受験生割引\",\"zh\":\"考生折扣\"},\"kicker\":{\"ko\":\"EXAM SEASON SPECIAL\",\"en\":\"EXAM SEASON SPECIAL\",\"ja\":\"EXAM SEASON SPECIAL\",\"zh\":\"EXAM SEASON SPECIAL\"},\"title\":{\"ko\":\"수험생 할인\",\"en\":\"Exam student discount\",\"ja\":\"受験生割引\",\"zh\":\"考生折扣\"},\"description\":{\"ko\":\"수험생 본인과 가족까지, 수험표를 지참하시면 할인해 드립니다\",\"en\":\"For exam students and their families — show your exam admission ticket\",\"ja\":\"受験生ご本人とご家族まで。受験票のご提示で割引いたします\",\"zh\":\"考生本人及家属，凭准考证即可享受折扣\"},\"columns\":[],\"rows\":[{\"id\":\"row-exam-discount-1\",\"name\":{\"ko\":\"리프팅\",\"en\":\"Lifting\",\"ja\":\"リフティング\",\"zh\":\"提拉\"},\"description\":{\"ko\":\"울쎄라 · 써마지 · 슈링크 등 리프팅 시술\",\"en\":\"Lifting treatments such as Ulthera, Thermage and Shurink\",\"ja\":\"ウルセラ · サーマジ · シュリンクなどのリフティング施術\",\"zh\":\"超声刀 · 热玛吉 · 超声炮等提拉项目\"},\"originalPrice\":\"\",\"eventPrice\":\"10%\",\"prices\":[]},{\"id\":\"row-exam-discount-2\",\"name\":{\"ko\":\"여드름 · 색소 · 홍조 · 흉터 · 모공\",\"en\":\"Acne · Pigmentation · Redness · Scars · Pores\",\"ja\":\"ニキビ · 色素 · 赤ら顔 · 傷跡 · 毛穴\",\"zh\":\"痘痘 · 色素 · 泛红 · 疤痕 · 毛孔\"},\"description\":{\"ko\":\"레이저 · 필링 · 스킨부스터 등 해당 시술\",\"en\":\"Related treatments such as lasers, peels and skin boosters\",\"ja\":\"レーザー · ピーリング · スキンブースターなどの該当施術\",\"zh\":\"激光 · 换肤 · 水光针等相关项目\"},\"originalPrice\":\"\",\"eventPrice\":\"20%\",\"prices\":[]}]}]}",
+    "templateData": "{\"version\":1,\"template\":\"price-list\",\"tabLabel\":{\"ko\":\"EXAM SPECIAL\",\"en\":\"EXAM SPECIAL\",\"ja\":\"EXAM SPECIAL\",\"zh\":\"EXAM SPECIAL\"},\"ctaLabel\":{\"ko\":\"수험생 할인 자세히 보기\",\"en\":\"See the exam-season discount\",\"ja\":\"受験生割引を詳しく見る\",\"zh\":\"查看考生折扣详情\"},\"vatNote\":{\"ko\":\"부가세(VAT) 별도\",\"en\":\"VAT not included\",\"ja\":\"VAT別途\",\"zh\":\"不含增值税\"},\"closingCopy\":{\"ko\":\"보톡스 · 염증주사 · 점 제거 · 보험진료 등은 할인 대상에서 제외됩니다.\",\"en\":\"Botox, anti-inflammatory injections, mole removal and insurance-covered care are excluded.\",\"ja\":\"ボトックス・炎症注射・ほくろ除去・保険診療などは割引対象外です。\",\"zh\":\"肉毒、消炎针、点痣及医保诊疗等不参与折扣。\"},\"posterFit\":\"cover\",\"theme\":{\"accent\":\"#8a6a2f\",\"background\":\"#f8f8f6\",\"panel\":\"#f8f5ef\",\"text\":\"#22283a\"},\"sections\":[{\"id\":\"section-exam-discount\",\"layout\":\"list\",\"menuLabel\":{\"ko\":\"수험생 할인\",\"en\":\"Exam Student Discount\",\"ja\":\"受験生割引\",\"zh\":\"考生折扣\"},\"kicker\":{\"ko\":\"EXAM SEASON SPECIAL\",\"en\":\"EXAM SEASON SPECIAL\",\"ja\":\"EXAM SEASON SPECIAL\",\"zh\":\"EXAM SEASON SPECIAL\"},\"title\":{\"ko\":\"수험생 할인\",\"en\":\"Exam Student Discount\",\"ja\":\"受験生割引\",\"zh\":\"考生折扣\"},\"description\":{\"ko\":\"수능생 및 수능생 가족 모두 포함 · 수험표 지참\",\"en\":\"For exam students and their families · Bring your exam admission ticket\",\"ja\":\"受験生ご本人・ご家族対象 · 受験票をご持参ください\",\"zh\":\"考生及家属均可参加 · 请携带准考证\"},\"columns\":[],\"rows\":[{\"id\":\"row-exam-discount-1\",\"name\":{\"ko\":\"리프팅\",\"en\":\"Lifting\",\"ja\":\"リフティング\",\"zh\":\"提拉\"},\"description\":{\"ko\":\"\",\"en\":\"\",\"ja\":\"\",\"zh\":\"\"},\"originalPrice\":\"\",\"eventPrice\":\"10%\",\"prices\":[]},{\"id\":\"row-exam-discount-2\",\"name\":{\"ko\":\"색소 · 여드름 · 흉터 · 모공 · 홍조 등\",\"en\":\"Pigmentation · Acne · Scars · Pores · Redness\",\"ja\":\"色素 · ニキビ · 傷跡 · 毛穴 · 赤ら顔など\",\"zh\":\"色素 · 痘痘 · 疤痕 · 毛孔 · 泛红等\"},\"description\":{\"ko\":\"\",\"en\":\"\",\"ja\":\"\",\"zh\":\"\"},\"originalPrice\":\"\",\"eventPrice\":\"20%\",\"prices\":[]}]}]}",
     "published": true,
     "startsAt": "2026-10-01T00:00:00.000Z",
     "endsAt": null,
@@ -95,21 +131,21 @@
     "translations": [
       {
         "locale": "en",
-        "title": "For all your hard work — Exam Student Discount Event",
-        "desc": "For exam students and their families, with an exam admission ticket.",
-        "body": "Anti-inflammatory injections, botox and insurance-covered care are excluded, and this cannot be combined with the November promotion."
+        "title": "Sunshine Exam Event",
+        "desc": "For exam students and their families · Bring your exam admission ticket",
+        "body": "Botox, anti-inflammatory injections, mole removal and insurance-covered care are excluded."
       },
       {
         "locale": "ja",
-        "title": "頑張ったあなたへ、受験生割引イベント",
-        "desc": "受験生ご本人とご家族まで、受験票のご提示で。",
-        "body": "炎症注射・ボトックス・保険診療は割引対象外で、11月プロモーションとの併用はできません。"
+        "title": "サンシャイン 受験生イベント",
+        "desc": "受験生ご本人・ご家族対象 · 受験票をご持参ください",
+        "body": "ボトックス・炎症注射・ほくろ除去・保険診療などは割引対象外です。"
       },
       {
         "locale": "zh",
-        "title": "致辛苦的你，考生折扣活动",
-        "desc": "考生本人及家属凭准考证即可参加。",
-        "body": "消炎针、肉毒及医保诊疗不在折扣范围内，且不可与11月优惠活动叠加使用。"
+        "title": "Sunshine 考生优惠",
+        "desc": "考生及家属均可参加 · 请携带准考证",
+        "body": "肉毒、消炎针、点痣及医保诊疗等不参与折扣。"
       }
     ]
   },
