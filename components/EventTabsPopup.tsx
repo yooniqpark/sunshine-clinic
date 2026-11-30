@@ -288,12 +288,12 @@ export function EventTabsPopup({
                 )}
               </div>
 
-              <p
+              {ev.closingCopy.trim() && <p
                 className="mt-3 whitespace-pre-line rounded-xl px-4 py-2.5 text-[10px] leading-relaxed lg:mt-4 lg:text-[11px]"
                 style={{ background: t.noteBg, color: t.noteText }}
               >
                 {ev.closingCopy}
-              </p>
+              </p>}
             </div>
 
             {/* 카테고리 탭 — 하나뿐이면 고를 것이 없으므로 숨긴다 */}

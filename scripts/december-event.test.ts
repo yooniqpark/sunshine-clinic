@@ -18,7 +18,7 @@ test("December preserves the original 13 offers and appends all seven supplied o
   assert.equal(event.posterOverlay?.sub, "");
 });
 
-test("The admin draft includes the newly confirmed period, VAT and disclosures", () => {
+test("The admin draft retains period and VAT without the removed closing box", () => {
   const draft = getDecemberEventDraft();
   assert.equal(draft.published, false);
   assert.equal("startsAt" in draft, false);
@@ -28,8 +28,12 @@ test("The admin draft includes the newly confirmed period, VAT and disclosures",
   assert.equal(normalized.sections.flatMap(section => section.rows).length, 20);
   assert.equal(normalized.vatNote.ko, "부가세(VAT) 별도");
   assert.equal(draft.period, "2026.12.01 – 12.31");
-  assert.match(draft.body, /시술 가능 여부 및 세부 구성은 진료 후 결정됩니다/);
-  assert.match(draft.body, /시술 효과 및 회복 기간은 개인에 따라 차이/);
+  assert.equal(draft.body, "");
+  for (const locale of ["ko", "en", "ja", "zh"]) {
+    assert.equal(getDecemberEvent(locale).closingCopy, "");
+    assert.equal(normalized.closingCopy[locale as keyof typeof normalized.closingCopy], "");
+  }
+  assert.ok(draft.translations.create.every(translation => translation.body === ""));
   assert.equal(draft.translations.create.length, 3);
 });
 

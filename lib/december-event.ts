@@ -13,12 +13,6 @@ const subtitle = words(
   "一年の締めくくりに、自分のための特別なスキンケア",
   "岁末时光，给自己一份特别的肌肤呵护",
 );
-const closing = words(
-  "당신의 피부를 이해하는 곳, 선샤인의원\n대표원장 1:1 맞춤 진료를 통한 개인별 피부 관리.\n이벤트 기간: 12월 1일 ~ 12월 31일\n모든 이벤트 비용은 부가세 별도입니다.\n시술 가능 여부 및 세부 구성은 진료 후 결정됩니다.\n시술 효과 및 회복 기간은 개인에 따라 차이가 있을 수 있습니다.\n예약 및 문의: 선샤인의원 카카오톡 채널\nSUNSHINE SKIN CLINIC",
-  "Sunshine Clinic, where your skin is understood.\nPersonalized skin care through a one-to-one consultation with the head physician.\nEvent period: December 1–31\nVAT is not included in any event price.\nTreatment suitability and the detailed program are determined after consultation.\nResults and recovery time may vary by individual.\nReservations and inquiries: Sunshine Clinic KakaoTalk channel\nSUNSHINE SKIN CLINIC",
-  "あなたの肌を理解する場所、サンシャイン医院。\n代表院長との1対1の診療による、一人ひとりに合わせたスキンケア。\nイベント期間：12月1日～12月31日\nすべてのイベント料金はVAT別途です。\n施術の適応や詳しい内容は診療後に決定します。\n施術効果や回復期間には個人差があります。\nご予約・お問い合わせ：サンシャイン医院のカカオトークチャンネル\nSUNSHINE SKIN CLINIC",
-  "理解您肌肤的地方，Sunshine诊所。\n由院长提供一对一诊疗，制定个性化肌肤护理。\n活动期间：12月1日至12月31日\n所有活动价格均不含增值税。\n是否适合治疗及具体方案将在诊疗后决定。\n治疗效果及恢复时间可能因人而异。\n预约及咨询：Sunshine诊所KakaoTalk频道\nSUNSHINE SKIN CLINIC",
-);
 
 const sections = [
   {
@@ -122,7 +116,7 @@ export function getDecemberEvent(localeInput: string): PopupEvent {
     posterOverlay: { kicker: "SUNSHINE DECEMBER · WINTER SPECIAL", titleLines: ["WINTER", "SPECIAL"], label: DECEMBER_LIFTING_LABEL[locale], sub: "" },
     eyebrow: "SUNSHINE DECEMBER · WINTER SPECIAL",
     title: title[locale], subtitle: subtitle[locale], period: "2026.12.01 – 12.31",
-    vatNote: words("부가세(VAT) 별도", "VAT not included", "VAT別途", "不含增值税")[locale], pillLabel: "DEC WINTER", closingCopy: closing[locale],
+    vatNote: words("부가세(VAT) 별도", "VAT not included", "VAT別途", "不含增值税")[locale], pillLabel: "DEC WINTER", closingCopy: "",
     categories: sections.map(section => ({
       slug: section.slug, name: section.name[locale], kicker: section.kicker, copy: section.copy[locale],
       rows: section.rows.map(row => ({
