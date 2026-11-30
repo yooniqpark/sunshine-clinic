@@ -1,5 +1,6 @@
 import type { CampaignCategory } from "@/lib/campaign-events";
 import type { PopupEvent } from "@/lib/event-popup";
+import { getExamWinterContent } from "./winter-notices";
 
 export type PopupLocale = "ko" | "en" | "ja" | "zh";
 
@@ -779,5 +780,6 @@ export function localizeEvent(ev: PopupEvent, locale: string): PopupEvent {
     vatNote: tr(ev.vatNote, locale),
     closingCopy: tr(ev.closingCopy, locale),
     categories: ev.categories.map((c) => localizeCategory(c, locale)),
+    ...(ev.id === "exam-special" ? getExamWinterContent(locale) : {}),
   };
 }

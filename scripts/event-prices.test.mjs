@@ -38,7 +38,7 @@ test('mobile event popups start on the photo for every locale and reset it on ta
   assert.match(source, /onClick=\{\(\) => setShowPrice\(true\)\}/);
   const poster=source.slice(source.indexOf('data-event-poster'),source.indexOf('data-event-price-panel'));
   const price=source.slice(source.indexOf('data-event-price-panel'));
-  assert.match(poster, /showPrice \? "hidden lg:block" : "block"/);
+  assert.match(poster, /showPrice \? "hidden lg:block" : "flex lg:block"/);
   assert.match(price, /showPrice \? "flex" : "hidden lg:flex"/);
   assert.doesNotMatch(source, /locale\s*[!=]==?\s*["']ko["']/);
 });

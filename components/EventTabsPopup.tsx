@@ -162,14 +162,36 @@ export function EventTabsPopup({
           {/* ── 포스터 (모바일: 가격표 보기 전 / 데스크톱: 항상) ── */}
           <div
             data-event-poster
-            className={`relative min-h-0 flex-1 lg:w-[410px] lg:flex-none ${showPrice ? "hidden lg:block" : "block"}`}
+            className={`relative min-h-0 flex-1 flex-col lg:w-[410px] lg:flex-none ${showPrice ? "hidden lg:block" : "flex lg:block"}`}
             style={{ background: ev.posterBg ?? t.panel }}
           >
+            {/* 모바일은 사진 상단에, 데스크톱은 기존 하단에 문구를 겹쳐 얹는다. */}
+            {ev.posterOverlay && (
+              <div
+                data-event-poster-copy
+                className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-[#142b43]/75 via-[#142b43]/35 to-transparent px-6 pb-10 pt-5 lg:bottom-0 lg:top-auto lg:bg-gradient-to-t lg:from-[#2a1c12]/85 lg:via-[#2a1c12]/45 lg:px-8 lg:pb-10 lg:pt-20"
+              >
+                <p className="text-[10px] font-bold tracking-[0.2em] text-white/75 lg:tracking-[0.3em] lg:text-white/65">
+                  {ev.posterOverlay.kicker}
+                </p>
+                <div className="mt-2 flex flex-wrap gap-x-2 font-serif text-[25px] leading-tight text-white lg:mt-0 lg:block lg:text-[28px]">
+                  {ev.posterOverlay.titleLines.map((line) => (
+                    <p key={line} className="break-keep lg:mt-1.5">{line}</p>
+                  ))}
+                </div>
+                {ev.posterOverlay.sub && (
+                  <p className="mt-2 break-keep text-xs leading-relaxed text-white/85 lg:mt-2.5 lg:text-[9.5px] lg:font-semibold lg:tracking-[0.28em] lg:text-white/60">
+                    {ev.posterOverlay.sub}
+                  </p>
+                )}
+              </div>
+            )}
+
             <button
               type="button"
               onClick={() => setShowPrice(true)}
               aria-label={`${ev.tabLabel} ${tr("가격표 보기", locale)}`}
-              className="relative block h-full w-full overflow-hidden lg:h-[660px] lg:cursor-default"
+              className="relative block min-h-0 w-full flex-1 overflow-hidden lg:h-[660px] lg:cursor-default"
             >
               <Image
                 src={ev.poster}
@@ -187,24 +209,13 @@ export function EventTabsPopup({
               />
             </button>
 
-            {/* 글자가 없는 사진 커버에는 타이틀을 화면에서 얹는다 */}
-            {ev.posterOverlay && (
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2a1c12]/85 via-[#2a1c12]/45 to-transparent px-6 pb-24 pt-16 lg:px-8 lg:pb-10 lg:pt-20">
-                <p className="text-[9px] font-bold tracking-[0.3em] text-white/65 lg:text-[10px]">
-                  {ev.posterOverlay.kicker}
-                </p>
-                {ev.posterOverlay.titleLines.map((line) => (
-                  <p
-                    key={line}
-                    className="mt-1.5 break-keep font-serif text-[25px] leading-tight text-white lg:text-[28px]"
-                  >
-                    {line}
-                  </p>
-                ))}
-                <p className="mt-2.5 text-[8.5px] font-semibold tracking-[0.28em] text-white/60 lg:text-[9.5px]">
-                  {ev.posterOverlay.sub}
-                </p>
-              </div>
+            {ev.posterOverlay?.label && (
+              <p
+                data-event-poster-label
+                className="pointer-events-none absolute inset-x-0 top-[54%] z-10 -translate-y-1/2 px-4 text-center text-[26px] font-semibold tracking-[0.08em] text-white [text-shadow:0_2px_12px_rgba(30,25,20,0.65)] lg:text-[30px]"
+              >
+                {ev.posterOverlay.label}
+              </p>
             )}
 
             {/* 포스터 위 볼록 유리 CTA — 모바일 전용.

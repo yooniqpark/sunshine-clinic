@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { hideAllToday, isHiddenToday } from "@/lib/popup-prefs";
 import { tr } from "@/lib/event-popup-i18n";
+import { DecemberHoursDetail, DECEMBER_NOTICE_PALETTE } from "@/components/DecemberHoursDetail";
 
 /** 이벤트 팝업(그랜드 오픈)과 같은 지면 톤 — 아이보리 종이 · 잉크 · 더스티 로즈 */
 const PAPER = "#f6f3ed";
@@ -16,11 +17,12 @@ const TAB = "#282422";
 const TAB_TEXT = "#f0ece5";
 const FOOT = "#1c1917";
 
-type NoticeVariant = "holiday" | "sedation";
+type NoticeVariant = "holiday" | "sedation" | "december";
 
 const TAB_LABEL: Record<NoticeVariant, string> = {
   holiday: "NOTICE",
   sedation: "SAFETY",
+  december: "DEC NOTICE",
 };
 
 /**
@@ -87,7 +89,10 @@ export function NoticeEventPopup({
         <div className="flex pl-0">
           <span
             className="rounded-t-[10px] px-[22px] pb-[7px] pt-4 text-[8.5px] font-bold tracking-[0.16em]"
-            style={{ background: TAB, color: TAB_TEXT }}
+            style={{
+              background: variant === "december" ? DECEMBER_NOTICE_PALETTE.tab : TAB,
+              color: variant === "december" ? DECEMBER_NOTICE_PALETTE.accent : TAB_TEXT,
+            }}
           >
             {TAB_LABEL[variant]}
           </span>
@@ -97,15 +102,17 @@ export function NoticeEventPopup({
           aria-label={ariaLabel}
           // 모바일은 이벤트 팝업과 같은 크기(주소창 변화에 흔들리지 않도록 svh), 데스크톱은 세로 660px
           className="flex h-[86svh] max-h-[620px] min-h-[420px] flex-col overflow-hidden rounded-b-[1.5rem] shadow-2xl shadow-black/35 lg:h-auto lg:max-h-none lg:min-h-0 lg:flex-1"
-          style={{ background: PAPER }}
+          style={{ background: variant === "december" ? DECEMBER_NOTICE_PALETTE.paper : PAPER }}
         >
           <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-            {variant === "holiday" ? <HolidayDetail /> : <SedationDetail />}
+            {variant === "december" ? <DecemberHoursDetail /> : variant === "holiday" ? <HolidayDetail /> : <SedationDetail />}
           </div>
 
           <div
             className="flex shrink-0 items-center justify-between px-5 py-2.5 text-[11px]"
-            style={{ background: FOOT, color: "rgba(240,235,228,0.75)" }}
+            style={variant === "december"
+              ? { background: DECEMBER_NOTICE_PALETTE.paper, color: DECEMBER_NOTICE_PALETTE.muted, borderTop: `1px solid ${DECEMBER_NOTICE_PALETTE.rule}` }
+              : { background: FOOT, color: "rgba(240,235,228,0.75)" }}
           >
             <button type="button" onClick={closeToday} className="transition hover:opacity-80">
               {tr("오늘 하루 보지 않기", locale)}
@@ -114,7 +121,7 @@ export function NoticeEventPopup({
               type="button"
               onClick={dismiss}
               className="font-semibold transition hover:opacity-80"
-              style={{ color: "#efe9e1" }}
+              style={{ color: variant === "december" ? DECEMBER_NOTICE_PALETTE.ink : "#efe9e1" }}
             >
               {tr("닫기", locale)}
             </button>

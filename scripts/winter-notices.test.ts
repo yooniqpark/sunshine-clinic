@@ -1,0 +1,65 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { normalizeEventTemplateData } from "@yooniqpark/clinic-core/lib/event-template";
+import { POPUP_EVENTS } from "../lib/event-popup";
+import { localizeEvent } from "../lib/event-popup-i18n";
+import { buildExamWinterUpdate } from "../lib/exam-winter-update";
+import {
+  DECEMBER_CLOSED_DAYS, DECEMBER_SATURDAY_HOURS, DECEMBER_WEEKDAY_HOURS,
+  EXAM_WINTER_EXCLUSIONS, EXAM_WINTER_POSTER, WINTER_NOTICE_LOCALES,
+  decemberNoticeCopy, getDecemberCalendar, getExamWinterContent, isDecemberNoticeActive,
+} from "../lib/winter-notices";
+
+const seed = JSON.parse(readFileSync(new URL("../prisma/current-events.json", import.meta.url), "utf8"))
+  .find((row: { slug: string }) => row.slug === "managed-exam-special");
+
+test("Exam popup, board and admin seed match the new source and all four exclusions", () => {
+  const event = POPUP_EVENTS.find(item => item.id === "exam-special")!;
+  assert.equal(event.poster, EXAM_WINTER_POSTER);
+  assert.equal(event.posterFit, "cover");
+  assert.ok(event.posterOverlay);
+  assert.deepEqual(event.categories[0].rows.map(row => row.event), ["10%", "20%"]);
+  assert.equal(event.closingCopy, EXAM_WINTER_EXCLUSIONS);
+  assert.equal(seed.body, EXAM_WINTER_EXCLUSIONS);
+  for (const locale of WINTER_NOTICE_LOCALES) {
+    const localized = localizeEvent(event, locale);
+    const source = getExamWinterContent(locale);
+    assert.equal(localized.closingCopy, source.closingCopy);
+    const messages = JSON.parse(readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"));
+    const board = messages.v2.events.items.find((row: { slug: string }) => row.slug === "exam-2026");
+    assert.deepEqual(board.body, [source.subtitle, source.closingCopy]);
+    if (locale !== "ko") assert.doesNotMatch(JSON.stringify(source), /[가-힣]/);
+  }
+});
+
+test("The scoped exam update is repeatable, rejects changed discounts and never changes visibility or dates", () => {
+  const patch = buildExamWinterUpdate(seed);
+  assert.deepEqual(buildExamWinterUpdate({ ...seed, ...patch }), patch);
+  assert.ok(!["published", "startsAt", "endsAt", "sortIndex", "authorId"].some(key => key in patch));
+  const document = normalizeEventTemplateData(seed.templateData);
+  document.sections[0].rows[0].eventPrice = "15%";
+  assert.throws(() => buildExamWinterUpdate({ templateData: JSON.stringify(document) }), /unexpected custom/);
+});
+
+test("December calendar contains all 31 days with the five correct closures", () => {
+  const calendar = getDecemberCalendar();
+  assert.equal(calendar.indexOf(1), 2);
+  assert.equal(calendar.indexOf(25) % 7, 5);
+  assert.deepEqual(calendar.filter(day => day !== null), Array.from({ length: 31 }, (_, index) => index + 1));
+  assert.deepEqual(DECEMBER_CLOSED_DAYS, [6, 13, 20, 25, 27]);
+  assert.equal(DECEMBER_WEEKDAY_HOURS, "10:00 – 20:00");
+  assert.equal(DECEMBER_SATURDAY_HOURS, "10:00 – 16:00");
+  for (const locale of WINTER_NOTICE_LOCALES) {
+    const copy = decemberNoticeCopy(locale);
+    assert.equal(copy.weekdaysShort.length, 7);
+    if (locale !== "ko") assert.doesNotMatch(JSON.stringify(copy), /[가-힣]/);
+  }
+});
+
+test("The time-limited notice is visible on November 30 but expires at Korean midnight on January 1", () => {
+  assert.equal(isDecemberNoticeActive(new Date("2026-11-29T23:59:59+09:00")), false);
+  assert.equal(isDecemberNoticeActive(new Date("2026-11-30T00:00:00+09:00")), true);
+  assert.equal(isDecemberNoticeActive(new Date("2026-12-31T23:59:59+09:00")), true);
+  assert.equal(isDecemberNoticeActive(new Date("2027-01-01T00:00:00+09:00")), false);
+});

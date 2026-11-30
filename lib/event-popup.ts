@@ -1,5 +1,6 @@
 import type { CampaignCategory } from "@/lib/campaign-events";
 import { CAMPAIGNS } from "@/lib/campaign-events";
+import { getExamWinterContent } from "./winter-notices";
 
 /** 팝업 테마 색상 — 이벤트별 아이덴티티 */
 export type PopupTheme = {
@@ -60,6 +61,7 @@ export type PopupEvent = {
   posterOverlay?: {
     kicker: string;
     titleLines: string[];
+    label?: string;
     sub: string;
   };
   ctaLabel: string;
@@ -187,27 +189,6 @@ const EXAM_THEME: PopupTheme = {
   footText: "rgba(240,236,228,0.75)",
   footStrong: "#f0ece4",
 };
-
-const EXAM_CATEGORIES: CampaignCategory[] = [
-  {
-    slug: "exam-discount",
-    name: "수험생 할인",
-    kicker: "EXAM SEASON SPECIAL",
-    copy: "수험생 본인과 가족까지, 수험표를 지참하시면 할인해 드립니다",
-    rows: [
-      {
-        name: "리프팅",
-        desc: "울쎄라 · 써마지 · 슈링크 등 리프팅 시술",
-        event: "10%",
-      },
-      {
-        name: "여드름 · 색소 · 홍조 · 흉터 · 모공",
-        desc: "레이저 · 필링 · 스킨부스터 등 해당 시술",
-        event: "20%",
-      },
-    ],
-  },
-];
 
 /** 11월 프로모션 — 전달받은 이벤트 가격표를 카테고리별로 정리 */
 const NOVEMBER_CATEGORIES: CampaignCategory[] = [
@@ -634,31 +615,15 @@ export const POPUP_EVENTS: PopupEvent[] = [
     id: "exam-special",
     tabLabel: "EXAM SPECIAL",
     tabShort: "EXAM",
-    // 이미지를 교체할 때는 반드시 새 파일명으로. 같은 경로에 덮어쓰면 캐시 때문에 옛 이미지가 남는다
-    //
-    // 원본 커버는 4:5라 팝업 포스터 프레임(0.57~0.64)에 넣으면 아래가 크게 비었다.
-    // 글자가 구워진 위아래를 잘라내고 사진만 0.60으로 다시 잡아 꽉 채우고,
-    // 문구는 posterOverlay로 화면에서 그린다 — 여백도 없고 번역도 따라간다.
-    poster: "/events/exam-special-2026-v3.jpg",
-    posterAlt: "선샤인의원 수험생 SPECIAL EVENT",
-    posterOverlay: {
-      kicker: "EXAM SEASON SPECIAL",
-      titleLines: ["수고한 너를 위한,", "수험생 할인 이벤트"],
-      sub: "리프팅 10% · 여드름 색소 홍조 흉터 모공 20%",
-    },
     ctaFill: "rgba(248,245,239,0.94)",
     ctaBorder: "transparent",
     ctaLabel: "수험생 할인 자세히 보기",
     eyebrow: "EXAM SEASON SPECIAL",
-    title: "수고한 너를 위한, 수험생 할인 이벤트",
-    subtitle: "수험생 본인과 수험생 가족까지, 수험표 지참 시.",
     period: "수험표 지참 시",
     vatNote: "부가세(VAT) 별도",
     pillLabel: "수험생 한정",
-    closingCopy:
-      "염증주사 · 보톡스 · 보험진료는 할인 대상에서 제외되며, 11월 프로모션과 중복 적용은 불가합니다.",
-    categories: EXAM_CATEGORIES,
     theme: EXAM_THEME,
+    ...getExamWinterContent("ko"),
   },
   {
     id: "september-best",

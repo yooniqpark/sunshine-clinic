@@ -64,6 +64,7 @@ jobs:
           npx tsx --test scripts/event-prices.test.mjs
           npx tsx --test scripts/clinic-chat.test.ts
           npx tsx --test scripts/blog-seo.test.ts scripts/journal-body-images.test.ts
+          npx tsx --test scripts/december-event.test.ts scripts/winter-notices.test.ts
 
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
@@ -122,6 +123,7 @@ jobs:
           cp scripts/migrate-content.mjs release/scripts/ || true
           cp scripts/seed-manual.mjs release/scripts/
           cp scripts/seed-current-events.mjs release/scripts/
+          cp scripts/release-exam-winter.mjs release/scripts/
           cp scripts/collect-ai-access.py release/scripts/
           mkdir -p release/deployment
           cp deployment/sunshine-ai-access.service deployment/sunshine-ai-access.timer release/deployment/

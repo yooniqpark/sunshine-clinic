@@ -7,6 +7,8 @@ import {
   type EventTemplateLocale,
 } from "@yooniqpark/clinic-core/lib/event-template";
 import type { PopupEvent, PopupTheme } from "@/lib/event-popup";
+import { EXAM_WINTER_POSTER, getExamWinterCover } from "./winter-notices";
+import { DECEMBER_LIFTING_LABEL } from "./december-event";
 
 function text(value: EventLocalizedText, locale: EventTemplateLocale) {
   return value[locale]?.trim() || value.ko;
@@ -87,8 +89,13 @@ export async function getManagedPopupEvents(localeInput: string): Promise<PopupE
       ctaFill: `${document.theme.panel}ee`,
       ctaBorder: "transparent",
       ctaLabel: text(document.ctaLabel, locale),
-      posterOverlay: event.slug === "managed-exam-special"
-        ? { kicker: event.tag, titleLines: [title], sub: desc }
+      posterOverlay: event.slug === "managed-exam-special" || event.slug === "managed-december-winter-2026"
+        ? {
+          kicker: event.tag,
+          titleLines: event.slug === "managed-december-winter-2026" ? ["WINTER", "SPECIAL"] : [title],
+          label: event.slug === "managed-december-winter-2026" ? DECEMBER_LIFTING_LABEL[locale] : undefined,
+          sub: event.slug === "managed-december-winter-2026" ? "" : desc,
+        }
         : undefined,
       eyebrow: event.tag,
       title,
@@ -114,6 +121,7 @@ export async function getManagedPopupEvents(localeInput: string): Promise<PopupE
         })),
       })),
       theme: popupTheme,
+      ...(event.slug === "managed-exam-special" && event.photoUrl === EXAM_WINTER_POSTER ? getExamWinterCover(locale) : {}),
     } satisfies PopupEvent;
   });
 }
