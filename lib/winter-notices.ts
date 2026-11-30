@@ -4,7 +4,8 @@ type Locale = "ko" | "en" | "ja" | "zh";
 const localized = (ko: string, en: string, ja: string, zh: string) => ({ ko, en, ja, zh });
 export const WINTER_NOTICE_LOCALES: Locale[] = ["ko", "en", "ja", "zh"];
 const localeOf = (locale: string): Locale => WINTER_NOTICE_LOCALES.includes(locale as Locale) ? locale as Locale : "ko";
-export const EXAM_WINTER_POSTER = "/events/exam-celebration-film-2026-v1.webp";
+export const EXAM_WINTER_POSTER = "/events/exam-celebration-sharp-2026-v2.webp";
+export const EXAM_POSTER_QUALITY = 95;
 export const EXAM_WINTER_EXCLUSIONS = "보톡스 · 염증주사 · 점 제거 · 보험진료 등은 할인 대상에서 제외됩니다.";
 
 const exam = {

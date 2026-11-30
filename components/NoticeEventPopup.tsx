@@ -104,7 +104,7 @@ export function NoticeEventPopup({
           className="flex h-[86svh] max-h-[620px] min-h-[420px] flex-col overflow-hidden rounded-b-[1.5rem] shadow-2xl shadow-black/35 lg:h-auto lg:max-h-none lg:min-h-0 lg:flex-1"
           style={{ background: variant === "december" ? DECEMBER_NOTICE_PALETTE.paper : PAPER }}
         >
-          <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+          <div data-notice-content className={`flex min-h-0 flex-1 flex-col overflow-y-auto ${variant === "december" ? "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : ""}`}>
             {variant === "december" ? <DecemberHoursDetail /> : variant === "holiday" ? <HolidayDetail /> : <SedationDetail />}
           </div>
 

@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
     resolveAlias: { "@clinic/app": "./clinic/index.ts" },
   },
   images: {
+    qualities: [75, 95],
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30d
     // Next 16: 로컬 이미지에 쿼리스트링을 쓰려면 localPatterns 등록이 필수.

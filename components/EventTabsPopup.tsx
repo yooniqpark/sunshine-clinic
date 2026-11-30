@@ -7,6 +7,7 @@ import { ACTIVE_POPUP_EVENTS, type PopupEvent } from "@/lib/event-popup";
 import { ListTable, MatrixTable } from "@/components/EventPriceTables";
 import { localizeEvent, tr } from "@/lib/event-popup-i18n";
 import { hideAllToday, isHiddenToday } from "@/lib/popup-prefs";
+import { EXAM_POSTER_QUALITY, EXAM_WINTER_POSTER } from "@/lib/winter-notices";
 
 const POPUP_ID = "sunshine-events-2026-v4";
 
@@ -201,7 +202,8 @@ export function EventTabsPopup({
                 alt={ev.posterAlt}
                 fill
                 priority
-                sizes="(min-width: 1024px) 410px, 100vw"
+                sizes={ev.poster === EXAM_WINTER_POSTER ? "(min-width: 1024px) 530px, 100vw" : "(min-width: 1024px) 410px, 100vw"}
+                quality={ev.poster === EXAM_WINTER_POSTER ? EXAM_POSTER_QUALITY : undefined}
                 className={
                   ev.posterFit === "contain"
                     ? // 모바일은 위로 붙여 남는 여백이 아래 그라데이션·문구 쪽으로 가게 한다

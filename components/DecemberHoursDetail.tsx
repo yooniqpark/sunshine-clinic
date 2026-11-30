@@ -15,7 +15,7 @@ export function DecemberHoursDetail() {
   const copy = decemberNoticeCopy(useLocale());
   const color = DECEMBER_NOTICE_PALETTE;
   return (
-    <div className="my-auto px-6 py-7 lg:px-8" style={{ color: color.ink }} data-december-hours>
+    <div className="my-auto px-6 py-4 lg:px-8" style={{ color: color.ink }} data-december-hours>
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <Image src="/logo-mark.svg" width={27} height={27} alt="" aria-hidden className="shrink-0 opacity-65" />
@@ -41,7 +41,7 @@ export function DecemberHoursDetail() {
           const closed = day !== null && (DECEMBER_CLOSED_DAYS as readonly number[]).includes(day);
           return (
             <div key={index} data-calendar-day={day ?? undefined} data-closed={closed || undefined}
-              className="flex min-h-[57px] flex-col items-center pt-2 lg:min-h-[62px]"
+              className="flex min-h-[53px] flex-col items-center pt-2 lg:min-h-[56px]"
               style={{ borderTop: index >= 7 ? `1px solid ${color.rule}` : undefined }}>
               {day && <>
                 <span className="flex h-7 w-7 items-center justify-center rounded-full text-[13px] tabular-nums"
