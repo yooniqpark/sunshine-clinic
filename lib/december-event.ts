@@ -14,10 +14,10 @@ const subtitle = words(
   "岁末时光，给自己一份特别的肌肤呵护",
 );
 const closing = words(
-  "더욱 아름답고 자신 있는 연말을 위한 선샤인의원 12월 특별 혜택.",
-  "Sunshine Clinic's December special offers for the year-end season.",
-  "年末に向けたサンシャイン医院の12月特別メニュー。",
-  "Sunshine诊所十二月年末特别优惠。",
+  "당신의 피부를 이해하는 곳, 선샤인의원\n대표원장 1:1 맞춤 진료를 통한 개인별 피부 관리.\n이벤트 기간: 12월 1일 ~ 12월 31일\n모든 이벤트 비용은 부가세 별도입니다.\n시술 가능 여부 및 세부 구성은 진료 후 결정됩니다.\n시술 효과 및 회복 기간은 개인에 따라 차이가 있을 수 있습니다.\n예약 및 문의: 선샤인의원 카카오톡 채널\nSUNSHINE SKIN CLINIC",
+  "Sunshine Clinic, where your skin is understood.\nPersonalized skin care through a one-to-one consultation with the head physician.\nEvent period: December 1–31\nVAT is not included in any event price.\nTreatment suitability and the detailed program are determined after consultation.\nResults and recovery time may vary by individual.\nReservations and inquiries: Sunshine Clinic KakaoTalk channel\nSUNSHINE SKIN CLINIC",
+  "あなたの肌を理解する場所、サンシャイン医院。\n代表院長との1対1の診療による、一人ひとりに合わせたスキンケア。\nイベント期間：12月1日～12月31日\nすべてのイベント料金はVAT別途です。\n施術の適応や詳しい内容は診療後に決定します。\n施術効果や回復期間には個人差があります。\nご予約・お問い合わせ：サンシャイン医院のカカオトークチャンネル\nSUNSHINE SKIN CLINIC",
+  "理解您肌肤的地方，Sunshine诊所。\n由院长提供一对一诊疗，制定个性化肌肤护理。\n活动期间：12月1日至12月31日\n所有活动价格均不含增值税。\n是否适合治疗及具体方案将在诊疗后决定。\n治疗效果及恢复时间可能因人而异。\n预约及咨询：Sunshine诊所KakaoTalk频道\nSUNSHINE SKIN CLINIC",
 );
 
 const sections = [
@@ -58,6 +58,43 @@ const sections = [
       { name: words("입술 필러", "Lip filler", "リップフィラー", "唇部填充"), desc: "1cc", original: "30만원", event: "15만원" },
     ],
   },
+  {
+    slug: "bright-clear",
+    name: words("브라이트 & 클리어", "Bright & Clear", "美白・透明感ケア", "焕亮净肤"),
+    kicker: "04 / BRIGHT & CLEAR",
+    copy: words("맑고 균일한 피부톤을 위한 겨울철 집중 관리", "Focused winter care for a clear, even-looking skin tone", "明るく均一な肌色を目指す冬の集中ケア", "为清透均匀肤色打造冬季集中护理"),
+    rows: [
+      {
+        name: words("홍조 집중 패키지", "Redness Care Package", "赤ら顔集中ケア", "泛红集中护理套餐"),
+        desc: words("브이빔 + GA 필링 + LDM 수분 관리 · 5회", "Vbeam + GA peel + LDM hydration care · 5 sessions", "Vビーム＋GAピーリング＋LDM保湿ケア・5回", "Vbeam＋GA焕肤＋LDM补水护理 · 5次"), event: "80만원",
+      },
+      {
+        name: words("색소 집중 패키지", "Pigmentation Care Package", "色素集中ケア", "色素集中护理套餐"),
+        desc: words("토닝 레이저 + 미백 필링 + LDM 수분 관리 · 5회", "Toning laser + brightening peel + LDM hydration care · 5 sessions", "トーニングレーザー＋美白ピーリング＋LDM保湿ケア・5回", "调色激光＋焕亮焕肤＋LDM补水护理 · 5次"), event: "60만원",
+      },
+      {
+        name: words("트리플 레이저 패키지", "Triple Laser Package", "トリプルレーザーパッケージ", "三重激光套餐"),
+        desc: words("브이빔 + 토닝레이저 2가지 + GA 필링 + 이온자임 / LDM 관리 · 10회", "Vbeam + two toning laser modalities + GA peel + Ionzyme / LDM care · 10 sessions", "Vビーム＋2種類のトーニングレーザー＋GAピーリング＋イオンザイム／LDMケア・10回", "Vbeam＋两种调色激光＋GA焕肤＋Ionzyme／LDM护理 · 10次"), event: "150만원",
+      },
+    ],
+  },
+  {
+    slug: "winter-hair-removal",
+    name: words("윈터 제모", "Winter Hair Removal", "冬の脱毛", "冬季脱毛"),
+    kicker: "05 / WINTER HAIR REMOVAL",
+    copy: words(
+      "다가올 여름을 위한 준비, 지금부터. 노출이 적은 겨울부터 시작하는 레이저 제모. 반복되는 면도의 번거로움을 줄이고, 모발의 성장 주기에 맞춰 매끄러운 피부를 준비하세요. 클라리티 레이저 제모 1년 무제한 프로그램.",
+      "Prepare for the coming summer, starting now. Begin laser hair removal in winter, when skin is less exposed. Reduce repeated shaving and plan care around the hair growth cycle. Clarity laser hair removal: a one-year unlimited program.",
+      "次の夏への準備を、今から。肌の露出が少ない冬に始めるレーザー脱毛。繰り返すシェービングの手間を減らし、毛の成長周期に合わせて肌を整えましょう。クラリティレーザー脱毛・1年間回数無制限プログラム。",
+      "从现在开始，为下一个夏天做好准备。在肌肤暴露较少的冬季开启激光脱毛，减少反复剃毛的麻烦，配合毛发生长周期进行护理。Clarity激光脱毛一年不限次数方案。",
+    ),
+    rows: [
+      { name: words("얼굴 전체", "Full face", "顔全体", "全脸"), desc: words("1년 무제한", "Unlimited for one year", "1年間回数無制限", "一年不限次数"), event: "40만원" },
+      { name: words("인중", "Upper lip", "鼻下", "上唇"), desc: words("1년 무제한", "Unlimited for one year", "1年間回数無制限", "一年不限次数"), event: "15만원" },
+      { name: words("인중 + 앞턱", "Upper lip + front chin", "鼻下＋あご前面", "上唇＋下巴前部"), desc: words("1년 무제한", "Unlimited for one year", "1年間回数無制限", "一年不限次数"), event: "20만원" },
+      { name: words("겨드랑이", "Underarms", "ワキ", "腋下"), desc: words("1년 무제한", "Unlimited for one year", "1年間回数無制限", "一年不限次数"), event: "20만원" },
+    ],
+  },
 ];
 
 // Match the existing managed-event theme mapping in the actual popup.
@@ -84,13 +121,12 @@ export function getDecemberEvent(localeInput: string): PopupEvent {
     ctaLabel: words("12월 혜택 · 가격 보기", "View December offers", "12月の特別価格を見る", "查看十二月优惠")[locale],
     posterOverlay: { kicker: "SUNSHINE DECEMBER · WINTER SPECIAL", titleLines: ["WINTER", "SPECIAL"], label: DECEMBER_LIFTING_LABEL[locale], sub: "" },
     eyebrow: "SUNSHINE DECEMBER · WINTER SPECIAL",
-    title: title[locale], subtitle: subtitle[locale], period: "2026.12",
-    // The supplied sheet does not specify VAT; leave this unconfirmed rather than invent a term.
-    vatNote: "", pillLabel: "DEC WINTER", closingCopy: closing[locale],
+    title: title[locale], subtitle: subtitle[locale], period: "2026.12.01 – 12.31",
+    vatNote: words("부가세(VAT) 별도", "VAT not included", "VAT別途", "不含增值税")[locale], pillLabel: "DEC WINTER", closingCopy: closing[locale],
     categories: sections.map(section => ({
       slug: section.slug, name: section.name[locale], kicker: section.kicker, copy: section.copy[locale],
       rows: section.rows.map(row => ({
-        name: row.name[locale], desc: "desc" in row ? row.desc : undefined,
+        name: row.name[locale], desc: "desc" in row ? (typeof row.desc === "string" ? row.desc : row.desc?.[locale]) : undefined,
         original: "original" in row ? row.original : undefined, event: row.event,
       })),
     })),

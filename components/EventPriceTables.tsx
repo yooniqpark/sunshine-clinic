@@ -163,7 +163,7 @@ export function EventPriceSheet({ event }: { event: PopupEvent }) {
       </div>
 
       <p
-        className="mt-6 rounded-xl px-4 py-3 text-[11px] leading-relaxed"
+        className="mt-6 whitespace-pre-line rounded-xl px-4 py-3 text-[11px] leading-relaxed"
         style={{ background: t.noteBg, color: t.noteText }}
       >
         {localized.closingCopy}
