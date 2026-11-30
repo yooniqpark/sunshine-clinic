@@ -59,6 +59,8 @@ export type PopupEvent = {
    * 이미지에 굽지 않으므로 폰트가 깨지지 않고 번역도 그대로 따라간다.
    */
   posterOverlay?: {
+    placement?: "top";
+    tone?: "ink";
     kicker: string;
     titleLines: string[];
     label?: string;

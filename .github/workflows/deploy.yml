@@ -124,6 +124,7 @@ jobs:
           cp scripts/seed-manual.mjs release/scripts/
           cp scripts/seed-current-events.mjs release/scripts/
           cp scripts/release-exam-winter.mjs release/scripts/
+          cp scripts/release-exam-poster.mjs release/scripts/
           cp scripts/release-december-supplement.mjs release/scripts/
           cp scripts/collect-ai-access.py release/scripts/
           mkdir -p release/deployment

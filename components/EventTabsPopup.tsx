@@ -165,22 +165,25 @@ export function EventTabsPopup({
             className={`relative min-h-0 flex-1 flex-col lg:w-[410px] lg:flex-none ${showPrice ? "hidden lg:block" : "flex lg:block"}`}
             style={{ background: ev.posterBg ?? t.panel }}
           >
-            {/* 모바일은 사진 상단에, 데스크톱은 기존 하단에 문구를 겹쳐 얹는다. */}
+            {/* 천장 여백을 쓰는 커버는 모든 폭에서 상단 유지. 다른 커버의 기존 배치는 유지한다. */}
             {ev.posterOverlay && (
               <div
                 data-event-poster-copy
-                className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-[#142b43]/75 via-[#142b43]/35 to-transparent px-6 pb-10 pt-5 lg:bottom-0 lg:top-auto lg:bg-gradient-to-t lg:from-[#2a1c12]/85 lg:via-[#2a1c12]/45 lg:px-8 lg:pb-10 lg:pt-20"
+                data-event-poster-copy-placement={ev.posterOverlay.placement ?? "responsive"}
+                className={`pointer-events-none absolute inset-x-0 top-0 z-10 px-6 pb-10 pt-5 lg:px-8 ${ev.posterOverlay.placement === "top"
+                  ? "lg:pt-8"
+                  : "bg-gradient-to-b from-[#142b43]/75 via-[#142b43]/35 to-transparent lg:bottom-0 lg:top-auto lg:bg-gradient-to-t lg:from-[#2a1c12]/85 lg:via-[#2a1c12]/45 lg:pb-10 lg:pt-20"}`}
               >
-                <p className="text-[10px] font-bold tracking-[0.2em] text-white/75 lg:tracking-[0.3em] lg:text-white/65">
+                <p className={`text-[10px] font-bold tracking-[0.2em] lg:tracking-[0.3em] ${ev.posterOverlay.tone === "ink" ? "text-[#23344b]/75" : "text-white/75 lg:text-white/65"}`}>
                   {ev.posterOverlay.kicker}
                 </p>
-                <div className="mt-2 flex flex-wrap gap-x-2 font-serif text-[25px] leading-tight text-white lg:mt-0 lg:block lg:text-[28px]">
+                <div className={`mt-2 flex flex-wrap gap-x-2 font-serif text-[25px] leading-tight lg:mt-0 lg:block lg:text-[28px] ${ev.posterOverlay.tone === "ink" ? "text-[#23344b]" : "text-white"}`}>
                   {ev.posterOverlay.titleLines.map((line) => (
                     <p key={line} className="break-keep lg:mt-1.5">{line}</p>
                   ))}
                 </div>
                 {ev.posterOverlay.sub && (
-                  <p className="mt-2 break-keep text-xs leading-relaxed text-white/85 lg:mt-2.5 lg:text-[9.5px] lg:font-semibold lg:tracking-[0.28em] lg:text-white/60">
+                  <p className={`mt-2 break-keep text-xs leading-relaxed lg:mt-2.5 lg:text-[9.5px] lg:font-semibold lg:tracking-[0.28em] ${ev.posterOverlay.tone === "ink" ? "text-[#23344b]/80" : "text-white/85 lg:text-white/60"}`}>
                     {ev.posterOverlay.sub}
                   </p>
                 )}

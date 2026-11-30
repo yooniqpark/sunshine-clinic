@@ -5,6 +5,7 @@ import { normalizeEventTemplateData } from "@yooniqpark/clinic-core/lib/event-te
 import { POPUP_EVENTS } from "../lib/event-popup";
 import { localizeEvent } from "../lib/event-popup-i18n";
 import { buildExamWinterUpdate } from "../lib/exam-winter-update";
+import { buildExamPosterUpdate } from "./release-exam-poster.mjs";
 import {
   DECEMBER_CLOSED_DAYS, DECEMBER_SATURDAY_HOURS, DECEMBER_WEEKDAY_HOURS,
   EXAM_WINTER_EXCLUSIONS, EXAM_WINTER_POSTER, WINTER_NOTICE_LOCALES,
@@ -22,15 +23,30 @@ test("Exam popup, board and admin seed match the new source and all four exclusi
   assert.deepEqual(event.categories[0].rows.map(row => row.event), ["10%", "20%"]);
   assert.equal(event.closingCopy, EXAM_WINTER_EXCLUSIONS);
   assert.equal(seed.body, EXAM_WINTER_EXCLUSIONS);
+  assert.equal(seed.photoUrl, EXAM_WINTER_POSTER);
   for (const locale of WINTER_NOTICE_LOCALES) {
     const localized = localizeEvent(event, locale);
     const source = getExamWinterContent(locale);
     assert.equal(localized.closingCopy, source.closingCopy);
+    assert.equal(localized.poster, EXAM_WINTER_POSTER);
+    assert.equal(localized.posterOverlay?.placement, "top");
+    assert.equal(localized.posterOverlay?.tone, "ink");
     const messages = JSON.parse(readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"));
     const board = messages.v2.events.items.find((row: { slug: string }) => row.slug === "exam-2026");
     assert.deepEqual(board.body, [source.subtitle, source.closingCopy]);
+    assert.equal(board.images[0].src, EXAM_WINTER_POSTER);
+    assert.equal(board.images[0].width, 1122);
+    assert.equal(board.images[0].height, 1402);
     if (locale !== "ko") assert.doesNotMatch(JSON.stringify(source), /[가-힣]/);
   }
+});
+
+test("The new photo-only exam update is guarded and never resets event content", () => {
+  const patch = buildExamPosterUpdate({ ...seed, photoUrl: "/events/exam-special-2026-v4.webp" }, seed);
+  assert.deepEqual(patch, { photoUrl: EXAM_WINTER_POSTER });
+  assert.deepEqual(buildExamPosterUpdate({ ...seed, ...patch }, seed), patch);
+  assert.throws(() => buildExamPosterUpdate({ ...seed, photoUrl: "/uploads/custom.webp" }, seed), /customized/);
+  assert.throws(() => buildExamPosterUpdate(seed, { ...seed, slug: "other" }), /Unexpected/);
 });
 
 test("The scoped exam update is repeatable, rejects changed discounts and never changes visibility or dates", () => {

@@ -9,6 +9,7 @@ import { EventPriceSheet } from "@/components/EventPriceTables";
 import { POPUP_EVENTS } from "@/lib/event-popup";
 import { DecemberHoursDetail } from "@/components/DecemberHoursDetail";
 import { getDecemberEvent } from "@/lib/december-event";
+import { getExamWinterCover } from "@/lib/winter-notices";
 import { useLocale } from "next-intl";
 
 /** 게시판 항목 ↔ 팝업 이벤트 — 가격표를 팝업과 같은 데이터로 그린다 */
@@ -42,6 +43,7 @@ export function EventsBoard({
 }) {
   const contact = useClinicContact();
   const locale = useLocale();
+  const examCover = getExamWinterCover(locale).posterOverlay!;
   const [openSlug, setOpenSlug] = useState<string | null>(items[0]?.slug ?? null);
 
   if (items.length === 0) {
@@ -175,7 +177,7 @@ export function EventsBoard({
                       {coverImages.map((img) => (
                         <figure
                           key={img.src}
-                          className="overflow-hidden rounded-3xl shadow-xl shadow-ink/10"
+                          className="relative overflow-hidden rounded-3xl shadow-xl shadow-ink/10"
                         >
                           <Image
                             src={img.src}
@@ -185,6 +187,15 @@ export function EventsBoard({
                             sizes="(min-width: 768px) 672px, 100vw"
                             className="h-auto w-full max-w-2xl"
                           />
+                          {e.slug === "exam-2026" && (
+                            <div data-exam-board-copy className="pointer-events-none absolute inset-x-0 top-0 px-5 pt-5 text-[#23344b] md:px-9 md:pt-9">
+                              <p className="text-[9px] font-bold tracking-[0.2em] text-[#23344b]/75 md:text-xs">{examCover.kicker}</p>
+                              <div className="mt-2 font-serif text-xl leading-tight md:text-4xl">
+                                {examCover.titleLines.map(line => <p key={line} className="break-keep">{line}</p>)}
+                              </div>
+                              <p className="mt-2 max-w-md break-keep text-[10px] leading-relaxed text-[#23344b]/80 md:text-sm">{examCover.sub}</p>
+                            </div>
+                          )}
                         </figure>
                       ))}
                     </div>
