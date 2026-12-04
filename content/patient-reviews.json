@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "clinic": "sunshine",
+  "verifiedOn": "2026-12-03",
+  "reuseConsentConfirmation": {
+    "confirmedBy": "project-owner",
+    "confirmedOn": "2026-12-03",
+    "scope": "Homepage republication of six short excerpts with masked authors and source dates"
+  },
+  "reviews": [
+    {
+      "id": "naver-snapshot-20261128-01", "clinic": "sunshine", "platform": "naver", "author": "로***",
+      "date": "2026-11-28", "dateKind": "visit", "excerpt": true,
+      "text": {
+        "ko": "분위기도 편안하게 풀어주셔서 너무 좋았습니다!",
+        "en": "They put me at ease, which I really appreciated!",
+        "ja": "リラックスできる雰囲気にしてくださって、とてもよかったです！",
+        "zh": "还帮我缓解了紧张，让我感到很放松，真的很好！"
+      },
+      "sourceReference": "https://booking.naver.com/review/bizes/1698236", "sourceVerified": true,
+      "consentConfirmed": true, "publicationApproved": true
+    },
+    {
+      "id": "naver-snapshot-20261127-02", "clinic": "sunshine", "platform": "naver", "author": "o***",
+      "date": "2026-11-27", "dateKind": "visit", "excerpt": true,
+      "text": {
+        "ko": "다 프라이빗 공간이라 편안하게 대기 가능한 것도 좋았고",
+        "en": "I also liked being able to wait comfortably in a private space",
+        "ja": "すべてプライベートな空間で、ゆったり待てるところもよかったです",
+        "zh": "都是独立空间，可以舒适地等候，这一点也很好"
+      },
+      "sourceReference": "https://booking.naver.com/review/bizes/1698236", "sourceVerified": true,
+      "consentConfirmed": true, "publicationApproved": true
+    },
+    {
+      "id": "kakao-snapshot-20261126-03", "clinic": "sunshine", "platform": "kakao", "author": "꼬***",
+      "date": "2026-11-26", "dateKind": "posted", "excerpt": true,
+      "text": {
+        "ko": "원장님도 질문이 없을 정도로 설명을 잘해주심 더 잘되었으면 합니당",
+        "en": "The doctor explained things so well I had no questions left. Wishing the clinic all the best",
+        "ja": "院長先生も質問が残らないほど丁寧に説明してくださいました。これからも応援しています",
+        "zh": "院长解释得很清楚，几乎没有需要再问的问题。祝诊所越来越好"
+      },
+      "sourceReference": "https://place.map.kakao.com/1439474037#review", "sourceVerified": true,
+      "consentConfirmed": true, "publicationApproved": true
+    },
+    {
+      "id": "naver-snapshot-20261121-04", "clinic": "sunshine", "platform": "naver", "author": "o***",
+      "date": "2026-11-21", "dateKind": "visit", "excerpt": true,
+      "text": {
+        "ko": "실장님도 정말 친절하시고 편안하게 응대해 주셔서 처음부터 끝까지 기분 좋게 진료받았습니다.",
+        "en": "The manager was very kind and welcoming, making the entire visit a pleasant experience.",
+        "ja": "スタッフの方もとても親切で気持ちよく対応してくださり、最初から最後まで快適に診療を受けられました。",
+        "zh": "接待负责人也很亲切，让人感到放松，从开始到结束整个就诊过程都很愉快。"
+      },
+      "sourceReference": "https://booking.naver.com/review/bizes/1698236", "sourceVerified": true,
+      "consentConfirmed": true, "publicationApproved": true
+    },
+    {
+      "id": "kakao-snapshot-20261014-05", "clinic": "sunshine", "platform": "kakao", "author": "주***",
+      "date": "2026-10-14", "dateKind": "posted", "excerpt": true,
+      "text": {
+        "ko": "시술 중간중간에도 괜찮은지 계속 체크해주시고",
+        "en": "They kept checking whether I was comfortable throughout the procedure",
+        "ja": "施術の途中も、大丈夫かどうか何度も確認してくださって",
+        "zh": "治疗过程中也一直确认我是否感觉舒适"
+      },
+      "sourceReference": "https://place.map.kakao.com/1439474037#review", "sourceVerified": true,
+      "consentConfirmed": true, "publicationApproved": true
+    },
+    {
+      "id": "kakao-snapshot-20261006-06", "clinic": "sunshine", "platform": "kakao", "author": "코***",
+      "date": "2026-10-06", "dateKind": "posted", "excerpt": true,
+      "text": {
+        "ko": "접근성도 좋고 내부도 깨끗해서 올 때마다 안심이 됩니다 ㅎㅎ",
+        "en": "It is easy to get to and clean inside, so I feel at ease every time I visit",
+        "ja": "アクセスもよく院内も清潔なので、来るたびに安心できます",
+        "zh": "交通方便，内部也很干净，每次来都很安心"
+      },
+      "sourceReference": "https://place.map.kakao.com/1439474037#review", "sourceVerified": true,
+      "consentConfirmed": true, "publicationApproved": true
+    }
+  ]
+}

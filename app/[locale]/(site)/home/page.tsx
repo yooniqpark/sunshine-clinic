@@ -14,6 +14,7 @@ import { ArrowUpRightIcon } from "@/components/icons";
 import { homeCopy, homeMetadata } from "@/lib/home-seo";
 import { getManagedPopupEvents } from "@/lib/managed-events";
 import { AiConcierge } from "../_components/AiConcierge";
+import { PatientReviews } from "../_components/PatientReviews";
 
 export const dynamic = "force-dynamic";
 
@@ -196,6 +197,8 @@ export default async function PreviewHome({
           </Link>
         </div>
       </GlassRise>
+
+      <PatientReviews locale={locale} preview={process.env.NODE_ENV === "development" && process.env.CLINIC_FACTORY_PREVIEW === "true"} />
 
       {/* The home-only treatment / contact ending is composed outside main in the locale shell. */}
     </>
