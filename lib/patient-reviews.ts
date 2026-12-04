@@ -60,7 +60,6 @@ export function getPatientReviews(locale: string, sourcePreview = false) {
 
 export const PATIENT_REVIEW_COPY = {
   ko: {
-    title: "방문하신 분들의 이야기",
     description: "선샤인에서의 시간을 전해주신 네이버·카카오 후기",
     note: "개인의 경험을 담은 후기이며, 진료 결과를 보장하지 않습니다.",
     platform: { naver: "네이버", kakao: "카카오맵" },
@@ -73,7 +72,6 @@ export const PATIENT_REVIEW_COPY = {
     previewText: "동의받은 실제 후기 본문을 이 카드에 표시합니다.\n작성자와 날짜도 원문을 확인한 뒤 함께 넣습니다.",
   },
   en: {
-    title: "Words from our visitors",
     description: "Experiences at Sunshine, shared on Naver and Kakao Map",
     note: "Reviews reflect individual experiences and do not guarantee treatment outcomes.",
     platform: { naver: "Naver", kakao: "Kakao Map" },
@@ -86,7 +84,6 @@ export const PATIENT_REVIEW_COPY = {
     previewText: "An actual review with reuse consent will appear here.\nThe author and date will be checked against the source.",
   },
   ja: {
-    title: "ご来院された方の声",
     description: "Naver・Kakao Mapに寄せられたサンシャインでの体験",
     note: "個人の体験に基づく感想であり、診療結果を保証するものではありません。",
     platform: { naver: "Naver", kakao: "Kakao Map" },
@@ -99,7 +96,6 @@ export const PATIENT_REVIEW_COPY = {
     previewText: "再掲載の同意を得た実際の口コミを表示します。\n投稿者と日付も原文で確認して掲載します。",
   },
   zh: {
-    title: "来访者的分享",
     description: "发布在Naver与Kakao Map上的Sunshine就诊体验",
     note: "评价仅反映个人体验，并不保证诊疗效果。",
     platform: { naver: "Naver", kakao: "Kakao Map" },
