@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     qualities: [75, 95],
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30d
     // Next 16: 로컬 이미지에 쿼리스트링을 쓰려면 localPatterns 등록이 필수.
     // 첫 항목으로 쿼리 없는 모든 로컬 경로를 허용하고,

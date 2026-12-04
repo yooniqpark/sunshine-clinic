@@ -58,7 +58,8 @@ jobs:
 
       - name: Verify package and locale content
         run: |
-          test "$(node -p "require('./node_modules/@yooniqpark/clinic-core/package.json').version")" = "0.2.3"
+          test "$(node -p "require('./node_modules/@yooniqpark/clinic-core/package.json').version")" = "0.2.4"
+          node scripts/optimize-team-portrait.mjs --check
           npm run locale:check
           npx tsx --test scripts/home-closing.test.ts scripts/ai-concierge.test.ts scripts/ai-concierge-header.test.ts
           npx tsx --test scripts/event-prices.test.mjs

@@ -221,7 +221,7 @@ export const doctors = [
     role: "대표원장",
     focus: "리프팅 · 안티에이징",
     initials: "K",
-    photo: "/team/kim.jpg",
+    photo: "/team/kim-2000.webp",
   },
 ];
 
