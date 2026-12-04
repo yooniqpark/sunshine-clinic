@@ -150,7 +150,7 @@ export default async function AboutPage({
           <Reveal>
             <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-ink/5">
               <Image
-                src="/team/kim.jpg"
+                src="/team/kim-2000.webp"
                 alt={t("directorName")}
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
