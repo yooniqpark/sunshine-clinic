@@ -87,6 +87,13 @@ test("The selected clean editorial cards stay white with a subtle avatar and rul
   assert.match(css, /\.next \{ right: -22px;/);
 });
 
+test("The review section keeps only the small accessible heading, without the removed large title", () => {
+  const component = readFileSync(new URL("../app/[locale]/(site)/_components/PatientReviews.tsx", import.meta.url), "utf8");
+  assert.match(component, /<h2 id="patient-reviews-title" className=\{styles\.eyebrow\}>PATIENT REVIEWS<\/h2>/);
+  assert.doesNotMatch(component, /copy\.title|styles\.title/);
+  for (const locale of REVIEW_LOCALES) assert.equal("title" in PATIENT_REVIEW_COPY[locale], false);
+});
+
 test("Carousel keeps native swiping, keyboard navigation, pause and reduced-motion support", () => {
   const component = readFileSync(new URL("../app/[locale]/(site)/_components/PatientReviewCarousel.tsx", import.meta.url), "utf8");
   assert.match(component, /prefers-reduced-motion: reduce/);

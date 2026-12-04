@@ -1,7 +1,6 @@
 .section { scroll-margin-top: 96px; padding: clamp(64px, 8vw, 116px) 0; background: #f6f2ec; color: var(--sunshine-ink, #211c17); }
 .frame { width: calc(100% - clamp(40px, 7vw, 112px)); max-width: 1280px; margin: 0 auto; }
-.eyebrow { color: #86624b; font-size: 12px; font-weight: 600; letter-spacing: .24em; }
-.title { margin: 15px 0 0; font-family: var(--font-serif); font-size: clamp(30px, 3.9vw, 58px); font-weight: 400; line-height: 1.25; letter-spacing: -.035em; text-wrap: balance; }
+.eyebrow { margin: 0; color: #86624b; font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: .24em; }
 .rule { height: 1px; margin-top: 30px; background: #d9cdbf; }
 .description { color: #685e53; font-size: 15px; line-height: 1.7; }
 .carousel { position: relative; margin-top: 18px; }

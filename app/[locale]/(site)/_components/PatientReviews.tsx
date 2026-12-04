@@ -15,8 +15,7 @@ export function PatientReviews({ locale: localeInput, preview = false, records }
   return (
     <section id="reviews" className={styles.section} aria-labelledby="patient-reviews-title" data-patient-reviews data-review-design="clean-editorial" data-review-mode={placeholder ? "preview" : preview ? "source-preview" : "approved"}>
       <div className={styles.frame}>
-        <p className={styles.eyebrow}>PATIENT REVIEWS</p>
-        <h2 id="patient-reviews-title" className={styles.title}>{copy.title}</h2>
+        <h2 id="patient-reviews-title" className={styles.eyebrow}>PATIENT REVIEWS</h2>
         <div className={styles.rule} aria-hidden="true" />
         <PatientReviewCarousel count={cards.length} controls={copy.controls}
           intro={<p className={styles.description}>{placeholder ? copy.previewLabel : preview ? copy.sourcePreviewLabel : copy.description}</p>}>
