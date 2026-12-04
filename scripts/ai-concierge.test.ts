@@ -11,6 +11,20 @@ import {
   requestClinicChatOpen,
 } from "../lib/clinic-chat-events";
 
+test("the actual chat panel and conversation surfaces stay opaque on every locale", () => {
+  const widget = readFileSync(new URL("../components/ChatWidget.tsx", import.meta.url), "utf8");
+  assert.match(widget, /data-chat-panel\s+className=\{`[^`]*\bbg-cream\b/);
+  assert.doesNotMatch(widget, /bg-white\/25|rounded-bl-md bg-white\/70|rounded-br-md bg-brand\/90/);
+  assert.match(widget, /data-chat-toolbar className="[^"]*bg-cream/);
+  assert.match(widget, /data-chat-message=\{m\.role\}/);
+  assert.match(widget, /rounded-br-md bg-brand text-white/);
+  assert.match(widget, /rounded-bl-md bg-white text-ink/);
+  for (const surface of ["booking-card", "input-shell", "loading"]) {
+    assert.match(widget, new RegExp(`data-chat-${surface} className="[^"\n]*bg-white(?: |")`));
+  }
+  assert.doesNotMatch(widget, /drop-shadow-\[0_1px_2px_rgba\(0,0,0,0\.35\)\]/);
+});
+
 test("the landing and floating control share the original chat icon without a new renderer", () => {
   const widget = readFileSync(new URL("../components/ChatWidget.tsx", import.meta.url), "utf8");
   const section = readFileSync(new URL("../app/[locale]/(site)/_components/AiConcierge.tsx", import.meta.url), "utf8");
