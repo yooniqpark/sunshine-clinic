@@ -1,9 +1,8 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
-import { listBlogPosts } from "@/lib/blog";
-import { journalCoverPath, journalMetadata, publicJournalPosts } from "@/lib/blog-seo";
+import { listPublicBlogPostSummaries } from "@/lib/blog";
+import { journalCoverPath, journalMetadata } from "@/lib/blog-seo";
 import { clinicConfig } from "@/clinic.config";
 import { SITE_URL } from "@yooniqpark/clinic-core/lib/seo";
 import Director from "./Director";
@@ -15,16 +14,21 @@ const date = (value: string) => new Date(value).toLocaleDateString("ko-KR", { ti
 
 function PreviewImage({ src, featured = false }: { src: string | null; featured?: boolean }) {
   const className = featured ? s.featuredImage : s.thumbnail;
-  return src
-    ? <Image src={src} alt="" width={480} height={480} className={className} unoptimized />
-    : <span className={`${className} ${s.imagePlaceholder}`} aria-hidden="true">S</span>;
+  if (!src) return <span className={`${className} ${s.imagePlaceholder}`} aria-hidden="true">S</span>;
+  // Keep the image itself as the existing grid item. A picture/source wrapper
+  // changes implicit grid placement in some browsers, even with display:contents.
+  // eslint-disable-next-line @next/next/no-img-element -- The private endpoint supplies bounded, cached WebP derivatives.
+  return <img src={`${src}&w=${featured ? 1200 : 240}&format=webp`} alt="" width={480} height={480} className={className}
+    srcSet={[240, 480, 1200].map(width => `${src}&w=${width}&format=webp ${width}w`).join(", ")}
+    sizes={featured ? "(max-width: 600px) calc(100vw - 86px), (max-width: 800px) 130px, 180px" : "(max-width: 600px) 72px, (max-width: 800px) 88px, 104px"}
+    loading="lazy" decoding="async" />;
 }
 
 export default async function Journal({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (locale !== "ko") notFound();
   setRequestLocale(locale);
-  const posts = publicJournalPosts(await listBlogPosts());
+  const posts = await listPublicBlogPostSummaries();
   const featured = posts[0];
   return <section className={s.journal}><div className={s.layout}><Director /><main>
     <span className={s.eyebrow}>SUNSHINE CLINIC BLOG</span><h1 className={s.title}>Doctor’s Blog</h1>

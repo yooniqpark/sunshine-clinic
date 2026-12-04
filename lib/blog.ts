@@ -8,6 +8,7 @@ import { XMLParser } from 'fast-xml-parser';
 import { randomUUID } from 'node:crypto';
 import { mkdir,writeFile,readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { queryBlogPostSummaries, queryBlogCover, deduplicateBlogSummaries } from './blog-list';
 
 export type BlogPost={id:string;title:string;category:string;excerpt:string;html:string;coverUrl:string;sourceName:string;published:boolean;createdAt:string;updatedAt:string};
 const group='clinic-blog';
@@ -16,6 +17,13 @@ const mammoth=mammothBase as typeof mammothBase & {transforms:{paragraph:(fn:(no
 export async function blogAdmin(){const s=await auth();return s?.user && (s.user as {role?:string}).role==='ADMIN'?s.user:null;}
 function parse(value:string):BlogPost|null{try{const post=JSON.parse(value) as BlogPost;return {...post,category:post.category==='닥터스 노트'?'닥터스 블로그':post.category};}catch{return null;}}
 export async function listBlogPosts(includeDrafts=false){const rows=await prisma.siteContent.findMany({where:{group,locale:'ko',field:'post'},orderBy:{updatedAt:'desc'}});return rows.map(r=>parse(r.value)).filter((p):p is BlogPost=>!!p&&(includeDrafts||p.published)).sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt));}
+export const listBlogPostSummaries = (includeDrafts=false) => queryBlogPostSummaries(prisma, includeDrafts);
+export const getBlogCover = (id:string) => queryBlogCover(prisma, id);
+export async function listPublicBlogPostSummaries(){
+ const posts=await listBlogPostSummaries();
+ // Only the verified pair needs body comparison. Never load every document for a list.
+ return deduplicateBlogSummaries(posts,getBlogPost);
+}
 export async function getBlogPost(id:string){if(!/^[a-zA-Z0-9-]{1,80}$/.test(id))return null;const row=await prisma.siteContent.findUnique({where:{group_slug_locale_field:{group,slug:id,locale:'ko',field:'post'}}});return row?parse(row.value):null;}
 export async function saveBlogPost(post:BlogPost,userId?:string){await prisma.siteContent.upsert({where:{group_slug_locale_field:{group,slug:post.id,locale:'ko',field:'post'}},create:{group,slug:post.id,locale:'ko',field:'post',value:JSON.stringify(post),updatedBy:userId},update:{value:JSON.stringify(post),updatedBy:userId}});return post;}
 function sourceRoot(){return process.env.CLINIC_UPLOAD_DIR?path.join(path.dirname(path.resolve(process.env.CLINIC_UPLOAD_DIR)),'blog-source'):path.join(process.cwd(),'.blog-source');}
