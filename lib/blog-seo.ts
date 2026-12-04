@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import sanitizeHtml from "sanitize-html";
 import type { BlogPost } from "./blog";
+import type { BlogPostSummary } from "./blog-list";
 
 export const JOURNAL_PATH = "/journal";
 export const JOURNAL_TITLE = "닥터스 블로그";
@@ -37,8 +38,8 @@ export function hasJournalCover(cover?: string) {
   return Boolean(cover && COVER_DATA.test(cover) && cover.length <= 17_000_000);
 }
 
-export function journalCoverPath(post: Pick<BlogPost, "id" | "coverUrl" | "updatedAt">) {
-  return hasJournalCover(post.coverUrl) ? `${journalPostPath(post.id)}/cover?v=${encodeURIComponent(post.updatedAt)}` : null;
+export function journalCoverPath(post: Pick<BlogPost, "id" | "coverUrl" | "updatedAt"> | Pick<BlogPostSummary, "id" | "hasCover" | "updatedAt">) {
+  return ("hasCover" in post ? post.hasCover : hasJournalCover(post.coverUrl)) ? `${journalPostPath(post.id)}/cover?v=${encodeURIComponent(post.updatedAt)}` : null;
 }
 
 const absolute = (site: string, path: string) => new URL(path, site).href;

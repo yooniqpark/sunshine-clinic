@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Reveal } from "@/components/Reveal";
 import { HomePopups } from "@/components/HomePopups";
+import { HomeHeroVideo } from "@/components/HomeHeroVideo";
 import { LiftingDeviceSlider } from "../_components/LiftingDeviceSlider";
 import { SignatureShowcase } from "../_components/SignatureShowcase";
 import { SunshineStandardSplit } from "../_components/SunshineStandardSplit";
@@ -53,15 +54,8 @@ export default async function PreviewHome({
 
       {/* ═══════ 1. HERO — 풀스크린 영상 ═══════ */}
       <section className="relative h-screen w-full overflow-hidden bg-ink text-cream">
-        <video
-          src="/clinic/hero.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/clinic/hero-panorama.jpg"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-        />
+        <link rel="preload" as="image" href="/clinic/hero-poster-v1.webp" fetchPriority="high" />
+        <HomeHeroVideo />
         <div
           className="pointer-events-none absolute inset-0"
           style={{

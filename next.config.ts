@@ -25,6 +25,13 @@ const nextConfig: NextConfig = {
       { pathname: "/devices/**", search: "?v=4" },
     ],
   },
+  async headers() {
+    // These versioned derivatives never overwrite the retained source assets.
+    return ["/clinic/hero-2400-v1.mp4", "/clinic/hero-1920-v1.mp4", "/clinic/hero-poster-v1.webp"].map(source => ({
+      source,
+      headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+    }));
+  },
   async rewrites() {
     return {
       // beforeFiles runs before Next.js checks the filesystem/routing,

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef, useState, useEffect } from "react";
 import { Link } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
+import { createVisibleAnimationLoop } from "@/lib/visible-animation-loop";
 
 type Item = {
   slug: string;
@@ -32,69 +33,20 @@ export function SignatureShowcase({ items }: { items: Item[] }) {
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
   const pausedUntilRef = useRef(0);
-  const cardMetaRef = useRef<{ center: number; halfW: number; el: HTMLElement }[]>([]);
-  const viewportRef = useRef({ width: 0, halfW: 0 });
-  const rafPendingRef = useRef(0);
-
-  // 카드 위치 캐싱 — layout 읽기를 rAF 밖에서만 수행
-  function measure() {
-    const el = scrollerRef.current;
-    if (!el) return;
-    viewportRef.current.width = el.clientWidth;
-    viewportRef.current.halfW = el.clientWidth / 2;
-    const cards = el.querySelectorAll<HTMLElement>("[data-card]");
-    const meta: { center: number; halfW: number; el: HTMLElement }[] = [];
-    cards.forEach((card) => {
-      // offsetLeft/offsetWidth는 layout thrash 없이 캐시 가능
-      const halfW = card.offsetWidth / 2;
-      meta.push({ center: card.offsetLeft + halfW, halfW, el: card });
-    });
-    cardMetaRef.current = meta;
-  }
-
-  // 아치(커버플로우) 효과 제거 — 모든 카드를 동일한 크기·정면으로 평평하게 슬라이딩.
-  // 혹시 남아있을 수 있는 인라인 transform만 정리한다.
-  function applyCoverflow() {
-    for (const m of cardMetaRef.current) {
-      m.el.style.transform = "";
-      m.el.style.opacity = "";
-    }
-  }
-
-  function scheduleApply() {
-    if (rafPendingRef.current) return;
-    rafPendingRef.current = window.requestAnimationFrame(() => {
-      rafPendingRef.current = 0;
-      applyCoverflow();
-    });
-  }
 
   useEffect(() => {
     const el = scrollerRef.current;
     if (!el) return;
-    measure();
-    applyCoverflow();
-    setCanPrev(el.scrollLeft > 4);
-    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
-
     const onScroll = () => {
       setCanPrev(el.scrollLeft > 4);
       setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
-      scheduleApply();
     };
-    const onResize = () => {
-      measure();
-      scheduleApply();
-    };
+    onScroll();
     el.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onResize);
-    // 이미지 로드 후 offsetLeft 확정된 뒤 한 번 더
-    const t = window.setTimeout(() => { measure(); applyCoverflow(); }, 700);
+    window.addEventListener("resize", onScroll);
     return () => {
       el.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
-      window.clearTimeout(t);
-      if (rafPendingRef.current) window.cancelAnimationFrame(rafPendingRef.current);
+      window.removeEventListener("resize", onScroll);
     };
   }, [items.length]);
 
@@ -104,8 +56,9 @@ export function SignatureShowcase({ items }: { items: Item[] }) {
     const el = scrollerRef.current;
     if (!el || items.length <= 1) return;
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = false;
+    let ready = false;
 
     const onTouchStart = () => {
       pausedUntilRef.current = Number.MAX_SAFE_INTEGER;
@@ -117,17 +70,13 @@ export function SignatureShowcase({ items }: { items: Item[] }) {
     el.addEventListener("touchend", onTouchEnd, { passive: true });
     el.addEventListener("touchcancel", onTouchEnd, { passive: true });
 
-    let raf = 0;
-    let lastTs = 0;
     const SPEED = 55;
     // scrollLeft 정수 반올림으로 소수점 이동량이 버려져 끊겨 보이는 것을 막기 위해
     // 위치를 float으로 직접 관리하고, 사용자 스크롤로 어긋나면 재동기화한다.
     let pos = el.scrollLeft;
 
-    const tick = (ts: number) => {
-      const dt = lastTs === 0 ? 0 : Math.min(64, ts - lastTs);
-      lastTs = ts;
-      if (!document.hidden && ts > pausedUntilRef.current) {
+    const loop = createVisibleAnimationLoop((dt, ts) => {
+      if (ts > pausedUntilRef.current) {
         if (Math.abs(el.scrollLeft - pos) > 1.5) pos = el.scrollLeft; // 사용자 이동 반영
         const delta = (SPEED * dt) / 1000;
         const nearEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
@@ -140,21 +89,43 @@ export function SignatureShowcase({ items }: { items: Item[] }) {
         } else {
           pos += delta;
           el.scrollLeft = pos;
-          applyCoverflow(); // 스크롤 이벤트 자동 발화하지만 즉시 반영
         }
       } else {
         pos = el.scrollLeft;
       }
-      raf = window.requestAnimationFrame(tick);
+    }, {
+      request: callback => window.requestAnimationFrame(callback),
+      cancel: id => window.cancelAnimationFrame(id),
+    });
+    const sync = () => {
+      if (ready && inView && !document.hidden && !motion.matches) {
+        pos = el.scrollLeft;
+        loop.start();
+        el.dataset.signatureAutoplay = "running";
+      } else {
+        loop.stop();
+        el.dataset.signatureAutoplay = "paused";
+      }
     };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    }, { threshold: 0.01 });
+    observer.observe(el);
+    motion.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
 
     const startId = window.setTimeout(() => {
-      raf = window.requestAnimationFrame(tick);
+      ready = true;
+      sync();
     }, 600);
 
     return () => {
       window.clearTimeout(startId);
-      if (raf) window.cancelAnimationFrame(raf);
+      loop.stop();
+      observer.disconnect();
+      motion.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
       el.removeEventListener("touchstart", onTouchStart);
       el.removeEventListener("touchend", onTouchEnd);
       el.removeEventListener("touchcancel", onTouchEnd);
@@ -209,9 +180,10 @@ export function SignatureShowcase({ items }: { items: Item[] }) {
             behavior: "smooth"를 명시적으로 넘긴다. */}
         <ul
           ref={scrollerRef}
+          data-signature-autoplay="paused"
           className="flex touch-pan-x items-center gap-2 overflow-x-auto overscroll-x-contain px-5 pb-8 pt-4 [-ms-overflow-style:none] [-webkit-overflow-scrolling:touch] [scrollbar-width:none] lg:gap-3 lg:px-8 lg:pb-24 lg:pt-16 [&::-webkit-scrollbar]:hidden"
         >
-          {items.map((d, i) => (
+          {items.map(d => (
             <li
               key={d.slug}
               data-card
@@ -227,7 +199,7 @@ export function SignatureShowcase({ items }: { items: Item[] }) {
                     src={d.img}
                     alt={`${d.categoryLabel} ${d.name}`}
                     fill
-                    priority={i < 5}
+                    loading="lazy"
                     sizes="(max-width: 1024px) 285px, 360px"
                     className="object-cover object-center"
                   />

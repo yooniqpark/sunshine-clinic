@@ -4,8 +4,8 @@ import { localeUrl } from "@yooniqpark/clinic-core/lib/seo";
 import { getConcernsByCategory } from "@/lib/concerns";
 import koDevices from "@/content/devices-ko.json";
 import type { DeviceDetail } from "@/lib/devices";
-import { listBlogPosts } from '@/lib/blog';
-import { journalPostPath, publicJournalPosts } from '@/lib/blog-seo';
+import { listPublicBlogPostSummaries } from '@/lib/blog';
+import { journalPostPath } from '@/lib/blog-seo';
 export const dynamic = 'force-dynamic';
 
 const CATEGORIES = ["lifting", "anti-aging", "whitening", "acne", "skin-disease"];
@@ -54,7 +54,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  const journalPosts = publicJournalPosts(await listBlogPosts());
+  const journalPosts = await listPublicBlogPostSummaries();
   const lastJournalEdit = journalPosts.reduce((latest, post) => Math.max(latest, Date.parse(post.updatedAt) || 0), 0);
   entries.push({ url: localeUrl("ko", "/journal"), lastModified: lastJournalEdit ? new Date(lastJournalEdit) : undefined, changeFrequency: "weekly", priority: 0.6 });
   for (const post of journalPosts) {

@@ -77,14 +77,15 @@ export function PhilosophyLines() {
     if (!root) return;
     const words = [...root.querySelectorAll<HTMLElement>("[data-wi]")];
     const n = words.length;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      words.forEach((w) => w.style.setProperty("--wp", "1"));
-      return;
-    }
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = false;
     let raf = 0;
     const update = () => {
       raf = 0;
+      if (motion.matches) {
+        words.forEach(w => w.style.setProperty("--wp", "1"));
+        return;
+      }
       const rect = root.getBoundingClientRect();
       const vh = window.innerHeight;
       // 화면 하단 90% 지점에 들어올 때 시작 → 상단 35% 지점에서 완료 (한 템포 빠르게)
@@ -95,17 +96,30 @@ export function PhilosophyLines() {
       }
     };
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
+      if (inView && !document.hidden && !motion.matches && !raf) raf = requestAnimationFrame(update);
     };
+    const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
+    const visibility = () => { if (document.hidden) stop(); else if (inView) update(); };
+    const motionChange = () => { stop(); update(); };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      stop();
+      update();
+    }, { rootMargin: "200px" });
+    observer.observe(root);
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
+    document.addEventListener("visibilitychange", visibility);
+    motion.addEventListener("change", motionChange);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", visibility);
+      motion.removeEventListener("change", motionChange);
+      observer.disconnect();
+      stop();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [locale]);
 
   return (
