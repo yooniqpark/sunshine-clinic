@@ -590,7 +590,7 @@ export function ChatWidget() {
         </button>
       </div>
 
-      {/* ════════════ Shared opaque chat panel, expands on chat ════════════ */}
+      {/* ════════════ DESKTOP — Chat mode (glass container, expands on chat) ════════════ */}
       {chatOpen && (() => {
         const hasChat = (messages.length > 0 || loading) && !chatMinimized && !closing;
         // 모바일 폭 단계: 등장 전 270 → 입력박스 상태 330 → 대화 중 전체 폭
@@ -636,7 +636,7 @@ export function ChatWidget() {
 
             <div
               data-chat-panel
-              className={`relative mx-auto flex w-full flex-col overflow-hidden rounded-[1.75rem] border border-line bg-cream transition-[max-width] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`relative mx-auto flex w-full flex-col overflow-hidden rounded-[1.75rem] border border-white/40 bg-white/25 backdrop-blur-2xl transition-[max-width] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 mobileIdle
                   ? "max-w-[calc(100vw-1.5rem)] duration-[1100ms] delay-0"
                   : closing
@@ -667,7 +667,7 @@ export function ChatWidget() {
                     : "max-h-0 opacity-0 duration-[500ms] delay-0"
                 }`}
               >
-                <div data-chat-toolbar className="flex items-center justify-between border-b border-line bg-cream px-2.5 py-1">
+                <div data-chat-toolbar className="flex items-center justify-between border-b border-white/25 px-2.5 py-1">
                   <button
                     type="button"
                     onClick={() => {
@@ -680,7 +680,7 @@ export function ChatWidget() {
                     }}
                     aria-label={t("closeLabel")}
                     title={t("closeLabel")}
-                    className="grid h-6 w-6 place-items-center rounded-full text-ink-soft transition hover:bg-sand"
+                    className="grid h-6 w-6 place-items-center rounded-full text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] transition hover:bg-white/30"
                   >
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                       <path
@@ -711,7 +711,7 @@ export function ChatWidget() {
                     }}
                     aria-label={t("clearLabel")}
                     title={t("clearLabel")}
-                    className="grid h-6 w-6 place-items-center rounded-full text-ink-soft transition hover:bg-sand"
+                    className="grid h-6 w-6 place-items-center rounded-full text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] transition hover:bg-white/30"
                   >
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                       <path
@@ -727,7 +727,7 @@ export function ChatWidget() {
                 <div
                   ref={scrollRef}
                   data-chat-messages
-                  className="max-h-[55vh] space-y-2 overflow-y-auto px-3.5 pb-2 pt-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  className="max-h-[55vh] space-y-2 overflow-y-auto bg-cream px-3.5 pb-2 pt-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                   style={
                     kbOffset
                       ? { maxHeight: `max(120px, calc(100vh - ${kbOffset + 230}px))` }
@@ -738,7 +738,7 @@ export function ChatWidget() {
                     m.booking ? (
                       /* ── 예약 도우미 카드 — 상담 내용 저장 안내 + 채팅 내 바로 예약 ── */
                       <div key={i} className="flex animate-msg-in justify-start">
-                        <div data-chat-booking-card className="w-[88%] rounded-2xl rounded-bl-md border border-brand-soft bg-white p-3.5 shadow-sm shadow-ink/5">
+                        <div data-chat-booking-card className="w-[88%] rounded-2xl rounded-bl-md border border-brand-soft/70 bg-white/85 p-3.5 shadow-sm shadow-ink/5 backdrop-blur">
                           <p className="flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-brand-dark">
                             <CalendarIcon className="h-3.5 w-3.5" />
                             {t("bookingCardTitle")}
@@ -779,8 +779,8 @@ export function ChatWidget() {
                         data-chat-message={m.role}
                         className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                           m.role === "user"
-                            ? "rounded-br-md bg-brand text-white shadow-sm shadow-brand/10"
-                            : "rounded-bl-md bg-white text-ink shadow-sm shadow-ink/5"
+                            ? "rounded-br-md bg-brand/90 text-white shadow-sm shadow-brand/10"
+                            : "rounded-bl-md bg-white/70 text-ink shadow-sm shadow-ink/5"
                         }`}
                       >
                         {m.text}
@@ -790,7 +790,7 @@ export function ChatWidget() {
                   )}
                   {loading && (
                     <div className="flex animate-msg-in justify-start">
-                      <div data-chat-loading className="flex items-center gap-1.5 rounded-2xl rounded-bl-md bg-white px-4 py-3 shadow-sm shadow-ink/5">
+                      <div data-chat-loading className="flex items-center gap-1.5 rounded-2xl rounded-bl-md bg-white/70 px-4 py-3 shadow-sm shadow-ink/5">
                         <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-ink-soft/60 [animation-delay:-0.3s]" />
                         <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-ink-soft/60 [animation-delay:-0.15s]" />
                         <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-ink-soft/60" />
@@ -813,9 +813,9 @@ export function ChatWidget() {
                   e.preventDefault();
                   ask(input);
                 }}
-                className="flex items-center gap-2 border-t border-line px-4 py-3"
+                className="flex items-center gap-2 border-t border-white/40 px-4 py-3"
               >
-                <div data-chat-input-shell className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-white px-3 py-1.5">
+                <div data-chat-input-shell className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-white/60 bg-white/70 px-3 py-1.5 backdrop-blur">
                   <input
                     ref={inputRef}
                     autoFocus={

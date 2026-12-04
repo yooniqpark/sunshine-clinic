@@ -11,18 +11,18 @@ import {
   requestClinicChatOpen,
 } from "../lib/clinic-chat-events";
 
-test("the actual chat panel and conversation surfaces stay opaque on every locale", () => {
+test("only the scrolling conversation is opaque while the original glass panel and input stay unchanged", () => {
   const widget = readFileSync(new URL("../components/ChatWidget.tsx", import.meta.url), "utf8");
-  assert.match(widget, /data-chat-panel\s+className=\{`[^`]*\bbg-cream\b/);
-  assert.doesNotMatch(widget, /bg-white\/25|rounded-bl-md bg-white\/70|rounded-br-md bg-brand\/90/);
-  assert.match(widget, /data-chat-toolbar className="[^"]*bg-cream/);
+  assert.match(widget, /data-chat-panel\s+className=\{`[^`]*border-white\/40 bg-white\/25 backdrop-blur-2xl/);
+  assert.match(widget, /data-chat-messages\s+className="[^"]*overflow-y-auto bg-cream/);
+  assert.match(widget, /data-chat-input-shell className="[^"]*border-white\/60 bg-white\/70[^"\n]*backdrop-blur/);
+  assert.match(widget, /data-chat-toolbar className="[^"]*border-white\/25 px-/);
+  assert.doesNotMatch(widget, /data-chat-toolbar className="[^"]*bg-cream/);
   assert.match(widget, /data-chat-message=\{m\.role\}/);
-  assert.match(widget, /rounded-br-md bg-brand text-white/);
-  assert.match(widget, /rounded-bl-md bg-white text-ink/);
-  for (const surface of ["booking-card", "input-shell", "loading"]) {
-    assert.match(widget, new RegExp(`data-chat-${surface} className="[^"\n]*bg-white(?: |")`));
-  }
-  assert.doesNotMatch(widget, /drop-shadow-\[0_1px_2px_rgba\(0,0,0,0\.35\)\]/);
+  assert.match(widget, /rounded-br-md bg-brand\/90 text-white/);
+  assert.match(widget, /rounded-bl-md bg-white\/70 text-ink/);
+  assert.match(widget, /data-chat-booking-card className="[^"\n]*bg-white\/85[^"\n]*backdrop-blur/);
+  assert.match(widget, /data-chat-loading className="[^"\n]*bg-white\/70/);
 });
 
 test("the landing and floating control share the original chat icon without a new renderer", () => {
