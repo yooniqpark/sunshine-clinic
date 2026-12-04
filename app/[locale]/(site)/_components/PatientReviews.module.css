@@ -1,0 +1,50 @@
+.section { scroll-margin-top: 96px; padding: clamp(64px, 8vw, 116px) 0; background: #f6f2ec; color: var(--sunshine-ink, #211c17); }
+.frame { width: calc(100% - clamp(40px, 7vw, 112px)); max-width: 1280px; margin: 0 auto; }
+.eyebrow { color: #86624b; font-size: 12px; font-weight: 600; letter-spacing: .24em; }
+.title { margin: 15px 0 0; font-family: var(--font-serif); font-size: clamp(30px, 3.9vw, 58px); font-weight: 400; line-height: 1.25; letter-spacing: -.035em; text-wrap: balance; }
+.rule { height: 1px; margin-top: 30px; background: #d9cdbf; }
+.description { color: #685e53; font-size: 15px; line-height: 1.7; }
+.carousel { position: relative; margin-top: 18px; }
+.intro { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 40px; margin-bottom: 28px; }
+.viewport { position: relative; }
+.track { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 4); gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 2px; }
+.track[data-looping="true"] { scroll-snap-type: none; }
+.set { display: contents; }
+.track::-webkit-scrollbar { display: none; }
+.track:focus-visible { outline: 2px solid #9a6e54; outline-offset: 6px; border-radius: 16px; }
+.card { display: flex; flex-direction: column; min-width: 0; min-height: 315px; padding: 24px 23px 22px; border: 1px solid #e6ded4; border-radius: 14px; background: #ffffff; scroll-snap-align: start; }
+.cardHeader { display: flex; align-items: center; gap: 10px; }
+.avatar { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%; background: #ede6dc; color: #967759; font-size: 13px; }
+.avatarLine { width: 12px; height: 1px; background: #ffffffb3; }
+.author { font-size: 13px; font-weight: 500; white-space: nowrap; }
+.platform { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; font-size: 11px; color: #685e53; white-space: nowrap; }
+.platform svg { width: 15px; height: 15px; color: #266c43; }
+[data-review-platform="kakao"] .platform svg { color: #5b493c; }
+.quote { margin: 30px 0 24px; font-size: 17px; line-height: 1.85; word-break: keep-all; overflow-wrap: anywhere; white-space: pre-line; }
+.pending { margin-top: 26px; color: #766b5e; }
+.pending h3 { color: #554b41; font-size: 16px; font-weight: 500; }
+.pending p { margin-top: 10px; font-size: 14px; line-height: 1.75; white-space: pre-line; word-break: keep-all; }
+.cardFooter { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: auto; padding-top: 16px; border-top: 1px solid #e6ded4; color: #72695f; font-size: 11px; line-height: 1.6; }
+.arrow, .pauseButton { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; border: 1px solid #d6c8b7; border-radius: 50%; background: #ffffff; color: #5e4a3b; cursor: pointer; transition: background .18s, color .18s; }
+.arrow { position: absolute; z-index: 2; top: 50%; transform: translateY(-50%); box-shadow: 0 2px 12px #3b281315; }
+.previous { left: -22px; }
+.next { right: -22px; }
+.pauseButton { border-color: transparent; background: transparent; opacity: .7; }
+.arrow:hover, .pauseButton:hover { background: #7a5b45; color: white; }
+.arrow:focus-visible, .pauseButton:focus-visible { outline: 2px solid #9a6e54; outline-offset: 3px; }
+.arrow svg, .pauseButton svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.note { margin-top: 20px; max-width: 760px; color: #685e53; font-size: 13px; line-height: 1.7; }
+@media (max-width: 1199px) { .track { grid-auto-columns: calc((100% - 32px) / 3); } }
+@media (max-width: 899px) { .track { grid-auto-columns: calc((100% - 16px) / 2); } .card { padding: 24px; } }
+@media (max-width: 599px) {
+  .frame { width: calc(100% - 40px); }
+  .track { grid-auto-columns: 86%; gap: 14px; }
+  .card { min-height: 315px; padding: 24px 22px; }
+  .description { font-size: 14px; }
+  .rule { margin-top: 24px; }
+  .carousel { margin-top: 28px; }
+  .previous { left: -16px; }
+  .next { right: -16px; }
+  .intro { gap: 12px; margin-bottom: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } .arrow, .pauseButton { transition: none; } }
