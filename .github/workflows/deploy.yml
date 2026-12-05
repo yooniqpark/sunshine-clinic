@@ -69,6 +69,7 @@ jobs:
           npx tsx --test scripts/december-event.test.ts scripts/winter-notices.test.ts
           npx tsx --test scripts/patient-reviews.test.ts
           npx tsx --test scripts/home-media.test.ts scripts/offscreen-motion.test.ts scripts/blog-performance.test.ts
+          npx tsx --test scripts/clinic-social.test.ts
 
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high

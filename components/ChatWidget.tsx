@@ -16,6 +16,7 @@ import {
 import { LocalizedDatePicker } from "./LocalizedDatePicker";
 import { OPEN_CLINIC_CHAT_EVENT } from "@/lib/clinic-chat-events";
 import { ChatOrb } from "./ChatOrb";
+import { ClinicSocialLinks } from "./ClinicSocialLinks";
 
 /* ────────────────────────────────────────────────────────────
    Quick-action launcher and the shared AI conversation / booking panel.
@@ -555,11 +556,26 @@ export function ChatWidget() {
   return (
     <>
       {/* ════════════ DESKTOP — orb + speed-dial (default) ════════════ */}
-      <div className="pointer-events-none fixed bottom-7 right-6 z-50 hidden flex-col items-end gap-2 lg:flex">
+      <div className="pointer-events-none fixed bottom-[calc(164px+env(safe-area-inset-bottom))] right-4 z-50 flex flex-col items-end gap-2 lg:bottom-7 lg:right-6">
+        {/* SNS stays in the right launcher only, never in either chat toolbar. */}
+        <nav
+          data-social-speed-dial
+          aria-label="Sunshine SNS"
+          aria-hidden={!desktopOpen || chatOpen}
+          inert={!desktopOpen || chatOpen}
+          className={`flex flex-col items-end gap-2 transition-all duration-300 motion-reduce:transition-none ${
+            desktopOpen && !chatOpen
+              ? "pointer-events-auto translate-y-0 opacity-100"
+              : "pointer-events-none translate-y-2 opacity-0"
+          }`}
+        >
+          <ClinicSocialLinks placement="floating"
+            className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/40 bg-white/55 px-2 py-2 text-[11px] font-semibold leading-none text-ink shadow-lg shadow-ink/15 backdrop-blur transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" />
+        </nav>
         {/* Action chips (visible by default; hidden when chat is activated) */}
         <div
           data-contact-speed-dial
-          className={`flex flex-col items-end gap-2 transition-all duration-300 ${
+          className={`hidden flex-col items-end gap-2 transition-all duration-300 lg:flex ${
             desktopOpen && !chatOpen
               ? "pointer-events-auto translate-y-0 opacity-100"
               : "pointer-events-none translate-y-2 opacity-0"
@@ -584,7 +600,7 @@ export function ChatWidget() {
             setDesktopOpen(true);
             setChatMinimized(false);
           }}
-          className="pointer-events-auto relative h-16 w-16 rounded-full transition-transform hover:scale-105 active:scale-95"
+          className="pointer-events-auto relative hidden h-16 w-16 rounded-full transition-transform hover:scale-105 active:scale-95 lg:block"
         >
           <ChatOrb spinning={!chatOpen} />
         </button>

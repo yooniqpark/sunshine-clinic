@@ -6,6 +6,7 @@
 
 // next.config.ts 도 이 파일을 읽으므로 core 는 타입만 가져온다
 import type { ClinicConfig } from "@yooniqpark/clinic-core/clinic";
+import { CLINIC_SOCIAL_LINKS } from "./lib/clinic-social";
 
 const streetAddress = "올림픽로 102, 서일빌딩 10층";
 const clinicAddress = `서울특별시 송파구 ${streetAddress}`;
@@ -48,7 +49,7 @@ export const clinicConfig = {
       { day: "일요일·공휴일", time: "휴진" },
     ],
     blogHref: "https://blog.naver.com/",
-    instagramHref: "https://instagram.com/",
+    instagramHref: CLINIC_SOCIAL_LINKS[1].href,
   },
 
   business: {

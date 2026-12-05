@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import type { ClinicContact } from "@/components/ClinicContact";
 import { ArrowUpRightIcon, CalendarIcon, KakaoIcon, NaverIcon, PhoneIcon, PinIcon } from "@/components/icons";
 import { clinicConfig } from "@/clinic.config";
+import { ClinicSocialLinks } from "@/components/ClinicSocialLinks";
 import { HomeClosingScene } from "./HomeClosingScene";
 import styles from "./HomeClosing.module.css";
 
@@ -85,6 +86,7 @@ export async function HomeClosing({ contact }: { contact: ClinicContact }) {
               <Link href="/community/prices">{footer("menu.prices")}</Link>
               <a href={contact.kakaoHref} target="_blank" rel="noopener noreferrer">Kakao</a>
               <a href={contact.naverBookingHref} target="_blank" rel="noopener noreferrer">Naver</a>
+              <ClinicSocialLinks placement="footer" className={styles.socialLink} />
             </nav>
           </div>
           <p className={styles.business}>{footer("business")}</p>
