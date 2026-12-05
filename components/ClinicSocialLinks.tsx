@@ -16,10 +16,11 @@ export function ClinicSocialLinks({
   return <>{CLINIC_SOCIAL_LINKS.map(({ id, label, href }) => {
     const Icon = icons[id];
     return <a key={id} href={href} target="_blank" rel="noopener noreferrer"
+      aria-label={label}
       data-clinic-social={id} data-social-placement={placement}
       className={className}>
       <Icon className={iconClassName} />
-      <span>{label}</span>
+      <span className={placement === "floating" ? "sr-only" : undefined}>{label}</span>
     </a>;
   })}</>;
 }

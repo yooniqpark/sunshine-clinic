@@ -518,9 +518,11 @@ export function ChatWidget() {
   function ActionChip({
     action,
     chipClass,
+    iconOnly = false,
   }: {
     action: (typeof actions)[number];
     chipClass: string;
+    iconOnly?: boolean;
   }) {
     const baseGlass =
       "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/40 bg-white/55 px-2 py-2 text-[11px] font-semibold leading-none text-ink backdrop-blur transition hover:bg-white";
@@ -530,12 +532,13 @@ export function ChatWidget() {
     const inner = (
       <>
         {action.icon}
-        <span className="leading-none">{action.label}</span>
+        <span className={iconOnly ? "sr-only" : "leading-none"}>{action.label}</span>
       </>
     );
     if (action.onClick) {
       return (
-        <button type="button" onClick={action.onClick} aria-label={action.aria} className={cls}>
+        <button type="button" onClick={action.onClick} aria-label={action.aria}
+          data-floating-action={iconOnly ? action.key : undefined} className={cls}>
           {inner}
         </button>
       );
@@ -546,6 +549,7 @@ export function ChatWidget() {
         target={action.external ? "_blank" : undefined}
         rel={action.external ? "noopener noreferrer" : undefined}
         aria-label={action.aria}
+        data-floating-action={iconOnly ? action.key : undefined}
         className={cls}
       >
         {inner}
@@ -556,7 +560,7 @@ export function ChatWidget() {
   return (
     <>
       {/* ════════════ DESKTOP — orb + speed-dial (default) ════════════ */}
-      <div className="pointer-events-none fixed bottom-[calc(164px+env(safe-area-inset-bottom))] right-4 z-50 flex flex-col items-end gap-2 lg:bottom-7 lg:right-6">
+      <div className="pointer-events-none fixed bottom-[calc(164px+env(safe-area-inset-bottom))] right-4 z-50 flex flex-col items-center gap-2 lg:bottom-7 lg:right-6">
         {/* SNS stays in the right launcher only, never in either chat toolbar. */}
         <nav
           data-social-speed-dial
@@ -570,22 +574,26 @@ export function ChatWidget() {
           }`}
         >
           <ClinicSocialLinks placement="floating"
-            className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/40 bg-white/55 px-2 py-2 text-[11px] font-semibold leading-none text-ink shadow-lg shadow-ink/15 backdrop-blur transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" />
+            iconClassName="h-4 w-4 shrink-0"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/55 text-ink shadow-lg shadow-ink/15 backdrop-blur transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" />
         </nav>
         {/* Action chips (visible by default; hidden when chat is activated) */}
         <div
           data-contact-speed-dial
-          className={`hidden flex-col items-end gap-2 transition-all duration-300 lg:flex ${
+          aria-hidden={!desktopOpen || chatOpen}
+          inert={!desktopOpen || chatOpen}
+          className={`hidden flex-col items-center gap-2 transition-all duration-300 lg:flex ${
             desktopOpen && !chatOpen
               ? "pointer-events-auto translate-y-0 opacity-100"
               : "pointer-events-none translate-y-2 opacity-0"
           }`}
         >
-          {actions.map((a) => (
+          {actions.filter((a) => a.key !== "booking").map((a) => (
             <ActionChip
               key={a.key}
               action={a}
-              chipClass="shadow-lg shadow-ink/15"
+              iconOnly
+              chipClass="h-11 w-11 shadow-lg shadow-ink/15 [&>svg]:h-4 [&>svg]:w-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             />
           ))}
         </div>
