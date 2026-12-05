@@ -2,10 +2,13 @@ import { getSettings } from "@yooniqpark/clinic-core/lib/settings";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { ClinicSocialLinks } from "@/components/ClinicSocialLinks";
+import { NaverIcon } from "@/components/icons";
 
 export async function PreviewFooter() {
   const t = await getTranslations("v2.footer");
   const tBrand = await getTranslations("brand");
+  const chat = await getTranslations("chatbot");
   const s = await getSettings();
 
   return (
@@ -31,6 +34,14 @@ export async function PreviewFooter() {
           <p className="mt-6 max-w-md text-sm leading-relaxed text-cream/60">
             {t("tagline")}
           </p>
+          <nav aria-label="Sunshine SNS" className="mt-5 flex flex-wrap items-center gap-2">
+            <a href={s.naverBookingHref} target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-cream/20 px-3 py-2 text-xs text-cream/90 transition hover:bg-cream/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream">
+              <NaverIcon className="h-3.5 w-3.5 shrink-0" /><span>{chat("ctaNaverShort")}</span>
+            </a>
+            <ClinicSocialLinks placement="footer"
+              className="inline-flex items-center gap-2 rounded-full border border-cream/20 px-3 py-2 text-xs text-cream/90 transition hover:bg-cream/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream" />
+          </nav>
         </div>
 
         {/* Quick links */}

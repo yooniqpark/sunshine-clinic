@@ -1,3 +1,5 @@
+import { CLINIC_SOCIAL_LINKS } from "./clinic-social";
+
 export const clinic = {
   name: "Sunshine 피부과",
   nameEn: "SUNSHINE CLINIC",
@@ -19,7 +21,7 @@ export const clinic = {
   addressSub: "2호선 잠실새내역 4번 출구 도보 3분 · 건물 내 주차 가능",
   social: {
     blog: "https://blog.naver.com/",
-    instagram: "https://instagram.com/",
+    instagram: CLINIC_SOCIAL_LINKS[1].href,
     naver: "https://m.booking.naver.com/booking/13/bizes/1698236?theme=place&lang=ko&area=pll",
     kakao: "https://pf.kakao.com/_xoVzwX",
   },
