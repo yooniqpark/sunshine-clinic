@@ -53,3 +53,22 @@ test("home and inner-page footers place the official channels beside Naver booki
   assert.match(footer, /chat\("ctaNaverShort"\)/);
   assert.match(footer, /<ClinicSocialLinks placement="footer"/);
 });
+
+test("right-side shortcuts omit booking and show icons only without changing chat or footer labels", () => {
+  const widget = read("components/ChatWidget.tsx");
+  const social = read("components/ClinicSocialLinks.tsx");
+  const dial = widget.slice(widget.indexOf("data-contact-speed-dial"), widget.indexOf("{/* Orb toggle"));
+  assert.match(dial, /actions\.filter\(\(a\) => a\.key !== "booking"\)\.map/);
+  assert.match(dial, /<ActionChip[\s\S]*?\siconOnly\s/);
+  assert.match(dial, /h-11 w-11/);
+  assert.match(dial, /aria-hidden=\{!desktopOpen \|\| chatOpen\}/);
+  assert.match(dial, /inert=\{!desktopOpen \|\| chatOpen\}/);
+  assert.match(widget, /iconOnly = false/);
+  assert.match(widget, /iconOnly \? "sr-only" : "leading-none"/);
+  assert.match(widget, /aria-label=\{action\.aria\}/);
+  assert.match(social, /aria-label=\{label\}/);
+  assert.match(social, /placement === "floating" \? "sr-only" : undefined/);
+  const panel = widget.slice(widget.indexOf("{chatOpen && (() =>"));
+  assert.doesNotMatch(panel, /\biconOnly\b|data-floating-action/);
+  assert.match(panel, /\{t\("ctaBookingShort"\)\}/);
+});
