@@ -1160,23 +1160,23 @@
       "recTitleLine1": "こんな方に",
       "recTitleAccent": "おすすめです",
       "processKicker": "PROCESS",
-      "processTitleLine1": "相談から回復まで",
-      "processTitleAccent": "ひとつの流れで",
+      "processTitleLine1": "相談と診療のご案内",
+      "processTitleAccent": "状態に合わせて",
       "defaultProcess": [
         {
           "step": "01",
-          "title": "精密相談",
-          "body": "肌のキメ・トーン・ボリュームなどの状態を診断し、ライフサイクルに合わせた施術の強さを設計します。"
+          "title": "状態の確認",
+          "body": "現在の状態やお悩みを確認し、診療の方向性をご相談します。"
         },
         {
           "step": "02",
-          "title": "オーダーメイド施術",
-          "body": "表面麻酔後、個人の肌の厚さと反応に合わせてカートリッジ・エネルギー・ショット数を調整して行います。"
+          "title": "診療計画のご案内",
+          "body": "一人ひとりの状態に合わせた治療方法と進め方をご案内します。"
         },
         {
           "step": "03",
-          "title": "回復ケア",
-          "body": "施術直後の鎮静ケアとホームケアガイドをご提供し、必要に応じて再診スケジュールも共に設計します。"
+          "title": "その後のケア",
+          "body": "治療後のケアと必要な再診計画をご案内します。"
         }
       ],
       "faqKicker": "FAQ",
@@ -1197,7 +1197,8 @@
       },
       "ctaTitleLead": "",
       "ctaTitleAccent": "相談予約",
-      "ctaTitleTail": "する"
+      "ctaTitleTail": "する",
+      "seoTitle": "蚕室セネ・松坡の{name}"
     },
     "location": {
       "kicker": "LOCATION",

@@ -116,6 +116,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-line/70 bg-cream/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:h-20 lg:px-8">
         <Link
+          prefetch={false}
           href="/"
           aria-label={tBrand("name")}
           onClick={() => setOpen(false)}
@@ -153,6 +154,7 @@ export function Header() {
                 onMouseLeave={handleNavLeave}
               >
                 <Link
+                  prefetch={false}
                   href={item.href}
                   className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-[15px] font-medium transition lg:px-3.5 lg:text-base ${
                     active ? "bg-brand/15 text-brand-dark" : "text-ink/80"
@@ -176,6 +178,7 @@ export function Header() {
                     <div className="overflow-hidden rounded-2xl border border-line bg-white/95 p-2 shadow-xl shadow-ink/15 backdrop-blur-md">
                       {item.children.map((c) => (
                         <Link
+                          prefetch={false}
                           key={c.key}
                           href={c.href}
                           className="block rounded-xl px-3 py-2 text-base text-ink-soft transition hover:bg-brand/10 hover:text-brand-dark"
@@ -234,6 +237,7 @@ export function Header() {
                         }`}
                       >
                         <Link
+                          prefetch={false}
                           href={item.href}
                           onClick={() => setOpen(false)}
                           className="flex-1 rounded-xl px-3 py-3.5 text-left transition hover:text-brand-dark active:bg-brand/10"
@@ -258,6 +262,7 @@ export function Header() {
                       </div>
                     ) : (
                       <Link
+                        prefetch={false}
                         href={item.href}
                         onClick={() => setOpen(false)}
                         className="flex w-full items-center justify-between rounded-xl px-3 py-3.5 text-left text-[17px] font-semibold text-ink transition hover:text-brand-dark active:bg-brand/10"
@@ -269,6 +274,7 @@ export function Header() {
                       <div className="space-y-1 pb-3 pl-1">
                         {children.map((c) => (
                           <Link
+                            prefetch={false}
                             key={c.key}
                             href={c.href}
                             onClick={() => setOpen(false)}

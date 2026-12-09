@@ -12,6 +12,7 @@ import { ArrowUpRightIcon } from "@/components/icons";
 import { getDevicesByCategory, getDeviceHeroMobileImage } from "@/lib/devices";
 import type { AppLocale } from "@/i18n/routing";
 import { pageSeo, truncateDescription } from "@yooniqpark/clinic-core/lib/seo";
+import { DIRECTOR_ANCHOR, directorPersonData, seoJsonLd } from "@/lib/site-seo";
 
 const ABOUT_TITLE: Record<string, string> = {
   ko: "병원 소개",
@@ -109,6 +110,7 @@ export default async function AboutPage({
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: seoJsonLd(directorPersonData(locale, { name: t("directorName"), role: t("directorTitle"), bio: t("directorBio"), history: history.map(item => item.event) })) }} />
       {/* ══════ HERO ══════ */}
       <section id="vision" className="relative overflow-hidden bg-ink text-cream">
         <div className="absolute inset-0">
@@ -164,7 +166,7 @@ export default async function AboutPage({
               <p className="text-[10px] font-bold tracking-[0.3em] text-brand-dark">
                 {t("directorKicker")}
               </p>
-              <h2 className="mt-4 font-serif text-4xl leading-tight lg:text-5xl">
+              <h2 id={DIRECTOR_ANCHOR} className="mt-4 font-serif text-4xl leading-tight lg:text-5xl">
                 {t("directorName")} <span className="text-ink-soft/70">{t("directorTitle")}</span>
               </h2>
               <p className="mt-6 text-base leading-relaxed text-ink-soft">

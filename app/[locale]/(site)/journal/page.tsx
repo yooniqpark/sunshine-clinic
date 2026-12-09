@@ -30,16 +30,17 @@ export default async function Journal({ params }: { params: Promise<{ locale: st
   setRequestLocale(locale);
   const posts = await listPublicBlogPostSummaries();
   const featured = posts[0];
-  return <section className={s.journal}><div className={s.layout}><Director /><main>
+  const remaining = featured ? posts.filter(post => post.id !== featured.id) : posts;
+  return <section className={s.journal}><div className={s.layout}><div className={s.journalMain}>
     <span className={s.eyebrow}>SUNSHINE CLINIC BLOG</span><h1 className={s.title}>Doctor’s Blog</h1>
     <p className={s.subtitle}>진료실 밖에서도 이어지는, 진심 어린 대화.</p>
     {featured ? <>
-      <Link href={`/journal/${featured.id}`} className={s.featured}>
+      <Link prefetch={false} href={`/journal/${featured.id}`} className={s.featured}>
         <PreviewImage src={journalCoverPath(featured)} featured />
         <div className={s.featuredText}><span className={s.eyebrow}>{featured.category || "진료 이야기"}</span><h2>{featured.title}</h2><p className={s.meta}>{date(featured.createdAt)}</p><span className={s.read}>블로그 읽기 →</span></div>
       </Link>
       <div className={s.sectionLabel}><span>FROM THE NOTEBOOK</span><span>{posts.length}개의 이야기</span></div>
-      {posts.map((post, i) => <Link key={post.id} className={s.row} href={`/journal/${post.id}`}><span className={s.number}>{String(posts.length - i).padStart(2, "0")}</span><PreviewImage src={journalCoverPath(post)} /><div className={s.rowText}><h2>{post.title}</h2><p className={s.meta}>{post.category} · {date(post.createdAt)}</p></div><span aria-hidden="true">↗</span></Link>)}
+      {remaining.map((post, i) => <Link prefetch={false} key={post.id} className={s.row} href={`/journal/${post.id}`}><span className={s.number}>{String(posts.length - i - 1).padStart(2, "0")}</span><PreviewImage src={journalCoverPath(post)} /><div className={s.rowText}><h2>{post.title}</h2><p className={s.meta}>{post.category} · {date(post.createdAt)}</p></div><span aria-hidden="true">↗</span></Link>)}
     </> : <div className={s.empty}>선샤인의 이야기를 준비하고 있습니다.<br />새로운 글로 곧 찾아뵙겠습니다.</div>}
-  </main></div></section>;
+  </div><Director /></div></section>;
 }

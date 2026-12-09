@@ -299,8 +299,8 @@ export function getAllDeviceParams(): Array<{ category: string; device: string }
 }
 
 const ORDER_BY_CATEGORY: Record<string, string[]> = {
-  lifting: ["ulthera-prime", "thermage-flx", "shurink-universe", "inmode"],
-  whitening: ["clarity-ii", "fotona-starwalker", "vbeam"],
+  lifting: ["ulthera-prime", "thermage-flx", "shurink-universe", "inmode", "ellanse"],
+  whitening: ["clarity-ii", "fotona-starwalker", "vbeam", "secret-rf"],
   acne: ["carpri-co2", "mirajet-forte", "aqua-peel", "secret-rf", "inmode-morpheus", "markview-co2", "ldm", "bellalux", "markview"],
   "anti-aging": ["rejuran", "rejuran-i", "juvelook", "elravie-re20", "cellredm", "skinvive", "radiesse", "juvederm", "belotero", "ellanse"],
 };
@@ -309,7 +309,8 @@ export function getDevicesByCategory(
   locale: Locale,
   category: string
 ): DeviceDetail[] {
-  const all = BY_LOCALE[locale] ?? BY_LOCALE.ko;
+  const all = BY_LOCALE[locale];
   const order = ORDER_BY_CATEGORY[category] ?? [];
-  return order.map((slug) => all[slug]).filter(Boolean);
+  if (!all) return [];
+  return order.map((slug) => all[slug]).filter((item): item is DeviceDetail => !!item && item.category === category);
 }

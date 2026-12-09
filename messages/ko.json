@@ -1160,23 +1160,23 @@
       "recTitleLine1": "이런 분께",
       "recTitleAccent": "권해드립니다",
       "processKicker": "PROCESS",
-      "processTitleLine1": "상담부터 회복까지",
-      "processTitleAccent": "한 흐름으로",
+      "processTitleLine1": "상담과 진료 안내",
+      "processTitleAccent": "상태에 맞게",
       "defaultProcess": [
         {
           "step": "01",
-          "title": "정밀 상담",
-          "body": "피부 결·톤·볼륨 등 상태를 진단하고 라이프 사이클에 맞춘 시술 강도를 설계합니다."
+          "title": "상태 확인",
+          "body": "현재 상태와 고민을 확인하고 진료 방향을 상담합니다."
         },
         {
           "step": "02",
-          "title": "맞춤 시술",
-          "body": "표면 마취 후, 개인의 피부 두께와 반응에 맞춰 카트리지·에너지·샷 수를 조절해 진행합니다."
+          "title": "진료 계획 안내",
+          "body": "개인의 상태에 맞는 치료 방법과 진행 계획을 안내합니다."
         },
         {
           "step": "03",
-          "title": "회복 케어",
-          "body": "시술 직후 진정 관리와 홈케어 가이드를 제공하고, 필요 시 재진 스케줄을 함께 설계합니다."
+          "title": "이후 관리 안내",
+          "body": "치료 후 관리와 필요한 재진 계획을 안내합니다."
         }
       ],
       "faqKicker": "FAQ",
@@ -1197,7 +1197,8 @@
       },
       "ctaTitleLead": "",
       "ctaTitleAccent": "상담 예약",
-      "ctaTitleTail": "하기"
+      "ctaTitleTail": "하기",
+      "seoTitle": "잠실새내 {name}"
     },
     "location": {
       "kicker": "LOCATION",

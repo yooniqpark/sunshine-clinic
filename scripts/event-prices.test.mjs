@@ -27,11 +27,21 @@ test('every locale keeps its event cover beside the localized price sheet', () =
     const messages=JSON.parse(readFileSync(new URL(`../messages/${locale}.json`,import.meta.url),'utf8'));
     const item=messages.v2.events.items.find(event=>event.slug==='november-2026');
     assert.ok(item.images?.length, `${locale}: cover image is configured`);
-    const html=renderPrice(locale,createElement(EventsBoard,{items:[item],openTag:item.tag}));
+    const html=renderPrice(locale,createElement(EventsBoard,{items:[item],openTag:item.tag,asOfDate:'2026-12-08'}));
     assert.match(html, /<figure/);
     assert.ok(html.includes(encodeURIComponent(item.images[0].src)), `${locale}: existing cover is rendered`);
     assert.ok(html.includes(formatPrice('150만원',locale).num), `${locale}: translated prices remain`);
   }
+});
+
+test('the board uses the server date, labels archive periods, excludes drafts and connects accordion controls', () => {
+  const messages=JSON.parse(readFileSync(new URL('../messages/ko.json',import.meta.url),'utf8'));
+  const items=['november-2026','exam-2026','first-visit-2026'].map(slug=>messages.v2.events.items.find(item=>item.slug===slug));
+  const html=renderPrice('ko',createElement(EventsBoard,{items:[{...items[0],slug:'hidden-draft',title:'Hidden unpublished entry',published:false},...items],openTag:'EVENT',asOfDate:'2026-12-08'}));
+  assert.match(html,/data-event-status="ended"/);assert.match(html,/혜택 적용은 종료되었습니다/);
+  assert.match(html,/data-event-status="inquire"/);assert.match(html,/data-event-status="always"/);
+  assert.doesNotMatch(html,/hidden-draft|Hidden unpublished entry/);
+  for(const item of items){assert.ok(html.includes(`aria-controls="event-panel-${item.slug}"`));assert.ok(html.includes(`id="event-panel-${item.slug}"`));assert.ok(html.includes(`aria-labelledby="event-trigger-${item.slug}"`));}
 });
 
 test('mobile event popups start on the photo for every locale and reset it on tab changes', () => {
@@ -52,7 +62,7 @@ test('only the restored exam cover requests the high-quality image variant', () 
     const messages=JSON.parse(readFileSync(new URL(`../messages/${locale}.json`,import.meta.url),'utf8'));
     for (const slug of ['exam-2026','november-2026']) {
       const item=messages.v2.events.items.find(event=>event.slug===slug);
-      const html=renderPrice(locale,createElement(EventsBoard,{items:[item],openTag:item.tag}));
+      const html=renderPrice(locale,createElement(EventsBoard,{items:[item],openTag:item.tag,asOfDate:'2026-12-08'}));
       assert.ok(html.includes(slug==='exam-2026'?'q=95':'q=75'));
       if (slug==='exam-2026') assert.ok(html.includes('exam-celebration-sharp-2026-v2.webp'));
     }

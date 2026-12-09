@@ -54,21 +54,22 @@ export async function generateMetadata({
 }) {
   const { locale, category, device } = await params;
   const path = `/treatments/${category}/${device}`;
+  const t = await getTranslations({ locale, namespace: "v2.device" });
   const d = await getEditableDeviceContent(locale as AppLocale, device);
-  if (d) {
+  if (d && d.category === category) {
     return pageSeo({
       locale,
       path,
-      title: d.name,
+      title: t("seoTitle", { name: d.name }),
       description: truncateDescription(`${d.tagline} — ${d.intro}`),
     });
   }
   const concern = getConcern(locale as AppLocale, device);
-  if (concern) {
+  if (concern && concern.category === category) {
     return pageSeo({
       locale,
       path,
-      title: concern.name,
+      title: t("seoTitle", { name: concern.name }),
       description: truncateDescription(`${concern.tagline} — ${concern.intro}`),
     });
   }
@@ -103,7 +104,7 @@ export default async function DevicePage({
   const detailImg = d.detailImage ?? getDeviceDetailImage(d.slug);
   const detailImgMobile = d.detailImageMobile ?? getDeviceDetailMobileImage(d.slug);
   const meta = getDeviceMarketing(d.slug);
-  const defaultProcess = t.raw("defaultProcess") as ProcessStep[];
+  const processSteps = d.process.length ? d.process : t.raw("defaultProcess") as ProcessStep[];
   const pageUrl = localeUrl(locale, `/treatments/${category}/${d.slug}`);
 
   return (
@@ -395,7 +396,7 @@ export default async function DevicePage({
           </h2>
 
           <div className="mt-20 grid gap-12 md:grid-cols-3 md:gap-8">
-            {defaultProcess.map((p) => (
+            {processSteps.map((p) => (
               <Reveal key={p.step}>
                 <div className="border-t border-cream/20 pt-10">
                   <p className="font-serif text-5xl text-brand-soft">{p.step}</p>

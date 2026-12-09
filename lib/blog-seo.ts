@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import sanitizeHtml from "sanitize-html";
 import type { BlogPost } from "./blog";
 import type { BlogPostSummary } from "./blog-list";
+import { DIRECTOR_PERSON_PATH, directorPersonId } from "./site-seo";
 
 export const JOURNAL_PATH = "/journal";
 export const JOURNAL_TITLE = "닥터스 블로그";
 export const JOURNAL_DESCRIPTION = "선샤인의원 김병현 대표원장이 전하는 진료 이야기";
-export const JOURNAL_AUTHOR = { name: "김병현", jobTitle: "대표원장", path: "/about#doctors" };
+export const JOURNAL_AUTHOR = { name: "김병현", jobTitle: "대표원장", path: DIRECTOR_PERSON_PATH };
 
 // Keep both uploaded documents editable. Only consolidate the verified pair,
 // and only while both are public and their titles and text still match.
@@ -75,7 +76,7 @@ export function journalArticleData(site: string, publisher: string, post: BlogPo
         inLanguage: "ko-KR", articleSection: post.category,
         datePublished: post.createdAt, dateModified: post.updatedAt,
         image: cover ? absolute(site, cover) : undefined,
-        author: { "@type": "Person", name: JOURNAL_AUTHOR.name, jobTitle: JOURNAL_AUTHOR.jobTitle, url: absolute(site, JOURNAL_AUTHOR.path) },
+        author: { "@type": "Person", "@id": directorPersonId(site), name: JOURNAL_AUTHOR.name, jobTitle: JOURNAL_AUTHOR.jobTitle, url: absolute(site, JOURNAL_AUTHOR.path) },
         publisher: { "@type": "MedicalClinic", "@id": absolute(site, "/#clinic"), name: publisher, url: absolute(site, "/home") },
         isPartOf: { "@type": "Blog", name: JOURNAL_TITLE, url: absolute(site, JOURNAL_PATH) },
       },

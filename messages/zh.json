@@ -1160,23 +1160,23 @@
       "recTitleLine1": "推荐给",
       "recTitleAccent": "这样的您",
       "processKicker": "PROCESS",
-      "processTitleLine1": "从咨询到恢复",
-      "processTitleAccent": "一气呵成",
+      "processTitleLine1": "咨询与诊疗指引",
+      "processTitleAccent": "根据个人状态",
       "defaultProcess": [
         {
           "step": "01",
-          "title": "精准咨询",
-          "body": "诊断肌肤纹理、色调、体积等状态,并根据生活节奏设计治疗强度。"
+          "title": "了解状态",
+          "body": "了解您目前的状态与困扰，共同讨论诊疗方向。"
         },
         {
           "step": "02",
-          "title": "定制治疗",
-          "body": "表面麻醉后,根据个人肌肤厚度与反应,调整探头、能量与发数进行治疗。"
+          "title": "说明诊疗计划",
+          "body": "根据个人状态，说明治疗方法与进行计划。"
         },
         {
           "step": "03",
-          "title": "恢复护理",
-          "body": "术后即时的舒缓护理与居家护理指南,必要时共同安排复诊时间。"
+          "title": "后续护理指引",
+          "body": "说明治疗后的护理以及需要的复诊计划。"
         }
       ],
       "faqKicker": "FAQ",
@@ -1197,7 +1197,8 @@
       },
       "ctaTitleLead": "预约",
       "ctaTitleAccent": "咨询",
-      "ctaTitleTail": ""
+      "ctaTitleTail": "",
+      "seoTitle": "蚕室新川·松坡 {name}"
     },
     "location": {
       "kicker": "LOCATION",
