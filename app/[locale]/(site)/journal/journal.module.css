@@ -11,3 +11,7 @@
 .imagePlaceholder{display:grid;place-items:center;color:#a0795e;font-family:Georgia,serif;font-size:48px}
 @media(max-width:800px){.featured{grid-template-columns:130px minmax(0,1fr);gap:20px}.featuredImage{max-width:130px}.featured h2{font-size:22px}.row{grid-template-columns:28px 88px minmax(0,1fr) 15px;gap:14px}}
 @media(max-width:600px){.featured{grid-template-columns:1fr;gap:20px}.featuredImage{width:100%;max-width:none;max-height:240px;aspect-ratio:auto;height:240px}.featured h2{font-size:23px;margin-top:10px}.row{grid-template-columns:24px 72px minmax(0,1fr) 12px;gap:10px}.row h2{font-size:14px}.row .meta{font-size:11px}.number{font-size:23px}}
+
+/* Keep the article heading first in reading order, with the established portrait position. */
+.journalMain{grid-column:2;grid-row:1;min-width:0}.director{grid-column:1;grid-row:1}
+@media(max-width:600px){.layout{display:flex;flex-direction:column}.director{order:-1}}

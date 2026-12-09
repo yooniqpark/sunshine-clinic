@@ -1,4 +1,5 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getPublicInformation } from "@/lib/public-information";
 import { Link } from "@/i18n/navigation";
 import type { ClinicContact } from "@/components/ClinicContact";
 import { ArrowUpRightIcon, CalendarIcon, KakaoIcon, NaverIcon, PhoneIcon, PinIcon } from "@/components/icons";
@@ -23,6 +24,7 @@ export async function HomeClosing({ contact }: { contact: ClinicContact }) {
     getTranslations("v2.header"),
   ]);
   const mapHref = `https://map.naver.com/p/search/${encodeURIComponent(clinicConfig.location.mapQuery)}`;
+  const info = getPublicInformation(await getLocale());
 
   return (
     <HomeClosingScene>
@@ -40,7 +42,7 @@ export async function HomeClosing({ contact }: { contact: ClinicContact }) {
             </div>
             <nav className={styles.treatments} aria-label={t("treatmentNavigation")}>
               {treatments.map(({ key, slug }, index) => (
-                <Link key={slug} href={`/treatments/${slug}`}>
+                <Link prefetch={false} key={slug} href={`/treatments/${slug}`}>
                   <span className={styles.number}>{String(index + 1).padStart(2, "0")}</span>
                   <span>{nav(`cols.${key}`)}</span>
                   <ArrowUpRightIcon />
@@ -80,32 +82,36 @@ export async function HomeClosing({ contact }: { contact: ClinicContact }) {
           </div>
           <p className={styles.contactDisplay} aria-hidden="true">BEGIN WITH CARE</p>
           <div className={styles.bottom}>
-            <Link href="/home" className={styles.wordmark}>SUNSHINE <small>SKIN CLINIC</small></Link>
+            <Link prefetch={false} href="/home" className={styles.wordmark}>SUNSHINE <small>SKIN CLINIC</small></Link>
             <nav aria-label={t("footerNavigation")}>
-              <Link href="/about">{footer("menu.about")}</Link>
-              <Link href="/community/prices">{footer("menu.prices")}</Link>
+              <Link prefetch={false} href="/about">{footer("menu.about")}</Link>
+              <Link prefetch={false} href="/community/prices">{footer("menu.prices")}</Link>
               <a href={contact.kakaoHref} target="_blank" rel="noopener noreferrer">Kakao</a>
               <a href={contact.naverBookingHref} target="_blank" rel="noopener noreferrer">Naver</a>
               <ClinicSocialLinks placement="footer" className={styles.socialLink} />
             </nav>
           </div>
           <p className={styles.business}>{footer("business")}</p>
+          <nav aria-label={info.title} className="mt-3 flex flex-wrap gap-x-5 gap-y-2 px-5 text-[11px] opacity-70 md:px-6 xl:px-7">
+            <Link prefetch={false} href="/community/contact#information-correction">{info.informationLink}</Link>
+            <Link prefetch={false} href="/community/contact#privacy-contact">{info.privacyLink}</Link>
+          </nav>
         </div>
       </footer>
 
       <aside className={styles.rail} data-home-rail aria-label={t("clinicInformation")}>
         <div className={styles.railInner} data-home-rail-inner>
-          <Link className={styles.railLink} href="/about">
+          <Link prefetch={false} className={styles.railLink} href="/about">
             <span className={styles.icon}><ArrowUpRightIcon /></span>
             <span><strong>{nav("nav.about")}</strong><small>THE SUNSHINE WAY</small></span>
           </Link>
           <div className={styles.railCard}>
             <span className={styles.eyebrow}>MORE FROM SUNSHINE</span>
             <h3>{t("newsTitle")}</h3>
-            <Link href="/community/events" className={styles.railAction}>
+            <Link prefetch={false} href="/community/events" className={styles.railAction}>
               <span>{nav("items.events")}</span><ArrowUpRightIcon />
             </Link>
-            <Link href="/community/notices" className={styles.railAction}>
+            <Link prefetch={false} href="/community/notices" className={styles.railAction}>
               <span>{footer("menu.notices")}</span><ArrowUpRightIcon />
             </Link>
           </div>

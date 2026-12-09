@@ -10,12 +10,11 @@ import {
   getDeviceMarketing,
   getDeviceImage,
 } from "@/lib/devices";
-import { getConcernsByCategory, getConcern } from "@/lib/concerns";
+import { getConcern } from "@/lib/concerns";
 import type { AppLocale } from "@/i18n/routing";
 import { pageSeo, truncateDescription, localeUrl } from "@yooniqpark/clinic-core/lib/seo";
 import {
   MedicalProceduresJsonLd,
-  FaqPageJsonLd,
   BreadcrumbJsonLd,
 } from "@yooniqpark/clinic-core/components/JsonLd";
 
@@ -47,10 +46,11 @@ export async function generateMetadata({
     locale,
     namespace: `v2.treatments.categories.${category}`,
   });
+  const td = await getTranslations({ locale, namespace: "v2.device" });
   return pageSeo({
     locale,
     path: `/treatments/${category}`,
-    title: tc("label"),
+    title: td("seoTitle", { name: tc("label") }),
     description: truncateDescription(tc("intro")),
   });
 }
@@ -95,7 +95,6 @@ export default async function TreatmentCategoryPage({
     };
   });
 
-  const concerns = getConcernsByCategory(locale as AppLocale, category);
   const pageUrl = localeUrl(locale, `/treatments/${category}`);
 
   return (
@@ -105,7 +104,6 @@ export default async function TreatmentCategoryPage({
         categoryLabel={label}
         devices={devices}
       />
-      <FaqPageJsonLd concerns={concerns} />
       <BreadcrumbJsonLd
         items={[
           { name: "HOME", url: localeUrl(locale, "/home") },

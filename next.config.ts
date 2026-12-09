@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { clinicConfig } from "./clinic.config";
+import { publicSecurityRules } from "./lib/security-headers";
+import path from "node:path";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
@@ -10,6 +12,10 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@yooniqpark/clinic-core"],
   turbopack: {
     resolveAlias: { "@clinic/app": "./clinic/index.ts" },
+  },
+  webpack(config) {
+    config.resolve.alias = { ...config.resolve.alias, "@clinic/app": path.resolve("clinic/index.ts") };
+    return config;
   },
   images: {
     qualities: [75, 95],
@@ -27,10 +33,17 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     // These versioned derivatives never overwrite the retained source assets.
-    return ["/clinic/hero-2400-v1.mp4", "/clinic/hero-1920-v1.mp4", "/clinic/hero-poster-v1.webp"].map(source => ({
+    const media = ["/clinic/hero-2400-v1.mp4", "/clinic/hero-1920-v1.mp4", "/clinic/hero-poster-v1.webp"].map(source => ({
       source,
       headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
     }));
+    return [...publicSecurityRules(), ...media];
+  },
+  async redirects() {
+    return [
+      { source: "/care/treatments/laser-hair-removal", destination: "/community/contact#treatment-inquiry", permanent: true },
+      { source: "/:locale(en|ja|zh)/care/treatments/laser-hair-removal", destination: "/:locale/community/contact#treatment-inquiry", permanent: true },
+    ];
   },
   async rewrites() {
     return {

@@ -40,7 +40,8 @@ test("article data supplies author and timestamps and safely serializes editor t
   const data = journalArticleData(site, "선샤인의원", article);
   const [entry, breadcrumb] = data["@graph"];
   assert.equal(entry["@type"], "BlogPosting");
-  assert.equal(entry.author?.url, site + "/about#doctors");
+  assert.equal(entry.author?.url, site + "/about#kim-byunghyun");
+  assert.equal(entry.author?.["@id"], site + "/about#kim-byunghyun");
   assert.equal(entry.datePublished, article.createdAt);
   assert.equal(entry.dateModified, article.updatedAt);
   assert.equal(breadcrumb["@type"], "BreadcrumbList");

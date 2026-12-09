@@ -1,11 +1,13 @@
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
 import {
   getDeviceImage,
   getDeviceMarketing,
-  type DeviceDetail,
+  getDevice,
 } from "@/lib/devices";
+import type { AppLocale } from "@/i18n/routing";
 import { pageSeo, localeUrl } from "@yooniqpark/clinic-core/lib/seo";
 import { BreadcrumbJsonLd } from "@yooniqpark/clinic-core/components/JsonLd";
 import { RelatedJournal } from "../../../_components/RelatedJournal";
@@ -69,11 +71,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const seo = FILLER_SEO[locale] ?? FILLER_SEO.ko;
+  const seo = FILLER_SEO[locale];
+  if (!seo) return {};
+  const t = await getTranslations({ locale, namespace: "v2.device" });
   return pageSeo({
     locale,
     path: "/treatments/anti-aging/filler",
-    title: seo.title,
+    title: t("seoTitle", { name: seo.title }),
     description: seo.description,
   });
 }
@@ -85,15 +89,9 @@ export default async function FillerPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const copy = FILLER_COPY[locale] ?? FILLER_COPY.ko;
-
-  const dict = (
-    await import(`@/content/devices-${locale}.json`).catch(
-      async () => await import(`@/content/devices-ko.json`),
-    )
-  ).default as Record<string, DeviceDetail>;
-
-  const fillers = FILLER_SLUGS.map((slug) => dict[slug]).filter(Boolean);
+  const copy = FILLER_COPY[locale];
+  if (!copy) notFound();
+  const fillers = FILLER_SLUGS.flatMap(slug => { const device = getDevice(locale as AppLocale, slug); return device ? [device] : []; });
 
   return (
     <div className="no-download">

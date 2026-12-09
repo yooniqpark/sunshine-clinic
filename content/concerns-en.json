@@ -728,5 +728,110 @@
         "a": "Unlike HA fillers, it is difficult to dissolve with enzymes, so it is designed carefully in small amounts with skilled treatment."
       }
     ]
+  },
+  "botox": {
+    "slug": "botox",
+    "category": "anti-aging",
+    "name": "Botox",
+    "tagline": "Detailed anti-aging care for natural expressions and smoother contours",
+    "intro": "Botox (botulinum toxin) temporarily relaxes the movement of overdeveloped muscles to smooth wrinkles and reduce muscle bulk. It is a basic and essential minimally invasive cosmetic treatment.",
+    "approach": "Using anatomical knowledge to target muscles precisely, we tailor the dose and design each treatment area to help prevent side effects such as an unnatural expression.",
+    "deviceSlugs": [],
+    "recommendedFor": [
+      "People with deep expression lines on the forehead, between the eyebrows, or around the eyes from habitual movements",
+      "People with enlarged masseter muscles who want a slimmer V-shaped facial contour",
+      "People who want to smooth the lines of overdeveloped muscles in areas such as the trapezius or calves",
+      "People who want to smooth fine facial lines and reduce the appearance of pores with skin Botox",
+      "People seeking a quick, natural improvement in 5–10 minutes without surgery or a long recovery"
+    ],
+    "faq": [
+      {
+        "q": "When do the effects appear, and how long do they last?",
+        "a": "Effects usually begin 3–7 days after treatment. Treatments intended to reduce muscle bulk, such as masseter or body Botox, gradually refine the contour over about 3–4 weeks. Duration varies by individual but averages 3–4 months."
+      },
+      {
+        "q": "I am worried that my expression may look unnatural.",
+        "a": "Rather than simply immobilizing muscles, we carefully analyze the force and direction of muscle movement during facial expressions and treat in a way that preserves a natural expression."
+      },
+      {
+        "q": "What if resistance develops?",
+        "a": "Frequent or high-dose treatment can lead to resistance, so we carefully guide patients on appropriate treatment intervals. For regular treatments or high-dose body Botox, we recommend products intended to help prevent resistance."
+      },
+      {
+        "q": "What about pain or disruption to daily life?",
+        "a": "A very fine needle can cause a slight stinging sensation, but treatment takes around 5 minutes, keeping the burden brief. Mild soreness or small raised areas with skin Botox may occur immediately afterward, usually settling within hours. Washing the face and applying makeup are possible from the same day."
+      }
+    ]
+  },
+  "general-scar": {
+    "slug": "general-scar",
+    "category": "acne",
+    "name": "General Scars",
+    "tagline": "Precise scar restoration to blend marks from injuries and surgery naturally with surrounding skin",
+    "intro": "This detailed restoration treatment softens fibrosis in hardened scar tissue, refines the border with surrounding normal skin, and encourages collagen reorganization to bring the scar’s texture and color closer to normal skin.",
+    "approach": "The approach varies by the type and location of the lesion. Releasing fibrous tissue and repeatedly encouraging cell regeneration helps soften the texture and reduce the size.",
+    "deviceSlugs": [],
+    "recommendedFor": [
+      "People distressed by incision marks remaining after past surgery",
+      "People with depressed scars",
+      "People seeking improvement of raised hypertrophic scars or keloid-like changes",
+      "People who want to improve old scars they had left untreated because they thought treatment was impossible",
+      "People distressed by scars from an accident"
+    ],
+    "faq": [
+      {
+        "q": "Can old scars also be treated?",
+        "a": "Older scars may have firmer tissue and require more sessions or a longer treatment period. Releasing hardened fibrous tissue and repeatedly encouraging cell regeneration can still produce visible improvement in texture and size."
+      },
+      {
+        "q": "Can a scar be removed completely without any trace?",
+        "a": "Restoring the skin perfectly to its pre-scar state is difficult. The goal is to make the scar less noticeable at a normal conversational distance."
+      },
+      {
+        "q": "What are the treatment intervals and number of sessions?",
+        "a": "The plan is individualized according to the scar tissue’s depth and size and whether the scar is raised or depressed."
+      },
+      {
+        "q": "What should I keep in mind after scar laser treatment?",
+        "a": "This depends on the location, condition, and type of scar. Regenerative aftercare and sun protection are important after treatment."
+      }
+    ],
+    "image": "/concerns/general-scar.jpg",
+    "heroImage": "/concerns/general-scar-hero.jpg",
+    "heroImageMobile": "/concerns/general-scar-hero-m.jpg"
+  },
+  "herpes": {
+    "slug": "herpes",
+    "category": "skin-disease",
+    "name": "Shingles · Herpes Simplex",
+    "tagline": "Blistering viral skin conditions where early antiviral treatment is important",
+    "intro": "Shingles occurs when the dormant chickenpox virus reactivates along a nerve and produces painful, band-like blisters on one side of the body. Herpes simplex is a viral infection causing recurrent blisters around areas such as the lips or genitals. For both conditions, starting antiviral treatment early can reduce symptoms and complications, particularly postherpetic neuralgia, so prompt consultation is important.",
+    "approach": "1) Prompt diagnosis based on clinical presentation, 2) antiviral medication as early as possible, 3) control of pain and itching and prevention of secondary bacterial infection, 4) management of complications such as postherpetic neuralgia. For recurrent herpes simplex, we also explain how to manage triggering factors.",
+    "deviceSlugs": [],
+    "recommendedFor": [
+      "People with tingling pain and band-like blisters on one side of the body",
+      "People with recurrent blisters around the lips or genitals",
+      "People with warning symptoms such as tingling or itching before blisters appear",
+      "People prone to viral skin conditions when their immunity is reduced",
+      "People seeking prompt treatment to reduce pain and complications"
+    ],
+    "faq": [
+      {
+        "q": "What is the benefit of early treatment?",
+        "a": "Starting antiviral treatment within 72 hours of the rash appearing can reduce the duration of symptoms, pain, and complications such as postherpetic neuralgia."
+      },
+      {
+        "q": "Is it contagious?",
+        "a": "Fluid from the blisters contains the virus and can transmit infection through contact. Contact with people whose immunity is reduced should be avoided until the lesions settle."
+      },
+      {
+        "q": "Can shingles recur?",
+        "a": "Most people have it once, but recurrence is possible when immunity falls substantially. Vaccination can help prevent it."
+      },
+      {
+        "q": "Why does herpes simplex keep recurring?",
+        "a": "Fatigue, stress, ultraviolet exposure, or fever can reduce immunity and reactivate the dormant virus. Managing triggers and, when needed, preventive treatment can help."
+      }
+    ]
   }
 }

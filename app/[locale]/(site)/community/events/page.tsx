@@ -2,6 +2,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { EventsBoard, type EventEntry } from "./EventsBoard";
 import { pageSeo } from "@yooniqpark/clinic-core/lib/seo";
 import { getDecemberEvent } from "@/lib/december-event";
+import { koreanCalendarDate } from "@/lib/event-period";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -29,6 +32,7 @@ export default async function EventsPage({
     images: [{ src: december.poster, label: december.posterAlt, width: 1129, height: 1393 }],
   });
   const openTag = t("tagOpen");
+  const asOfDate = koreanCalendarDate(new Date());
 
   return (
     <>
@@ -45,7 +49,7 @@ export default async function EventsPage({
 
       <section className="bg-cream py-16 lg:py-24">
         <div className="mx-auto max-w-5xl px-5 lg:px-8">
-          <EventsBoard items={items} openTag={openTag} />
+          <EventsBoard items={items} openTag={openTag} asOfDate={asOfDate} />
         </div>
       </section>
     </>

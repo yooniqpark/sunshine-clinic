@@ -184,6 +184,7 @@ export function PreviewHeader() {
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 xl:h-28 xl:px-8">
         <Link
+          prefetch={false}
           href="/home"
           onClick={() => setOpen(false)}
           className="group flex shrink-0 items-center gap-3"
@@ -226,6 +227,7 @@ export function PreviewHeader() {
                 </span>
               ) : (
                 <Link
+                  prefetch={false}
                   href={item.href}
                   className={`flex items-center gap-1 whitespace-nowrap rounded-full font-medium transition ${lightText ? "hover:text-cream/80" : "hover:text-brand-dark"} ${navItemSize} ${linkColor}`}
                 >
@@ -246,6 +248,7 @@ export function PreviewHeader() {
                     {item.children.flatMap((col) =>
                       col.items.map((c, idx) => (
                         <Link
+                          prefetch={false}
                           key={`${c.href}-${idx}`}
                           href={c.href}
                           onClick={() => setHovered(null)}
@@ -270,6 +273,7 @@ export function PreviewHeader() {
           <div className={`flex items-center ${compact ? "ml-1.5 gap-2" : "ml-3 gap-3"}`}>
             <LanguageSwitcher tone={lightText ? "dark" : "light"} />
             <Link
+              prefetch={false}
               href="/home#book"
               className={`whitespace-nowrap rounded-full py-2 text-xs font-semibold transition ${darkSurface ? "bg-cream text-ink hover:bg-brand-soft" : "bg-ink text-cream hover:bg-brand-dark"} ${compact ? "px-3.5" : "px-5"}`}
             >
@@ -337,6 +341,7 @@ export function PreviewHeader() {
                               <div key={col.title}>
                                 {col.href && (
                                   <Link
+                                    prefetch={false}
                                     href={col.href}
                                     onClick={() => {
                                       setOpen(false);
@@ -349,6 +354,7 @@ export function PreviewHeader() {
                                 )}
                                 {col.items.map((c, idx) => (
                                   <Link
+                                    prefetch={false}
                                     key={`${c.href}-${idx}`}
                                     href={c.href}
                                     onClick={() => {
@@ -367,6 +373,7 @@ export function PreviewHeader() {
                       </>
                     ) : (
                       <Link
+                        prefetch={false}
                         href={item.href}
                         onClick={() => setOpen(false)}
                         className="block rounded-xl px-3 py-3.5 text-[17px] font-semibold text-ink transition hover:text-brand-dark active:bg-brand/10"

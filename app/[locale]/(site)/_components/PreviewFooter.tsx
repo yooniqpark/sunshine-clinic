@@ -1,7 +1,8 @@
 import { getSettings } from "@yooniqpark/clinic-core/lib/settings";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getPublicInformation } from "@/lib/public-information";
 import { ClinicSocialLinks } from "@/components/ClinicSocialLinks";
 import { NaverIcon } from "@/components/icons";
 
@@ -10,13 +11,14 @@ export async function PreviewFooter() {
   const tBrand = await getTranslations("brand");
   const chat = await getTranslations("chatbot");
   const s = await getSettings();
+  const info = getPublicInformation(await getLocale());
 
   return (
     <footer className="border-t border-cream/10 bg-ink text-cream/70">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-4 lg:px-8 lg:py-20">
         {/* Brand col */}
         <div className="md:col-span-2">
-          <Link href="/home" className="flex items-center gap-3">
+          <Link prefetch={false} href="/home" className="flex items-center gap-3">
             <Image
               src="/logo-mark.svg"
               alt=""
@@ -48,10 +50,10 @@ export async function PreviewFooter() {
         <div>
           <p className="text-[10px] font-bold tracking-[0.24em] text-brand-soft">{t("menuHeading")}</p>
           <ul className="mt-5 space-y-2 text-sm">
-            <li><Link href="/about" className="hover:text-cream">{t("menu.about")}</Link></li>
-            <li><Link href="/treatments/lifting" className="hover:text-cream">{t("menu.treatments")}</Link></li>
-            <li><Link href="/community/notices" className="hover:text-cream">{t("menu.notices")}</Link></li>
-            <li><Link href="/community/prices" className="hover:text-cream">{t("menu.prices")}</Link></li>
+            <li><Link prefetch={false} href="/about" className="hover:text-cream">{t("menu.about")}</Link></li>
+            <li><Link prefetch={false} href="/treatments/lifting" className="hover:text-cream">{t("menu.treatments")}</Link></li>
+            <li><Link prefetch={false} href="/community/notices" className="hover:text-cream">{t("menu.notices")}</Link></li>
+            <li><Link prefetch={false} href="/community/prices" className="hover:text-cream">{t("menu.prices")}</Link></li>
           </ul>
         </div>
 
@@ -78,6 +80,10 @@ export async function PreviewFooter() {
       </div>
 
       <div className="border-t border-cream/10 py-6">
+        <nav aria-label={info.title} className="mx-auto mb-3 flex max-w-7xl flex-wrap justify-center gap-x-5 gap-y-2 px-5 text-[11px] text-cream/60 lg:px-8">
+          <Link prefetch={false} href="/community/contact#information-correction" className="hover:text-cream">{info.informationLink}</Link>
+          <Link prefetch={false} href="/community/contact#privacy-contact" className="hover:text-cream">{info.privacyLink}</Link>
+        </nav>
         <p className="mx-auto max-w-7xl px-5 text-center text-[10px] text-cream/40 lg:px-8">
           {t("business")}
         </p>

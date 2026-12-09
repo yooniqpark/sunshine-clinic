@@ -14,8 +14,8 @@
   --color-line: #e8ddd0;
   --chat-header-tint: #f5cdb4;
 
-  /* SUIT는 variable(SUIT Variable) · static(SUIT) 두 이름으로 배포돼 둘 다 지정한다 */
-  --font-sans: "SUIT Variable", "SUIT", "Pretendard Variable", Pretendard,
+  /* Keep the working static SUIT face, without duplicate variable/fallback downloads. */
+  --font-sans: "SUIT",
     -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
   --font-serif: "Cormorant Garamond", "MaruBuri", "Noto Serif KR",
     "Nanum Myeongjo", Georgia, "Times New Roman", serif;
@@ -119,6 +119,12 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   letter-spacing: -0.01em;
+}
+
+/* Font variables must be resolved on the locale container, rather than inherited
+   as the root body's already-computed Korean family. */
+[data-theme] {
+  font-family: var(--font-sans);
 }
 
 /* legibility for cream text on transparent dark glass (used in GRAND OPEN popup).

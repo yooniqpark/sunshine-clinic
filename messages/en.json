@@ -1160,23 +1160,23 @@
       "recTitleLine1": "Recommended",
       "recTitleAccent": "for you",
       "processKicker": "PROCESS",
-      "processTitleLine1": "From consultation to recovery",
-      "processTitleAccent": "in one flow",
+      "processTitleLine1": "Consultation and care",
+      "processTitleAccent": "for your needs",
       "defaultProcess": [
         {
           "step": "01",
-          "title": "Precise Consult",
-          "body": "We diagnose skin texture, tone, and volume, then design treatment intensity around your rhythm of life."
+          "title": "Discuss your concerns",
+          "body": "We review your current condition and concerns and discuss the direction of care."
         },
         {
           "step": "02",
-          "title": "Tailored Treatment",
-          "body": "After topical anesthesia, cartridges, energy, and shot count are adjusted to your skin thickness and response."
+          "title": "Discuss the care plan",
+          "body": "We explain treatment options and the plan according to your individual condition."
         },
         {
           "step": "03",
-          "title": "Recovery Care",
-          "body": "Immediate post-treatment soothing and a home-care guide — with a follow-up schedule as needed."
+          "title": "Follow-up guidance",
+          "body": "We explain aftercare and any follow-up visits needed."
         }
       ],
       "faqKicker": "FAQ",
@@ -1197,7 +1197,8 @@
       },
       "ctaTitleLead": "Book a ",
       "ctaTitleAccent": "consultation",
-      "ctaTitleTail": ""
+      "ctaTitleTail": "",
+      "seoTitle": "{name} in Jamsilsaenae, Songpa"
     },
     "location": {
       "kicker": "LOCATION",

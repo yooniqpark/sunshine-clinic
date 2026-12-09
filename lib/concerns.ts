@@ -31,7 +31,7 @@ const BY_LOCALE: Record<Locale, Record<string, Concern>> = {
 const ORDER_BY_CATEGORY: Record<string, string[]> = {
   whitening: ["melasma", "freckles", "resistant-pigment", "redness"],
   acne: ["acne-active", "acne-pigment", "acne-scar", "pores", "general-scar"],
-  "skin-disease": ["athletes-foot", "psoriasis", "herpes", "burns"],
+  "skin-disease": ["atopy", "psoriasis", "hair-loss", "herpes", "athletes-foot", "burns"],
   "anti-aging": [
     "rejuran",
     "juvelook",
@@ -48,16 +48,14 @@ export function getConcernsByCategory(
   locale: Locale,
   category: string
 ): Concern[] {
-  const all = BY_LOCALE[locale] ?? BY_LOCALE.ko;
+  const all = BY_LOCALE[locale];
   const order = ORDER_BY_CATEGORY[category] ?? [];
-  // fall back to KO when a concern has not been translated yet, so the
-  // section still renders instead of silently disappearing.
-  return order.map((slug) => all[slug] ?? BY_LOCALE.ko[slug]).filter(Boolean);
+  if (!all) return [];
+  return order.map((slug) => all[slug]).filter((item): item is Concern => !!item && item.category === category);
 }
 
 export function getConcern(locale: Locale, slug: string): Concern | null {
-  const all = BY_LOCALE[locale] ?? BY_LOCALE.ko;
-  return all[slug] ?? BY_LOCALE.ko[slug] ?? null;
+  return BY_LOCALE[locale]?.[slug] ?? null;
 }
 
 // collect all device slugs referenced by a category's concerns (deduped, order-preserved)

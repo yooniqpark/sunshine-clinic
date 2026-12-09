@@ -11,10 +11,12 @@ import { ChatWidget } from "@/components/ChatWidget";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Analytics } from "@yooniqpark/clinic-core/components/Analytics";
 import { NoDownloadGuard } from "@/components/NoDownloadGuard";
+import { DocumentLanguage } from "@/components/DocumentLanguage";
 import { getSettings } from "@yooniqpark/clinic-core/lib/settings";
 import { ClinicContactProvider } from "@/components/ClinicContact";
 import { ClinicJsonLd, WebSiteJsonLd } from "@yooniqpark/clinic-core/components/JsonLd";
 import { SITE_URL, seoAlternates, localeUrl } from "@yooniqpark/clinic-core/lib/seo";
+import { SiteFontStyles } from "@/components/SiteFontStyles";
 
 const SEO_BY_LOCALE: Record<
   string,
@@ -117,6 +119,8 @@ export default async function PreviewLayout({
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
+      <DocumentLanguage locale={locale} />
+      <SiteFontStyles locale={locale} />
       <ClinicContactProvider value={contact}>
       <div data-theme={locale} className={`theme-${locale} min-h-screen bg-cream text-ink antialiased`}>
         <ClinicJsonLd locale={locale} />

@@ -1,30 +1,15 @@
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { ResponsiveSplashVideo } from "@/components/ResponsiveSplashVideo";
 
 export function EntrySplash({ locale }: { locale: string }) {
   return (
     <div
+      data-entry-splash
       className="fixed inset-0 z-[100] overflow-hidden"
       style={{ backgroundColor: "#F5F0EA" }}
     >
-      {/* Mobile portrait video */}
-      <video
-        src="/splash-mobile.webm?v=2"
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="absolute inset-0 h-full w-full object-cover sm:hidden"
-      />
-      {/* Desktop landscape video */}
-      <video
-        src="/splash.webm?v=2"
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="absolute inset-0 hidden h-full w-full object-cover sm:block"
-      />
+      <ResponsiveSplashVideo />
 
       {/* TAP TO ENTER — 클릭 유도 인디케이터 */}
       <style>{`
@@ -36,6 +21,9 @@ export function EntrySplash({ locale }: { locale: string }) {
           0% { transform: scale(0.6); opacity: 0.7; }
           70%, 100% { transform: scale(1.6); opacity: 0; }
         }
+        @media (prefers-reduced-motion: reduce) {
+          [data-entry-splash] [data-splash-cue] { animation: none !important; }
+        }
       `}</style>
       <div
         aria-hidden
@@ -44,12 +32,14 @@ export function EntrySplash({ locale }: { locale: string }) {
         {/* 링 펄스 닷 */}
         <span className="relative grid h-8 w-8 place-items-center">
           <span
+            data-splash-cue
             className="absolute inset-0 rounded-full border border-white/70"
             style={{ animation: "tapRing 2.4s ease-out infinite" }}
           />
           <span className="h-1.5 w-1.5 rounded-full bg-white/90" />
         </span>
         <p
+          data-splash-cue
           className="text-[10px] font-semibold tracking-[0.45em] text-white [text-shadow:0_1px_10px_rgba(120,90,50,0.45)]"
           style={{ animation: "tapPulse 2.4s ease-in-out infinite" }}
         >

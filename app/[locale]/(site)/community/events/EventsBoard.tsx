@@ -11,6 +11,8 @@ import { DecemberHoursDetail } from "@/components/DecemberHoursDetail";
 import { getDecemberEvent } from "@/lib/december-event";
 import { EXAM_POSTER_QUALITY, getExamWinterCover } from "@/lib/winter-notices";
 import { useLocale } from "next-intl";
+import { eventPeriodStatus } from "@/lib/event-period";
+import { getPublicInformation } from "@/lib/public-information";
 
 /** 게시판 항목 ↔ 팝업 이벤트 — 가격표를 팝업과 같은 데이터로 그린다 */
 const PRICE_SHEET_BY_SLUG: Record<string, string> = {
@@ -37,16 +39,20 @@ export type EventEntry = {
 export function EventsBoard({
   items,
   openTag,
+  asOfDate,
 }: {
   items: EventEntry[];
   openTag: string;
+  asOfDate: string;
 }) {
   const contact = useClinicContact();
   const locale = useLocale();
+  const info = getPublicInformation(locale);
+  const visibleItems = items.filter(item => item.published !== false);
   const examCover = getExamWinterCover(locale).posterOverlay!;
-  const [openSlug, setOpenSlug] = useState<string | null>(items[0]?.slug ?? null);
+  const [openSlug, setOpenSlug] = useState<string | null>(visibleItems[0]?.slug ?? null);
 
-  if (items.length === 0) {
+  if (visibleItems.length === 0) {
     return (
       <div className="rounded-3xl border border-line bg-white py-20 text-center text-sm text-ink-soft">
         No events.
@@ -56,9 +62,12 @@ export function EventsBoard({
 
   return (
     <ul className="border-t border-ink/10">
-      {items.map((e) => {
+      {visibleItems.map((e) => {
         const isOpen = openSlug === e.slug;
         const isNew = e.tag === openTag;
+        const period = eventPeriodStatus(e.slug, asOfDate);
+        const periodNotice = period.status === "ended" ? info.endedNotice : period.status === "upcoming" ? info.upcomingNotice : period.status === "inquire" ? info.inquireNotice : period.status === "always" ? info.alwaysNotice : null;
+        const triggerId = `event-trigger-${e.slug}`, panelId = `event-panel-${e.slug}`;
         const priceEvent = e.slug === "december-winter-2026" ? getDecemberEvent(locale) : POPUP_EVENTS.find(
           (p) => p.id === PRICE_SHEET_BY_SLUG[e.slug],
         );
@@ -73,11 +82,13 @@ export function EventsBoard({
             className="scroll-mt-24 border-b border-ink/10"
           >
             <button
+              id={triggerId}
               type="button"
               onClick={() =>
                 setOpenSlug((cur) => (cur === e.slug ? null : e.slug))
               }
               aria-expanded={isOpen}
+              aria-controls={panelId}
               className="group grid w-full grid-cols-[64px_1fr_28px] items-center gap-6 py-8 text-left transition md:grid-cols-[110px_1fr_160px_28px] md:py-10"
             >
               {/* Tag — 임상 스타일: 코너 도트 + 얇은 캡슐 */}
@@ -108,6 +119,7 @@ export function EventsBoard({
                 >
                   {e.title}
                 </h3>
+                <span data-event-status={period.status} className="mt-2 inline-flex rounded-full border border-ink/15 px-2 py-0.5 text-[10px] font-medium text-ink/60">{info.eventStatus[period.status]}</span>
                 <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink/50 md:hidden">
                   {e.excerpt}
                 </p>
@@ -138,6 +150,11 @@ export function EventsBoard({
 
             {/* Expanded body */}
             <div
+              id={panelId}
+              role="region"
+              aria-labelledby={triggerId}
+              aria-hidden={!isOpen}
+              inert={!isOpen}
               className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isOpen
                   ? "grid-rows-[1fr] opacity-100"
@@ -148,6 +165,7 @@ export function EventsBoard({
                 <div className="pb-10 md:pb-14">
                   {/* 본문 카드 — 흰 배경으로 내용 영역을 분리 */}
                   <div className="rounded-2xl border border-ink/10 bg-white px-6 py-7 shadow-sm shadow-ink/5 md:px-9 md:py-9">
+                  {periodNotice && <p className="mb-5 rounded-xl bg-sand/50 px-4 py-3 text-sm leading-relaxed text-ink-soft">{periodNotice}</p>}
                   {/* Mobile date */}
                   <p className="mb-5 font-serif text-xs tabular-nums text-ink/45 md:hidden">
                     {e.date}

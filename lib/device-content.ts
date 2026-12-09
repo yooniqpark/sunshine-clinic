@@ -10,6 +10,13 @@ export type DeviceProcessStep = {
   body: string;
 };
 
+/** Only an explicitly saved, complete process may replace the neutral visit guide. */
+export function validDeviceProcess(value: unknown): DeviceProcessStep[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is DeviceProcessStep => !!item && typeof item === "object" &&
+    ["step", "title", "body"].every(key => typeof item[key] === "string" && item[key].trim().length > 0));
+}
+
 export type DeviceCertification = {
   name: string;
   issuer: string;
@@ -94,7 +101,7 @@ export async function getEditableDeviceContent(
   }
 
   const procedure = parseJson<Record<string, unknown>>(fields, "procedure", {});
-  const processSteps = objectArray<DeviceProcessStep>(fields, "process", []);
+  const processSteps = validDeviceProcess(parseJson<unknown>(fields, "process", []));
   const certifications = objectArray<Record<string, unknown>>(fields, "certifications", [])
     .map((item) => ({
       name: typeof item.name === "string" ? item.name.trim() : "",

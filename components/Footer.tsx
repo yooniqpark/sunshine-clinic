@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { clinic } from "@/lib/data";
 import { getSiteContent, type Locale } from "@/lib/site-content";
+import { getPublicInformation } from "@/lib/public-information";
 import {
   KakaoIcon,
   NaverIcon,
@@ -33,6 +34,7 @@ export function Footer() {
   const tBrand = useTranslations("brand");
   const locale = useLocale() as Locale;
   const content = getSiteContent(locale);
+  const info = getPublicInformation(locale);
 
   return (
     <footer className="mt-24 border-t border-line bg-sand/60">
@@ -69,7 +71,7 @@ export function Footer() {
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-ink-soft">
               {QUICK_LINKS.map((item) => (
                 <li key={item.key}>
-                  <Link href={item.href} className="transition hover:text-brand">
+                  <Link prefetch={false} href={item.href} className="transition hover:text-brand">
                     {tNav(item.key)}
                   </Link>
                 </li>
@@ -105,13 +107,13 @@ export function Footer() {
             {clinic.business.bizNo} · {content.clinic.licenseText}
           </p>
           <div className="flex flex-wrap gap-x-4 gap-y-1">
-            <Link href="/" className="font-medium text-ink transition hover:text-brand">
-              {t("privacy")}
+            <Link prefetch={false} href="/community/contact#privacy-contact" className="font-medium text-ink transition hover:text-brand">
+              {info.privacyLink}
             </Link>
-            <Link href="/" className="transition hover:text-brand">
-              {t("terms")}
+            <Link prefetch={false} href="/community/contact#information-correction" className="transition hover:text-brand">
+              {info.informationLink}
             </Link>
-            <Link href="/community/prices" className="transition hover:text-brand">
+            <Link prefetch={false} href="/community/prices" className="transition hover:text-brand">
               {t("prices")}
             </Link>
           </div>
