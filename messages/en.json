@@ -584,6 +584,40 @@
           "desc": "Powder Room"
         }
       ],
+      "careSpaces": {
+        "kicker": "SPACES FOR YOUR COMFORT",
+        "title": "Your own comfort, from care to recovery",
+        "description": "From getting ready to resting after treatment, settle into a space designed for your comfort.",
+        "vip": {
+          "title": "Private VIP room",
+          "description": "A private room where you can prepare, receive treatment, and rest during recovery in your own space.",
+          "imageAlt": "Private VIP room with an individual bed, a wall mirror and vanity, a stool, and a personal locker on the left.",
+          "features": [
+            {
+              "title": "Personal locker",
+              "body": "Store your belongings while you get ready for your appointment."
+            },
+            {
+              "title": "Personal vanity",
+              "body": "Freshen up at your own vanity before and after your appointment."
+            },
+            {
+              "title": "Private treatment and recovery space",
+              "body": "Receive treatment and rest on an individual bed in a space of your own."
+            }
+          ]
+        },
+        "callBell": {
+          "title": "A patient call bell nearby",
+          "description": "If you feel uncomfortable or need help during recovery, you can use the patient call bell to contact our staff at any time.",
+          "imageAlt": "Recovery room with a bed at lower left and a black patient call button high on the beige wall to the right."
+        },
+        "couple": {
+          "title": "A treatment room to share",
+          "description": "With two beds, this room lets you receive care alongside a partner or companion.",
+          "imageAlt": "Warmly lit treatment room with two side-by-side beds and personal lockers between them."
+        }
+      },
       "philosophyKicker": "PHILOSOPHY",
       "philosophyTitleLead": "Unhurried",
       "philosophyTitleAccent": "results that last",

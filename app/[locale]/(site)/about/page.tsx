@@ -8,6 +8,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 export const revalidate = 60;
 
 import { Reveal } from "@/components/Reveal";
+import { ClinicCareSpaces } from "@/components/ClinicCareSpaces";
+import type { ClinicCareSpacesContent, ClinicSpaceItemContent } from "@/lib/clinic-care-spaces";
 import { ArrowUpRightIcon } from "@/components/icons";
 import { getDevicesByCategory, getDeviceHeroMobileImage } from "@/lib/devices";
 import type { AppLocale } from "@/i18n/routing";
@@ -56,16 +58,7 @@ const DEVICE_CATEGORIES: {
 ];
 
 type HistoryItem = { year: string; event: string };
-type SpaceItem = { label: string; desc: string };
 type ValueItem = { n: string; title: string; body: string };
-
-const SPACE_IMGS = [
-  "/clinic/lounge.jpg",
-  "/clinic/corridor.jpg",
-  "/clinic/vip-corridor.jpg",
-  "/clinic/care-room.jpg",
-  "/clinic/powder-room.jpg",
-];
 
 export default async function AboutPage({
   params,
@@ -78,7 +71,7 @@ export default async function AboutPage({
   const tLoc = await getTranslations("v2.location");
   const s = await getSettings();
   const history = t.raw("history") as HistoryItem[];
-  const spaces = t.raw("spaces") as SpaceItem[];
+  const spaces = t.raw("spaces") as ClinicSpaceItemContent[];
   const values = t.raw("values") as ValueItem[];
 
   const flatDevices = DEVICE_CATEGORIES.flatMap((cat) =>
@@ -222,62 +215,17 @@ export default async function AboutPage({
       </section>
 
       {/* ══════ SPACE GALLERY ══════ */}
-      <section id="tour" className="scroll-mt-24 bg-cream py-24 lg:scroll-mt-32 lg:py-32">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="text-[10px] font-bold tracking-[0.3em] text-brand-dark">
-                {t("spaceKicker")}
-              </p>
-              <h2 className="mt-4 max-w-2xl font-serif text-4xl leading-tight lg:text-6xl">
-                {t("spaceTitleLead")}
-                <br />
-                <span className="text-brand-dark">{t("spaceTitleAccent")}</span>
-              </h2>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-ink-soft">
-              {t("spaceDesc")}
-            </p>
-          </div>
-
-          <div className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-            {spaces.map((s, i) => (
-              <Reveal
-                key={SPACE_IMGS[i]}
-                delay={i * 60}
-                className={
-                  i === 0
-                    ? "col-span-2 md:col-span-2 md:row-span-2"
-                    : ""
-                }
-              >
-                <figure
-                  className={`group relative overflow-hidden rounded-3xl bg-ink/5 ${
-                    i === 0
-                      ? "aspect-[4/5] md:aspect-square"
-                      : "aspect-[4/5]"
-                  }`}
-                >
-                  <Image
-                    src={SPACE_IMGS[i]}
-                    alt={s.desc}
-                    fill
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                    className="object-cover transition duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink/65 via-ink/25 to-transparent" />
-                  <figcaption className="absolute inset-x-5 bottom-5 text-cream">
-                    <p className="text-[10px] font-bold tracking-[0.2em] text-brand-soft">
-                      {s.label}
-                    </p>
-                    <p className="mt-1 font-serif text-lg md:text-xl">{s.desc}</p>
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ClinicCareSpaces
+        content={t.raw("careSpaces") as ClinicCareSpacesContent}
+        locale={locale as AppLocale}
+        gallery={{
+          kicker: t("spaceKicker"),
+          titleLead: t("spaceTitleLead"),
+          titleAccent: t("spaceTitleAccent"),
+          description: t("spaceDesc"),
+          spaces,
+        }}
+      />
 
       {/* ══════ PHILOSOPHY ══════ */}
       <section className="relative overflow-hidden bg-ink py-24 text-cream lg:py-32">
