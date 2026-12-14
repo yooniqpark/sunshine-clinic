@@ -1,8 +1,9 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { getPublicInformation } from "@/lib/public-information";
+import { CLINIC_SOCIAL_LINKS } from "@/lib/clinic-social";
 import { Link } from "@/i18n/navigation";
 import type { ClinicContact } from "@/components/ClinicContact";
-import { ArrowUpRightIcon, CalendarIcon, KakaoIcon, NaverIcon, PhoneIcon, PinIcon } from "@/components/icons";
+import { ArrowUpRightIcon, BlogIcon, CalendarIcon, InstagramIcon, KakaoIcon, NaverIcon, PhoneIcon, PinIcon, YouTubeIcon } from "@/components/icons";
 import { clinicConfig } from "@/clinic.config";
 import { ClinicSocialLinks } from "@/components/ClinicSocialLinks";
 import { HomeClosingScene } from "./HomeClosingScene";
@@ -15,6 +16,8 @@ const treatments = [
   { key: "acne", slug: "acne" },
   { key: "skinDisease", slug: "skin-disease" },
 ] as const;
+
+const socialIcons = { youtube: YouTubeIcon, instagram: InstagramIcon };
 
 export async function HomeClosing({ contact }: { contact: ClinicContact }) {
   const [t, home, footer, nav] = await Promise.all([
@@ -54,6 +57,7 @@ export async function HomeClosing({ contact }: { contact: ClinicContact }) {
       </section>
 
       <footer id="book" className={styles.contact} aria-labelledby="closing-contact-title">
+        <span id="clinic-contact" className={styles.contactAnchor} aria-hidden="true" />
         <div className={styles.contactFrame} data-home-contact-frame>
           <div className={styles.contactIntro}>
             <div className={styles.contactCopy}>
@@ -62,15 +66,31 @@ export async function HomeClosing({ contact }: { contact: ClinicContact }) {
               <p className={styles.contactDescription}>{home("ctaDesc")}</p>
             </div>
             <div className={styles.contactLinks}>
-              <div className={styles.actions}>
-                <a href={contact.naverBookingHref} target="_blank" rel="noopener noreferrer">
+              <div className={styles.actions} data-consultation-actions>
+                <a href={contact.naverBookingHref} target="_blank" rel="noopener noreferrer" data-consultation-channel="naver">
                   <span className={styles.icon}><NaverIcon /></span>
                   <span>{home("ctaNaver")}</span>
                   <ArrowUpRightIcon />
                 </a>
-                <a href={contact.phoneHref}>
+                <a href={contact.phoneHref} data-consultation-channel="phone">
                   <span className={styles.icon}><PhoneIcon /></span>
                   <span>{contact.phone}</span>
+                  <ArrowUpRightIcon />
+                </a>
+                {CLINIC_SOCIAL_LINKS.map(({ id, label, href }) => {
+                  const Icon = socialIcons[id];
+                  return (
+                    <a key={id} href={href} target="_blank" rel="noopener noreferrer" data-consultation-channel={id}>
+                      <span className={styles.icon}><Icon /></span>
+                      <span>{label}</span>
+                      <ArrowUpRightIcon />
+                    </a>
+                  );
+                })}
+                {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Native navigation lets middleware switch the locale cookie before the Korean-only journal redirect. */}
+                <a href="/ko/journal" hrefLang="ko" data-consultation-channel="blog">
+                  <span className={styles.icon}><BlogIcon /></span>
+                  <span>{t("blogLabel")}</span>
                   <ArrowUpRightIcon />
                 </a>
               </div>

@@ -1,4 +1,40 @@
 {
+  "homeFaq": {
+    "label": "よくあるご質問",
+    "booking": {
+      "question": "診療の予約はどのようにできますか？",
+      "answer": "Naver予約またはお電話 {phone} にて、カウンセリングやご予約についてお問い合わせいただけます。"
+    },
+    "hours": {
+      "question": "平日と土曜日の診療時間を教えてください",
+      "answer": "診療時間は{weekdays}、{saturday}です。ご来院前に診療案内をご確認ください。"
+    },
+    "holidays": {
+      "question": "日曜日や祝日も診療していますか？",
+      "answer": "通常の診療案内は「{closed}」です。月ごとの日程や変更はお知らせをご確認ください。"
+    },
+    "location": {
+      "question": "医院の場所と駐車場について教えてください",
+      "answer": "住所は{address}です。{directions}。"
+    },
+    "inquiry": {
+      "question": "来院前にカカオトークで相談できますか？",
+      "answer": "Sunshine Clinicのカカオトークチャンネルまたはお電話にて、施術・予約・ご来院前のご質問を承ります。"
+    },
+    "prices": {
+      "question": "施術料金やイベントはどこで確認できますか？",
+      "answer": "自由診療料金表で項目ごとの料金をご確認いただけます。イベントページでは実施期間と適用条件もご確認ください。個別の施術内容と費用は、医療スタッフとのカウンセリング後にご案内します。"
+    },
+    "links": {
+      "booking": "Naver予約",
+      "hours": "診療案内を見る",
+      "notices": "お知らせを見る",
+      "location": "アクセスを見る",
+      "kakao": "カカオトークで問い合わせる",
+      "prices": "自由診療料金表",
+      "events": "イベントを見る"
+    }
+  },
   "homeClosing": {
     "careNote": "肌のお悩みから\n日々の小さな変化まで\nあなたのお話を伺います",
     "treatmentNavigation": "診療分野を見る",
@@ -8,7 +44,8 @@
     "newsTitle": "Sunshineからのお知らせ",
     "visitTitle": "Sunshineへのアクセス",
     "mapLabel": "地図を見る",
-    "kakaoLabel": "カカオトークで相談"
+    "kakaoLabel": "カカオトークで相談",
+    "blogLabel": "ドクターズブログ（韓国語）"
   },
   "brand": {
     "name": "SUNSHINE",

@@ -54,11 +54,11 @@ test("home and inner-page footers place the official channels beside Naver booki
   assert.match(footer, /<ClinicSocialLinks placement="footer"/);
 });
 
-test("right-side shortcuts omit booking and show icons only without changing chat or footer labels", () => {
+test("right-side shortcuts omit booking and phone and show icons only without changing chat or footer labels", () => {
   const widget = read("components/ChatWidget.tsx");
   const social = read("components/ClinicSocialLinks.tsx");
   const dial = widget.slice(widget.indexOf("data-contact-speed-dial"), widget.indexOf("{/* Orb toggle"));
-  assert.match(dial, /actions\.filter\(\(a\) => a\.key !== "booking"\)\.map/);
+  assert.match(dial, /actions\.filter\(\(a\) => a\.key !== "booking" && a\.key !== "phone"\)\.map/);
   assert.match(dial, /<ActionChip[\s\S]*?\siconOnly\s/);
   assert.match(dial, /h-11 w-11/);
   assert.match(dial, /aria-hidden=\{!desktopOpen \|\| chatOpen\}/);
@@ -71,4 +71,39 @@ test("right-side shortcuts omit booking and show icons only without changing cha
   const panel = widget.slice(widget.indexOf("{chatOpen && (() =>"));
   assert.doesNotMatch(panel, /\biconOnly\b|data-floating-action/);
   assert.match(panel, /\{t\("ctaBookingShort"\)\}/);
+});
+
+test("the closed mobile launcher omits phone and keeps the booking menu centered in its three-button row", () => {
+  const widget = read("components/ChatWidget.tsx");
+  const mobile = widget.slice(widget.indexOf("data-mobile-contact-bar"));
+  assert.match(mobile, /grid-cols-3/);
+  assert.match(mobile, /\.filter\(\(a\) => a\.key === "kakao"\)/);
+  assert.doesNotMatch(mobile, /key === "phone"|href=\{clinic\.phoneHref\}/);
+  assert.match(mobile, /data-mobile-booking-menu[^\n]+left-1\/2/);
+  const panel = widget.slice(widget.indexOf("{chatOpen && (() =>"), widget.indexOf("data-mobile-contact-bar"));
+  assert.match(panel, /href=\{clinic\.phoneHref\}/, "phone remains available inside the actual chat panel");
+  assert.match(panel, /a\.key === "kakao" \|\| a\.key === "phone"/);
+});
+
+test("the first-consultation area keeps booking and phone alongside both official channels and the working Korean blog", () => {
+  const home = read("app/[locale]/(site)/_components/HomeClosing.tsx");
+  const css = read("app/[locale]/(site)/_components/HomeClosing.module.css");
+  const actions = home.slice(home.indexOf("data-consultation-actions"), home.indexOf("<div className={styles.hours}"));
+  assert.match(actions, /data-consultation-channel="naver"/);
+  assert.match(actions, /href=\{contact\.naverBookingHref\}/);
+  assert.match(actions, /data-consultation-channel="phone"/);
+  assert.match(actions, /href=\{contact\.phoneHref\}/);
+  assert.match(actions, /CLINIC_SOCIAL_LINKS\.map/);
+  assert.match(actions, /data-consultation-channel=\{id\}/);
+  assert.match(actions, /href=\{href\} target="_blank" rel="noopener noreferrer"/);
+  assert.match(actions, /href="\/ko\/journal" hrefLang="ko" data-consultation-channel="blog"/);
+  assert.match(actions, /t\("blogLabel"\)/);
+  assert.doesNotMatch(actions, /<iframe|<script|<img|<video|blog\.naver\.com\//);
+  assert.match(css, /\.actions > a[^\n]+max-width: 100%/);
+  assert.match(css, /\.actions > a > span:nth-child\(2\)[^\n]+overflow-wrap: anywhere/);
+  for (const locale of ["ko", "en", "ja", "zh"]) {
+    const copy = JSON.parse(read(`messages/${locale}.json`)).homeClosing;
+    assert.ok(copy.blogLabel.trim());
+    if (locale !== "ko") assert.doesNotMatch(copy.blogLabel, /[가-힣]/);
+  }
 });

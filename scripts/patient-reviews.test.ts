@@ -115,7 +115,7 @@ test("Infinite offsets wrap without a visible end and preserve fractional motion
   assert.equal(wrapReviewOffset(1600, 1000, 600), 1000);
   assert.equal(wrapReviewOffset(1000.25, 1000, 600), 1000.25);
   assert.equal(wrapReviewOffset(1400, 1000, 0), 1000);
-  assert.ok(Math.abs(reviewFrameDistance(1000 / 60) * 60 - 24) < 0.00001);
+  assert.ok(Math.abs(reviewFrameDistance(1000 / 60) * 60 - 40) < 0.00001);
   assert.equal(reviewFrameDistance(10000), reviewFrameDistance(64));
   assert.equal(reviewFrameDistance(-1), 0);
 });

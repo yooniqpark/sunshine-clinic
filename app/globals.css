@@ -106,11 +106,11 @@ html {
   scroll-behavior: smooth;
 }
 
-/* This section and its matching header always use the Sunshine clinic palette.
+/* This section and its matching header share the dark Sunshine AI palette.
    Other sections retain their existing locale-specific theme. */
 [data-theme] {
-  --ai-concierge-surface: var(--sunshine-cream);
-  --ai-concierge-foreground: var(--sunshine-ink);
+  --ai-concierge-surface: #000000;
+  --ai-concierge-foreground: #ffffff;
 }
 
 body {

@@ -1,4 +1,40 @@
 {
+  "homeFaq": {
+    "label": "Frequently asked questions",
+    "booking": {
+      "question": "How can I book an appointment?",
+      "answer": "You can ask about a consultation or appointment through Naver Booking or by calling {phone}."
+    },
+    "hours": {
+      "question": "What are your weekday and Saturday opening hours?",
+      "answer": "Our opening hours are {weekdays} and {saturday}. Please check the clinic information before visiting."
+    },
+    "holidays": {
+      "question": "Are you open on Sundays and public holidays?",
+      "answer": "Our regular schedule is: {closed}. Please check our notices for monthly schedules or any changes."
+    },
+    "location": {
+      "question": "Where is the clinic, and is parking available?",
+      "answer": "Our address is {address}. {directions}."
+    },
+    "inquiry": {
+      "question": "Can I contact you on KakaoTalk before my visit?",
+      "answer": "You can contact Sunshine Clinic through our KakaoTalk channel or by phone with questions about treatments, appointments, or your visit."
+    },
+    "prices": {
+      "question": "Where can I find treatment prices and promotions?",
+      "answer": "Our non-covered treatment fee schedule lists prices by item. The events page explains promotion dates and conditions. Your individual treatment plan and fees will be explained after a consultation with the medical team."
+    },
+    "links": {
+      "booking": "Naver Booking",
+      "hours": "Clinic information",
+      "notices": "Clinic notices",
+      "location": "Directions",
+      "kakao": "Contact on KakaoTalk",
+      "prices": "Treatment fee schedule",
+      "events": "View promotions"
+    }
+  },
   "homeClosing": {
     "careNote": "From your skin concerns\nto the little changes in daily life,\nwe are here to listen",
     "treatmentNavigation": "Explore our treatment areas",
@@ -8,7 +44,8 @@
     "newsTitle": "The latest from Sunshine",
     "visitTitle": "Visit Sunshine",
     "mapLabel": "View on map",
-    "kakaoLabel": "Contact us on KakaoTalk"
+    "kakaoLabel": "Contact us on KakaoTalk",
+    "blogLabel": "Doctor’s Blog (Korean)"
   },
   "brand": {
     "name": "SUNSHINE",

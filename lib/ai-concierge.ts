@@ -43,10 +43,10 @@ export const AI_CONCIERGE_COPY = {
     eyebrow: "SUNSHINE AI CONCIERGE",
     title: ["내원 전 궁금함을", "대화로 가볍게"],
     description: [
-      "병원 이용 안내부터 방문 예약까지,",
+      "병원 이용 안내부터 방문 예약까지",
       "선샤인 AI가 차근차근 도와드립니다.",
     ],
-    action: "AI 안내 시작하기",
+    action: "AI CHAT",
     languageLabel: "한국어 AI 안내",
     steps: [
       { number: "01", text: "병원 정보 안내" },
@@ -81,7 +81,7 @@ export const AI_CONCIERGE_COPY = {
         },
       ],
     },
-    disclaimer: "AI는 정보 안내와 예약 절차를 돕는 도구이며, 의료진의 진료를 대신하지 않습니다.",
+    disclaimer: "AI는 정보 안내와 예약 절차를 돕는 도구이며 의료진의 진료를 대신하지 않습니다.",
   },
   en: {
     ...identity,
@@ -91,7 +91,7 @@ export const AI_CONCIERGE_COPY = {
       "Explore clinic information and get help",
       "with the steps to book your visit.",
     ],
-    action: "Chat with our AI assistant",
+    action: "AI CHAT",
     languageLabel: "English AI assistant",
     steps: [
       { number: "01", text: "Clinic information" },
@@ -136,7 +136,7 @@ export const AI_CONCIERGE_COPY = {
       "クリニックのご案内から来院予約まで、",
       "AIアシスタントがサポートします。",
     ],
-    action: "AIアシスタントと話す",
+    action: "AI CHAT",
     languageLabel: "日本語 AIアシスタント",
     steps: [
       { number: "01", text: "クリニックのご案内" },
@@ -181,7 +181,7 @@ export const AI_CONCIERGE_COPY = {
       "从初次了解，到预约就诊，",
       "让每一步更清晰。",
     ],
-    action: "开启中文对话",
+    action: "AI CHAT",
     languageLabel: "中文 AI 助手",
     steps: [
       { number: "01", text: "了解医院" },

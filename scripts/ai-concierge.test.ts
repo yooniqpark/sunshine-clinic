@@ -25,14 +25,12 @@ test("only the scrolling conversation is opaque while the original glass panel a
   assert.match(widget, /data-chat-loading className="[^"\n]*bg-white\/70/);
 });
 
-test("the landing and floating control share the original chat icon without a new renderer", () => {
+test("the floating control retains the original chat icon without a new renderer", () => {
   const widget = readFileSync(new URL("../components/ChatWidget.tsx", import.meta.url), "utf8");
   const section = readFileSync(new URL("../app/[locale]/(site)/_components/AiConcierge.tsx", import.meta.url), "utf8");
-  const preview = readFileSync(new URL("../app/[locale]/(site)/_components/AiConversationPreview.tsx", import.meta.url), "utf8");
   const orb = readFileSync(new URL("../components/ChatOrb.tsx", import.meta.url), "utf8");
   const css = readFileSync(new URL("../components/ChatOrb.module.css", import.meta.url), "utf8");
   assert.match(widget, /<ChatOrb spinning=\{!chatOpen\} \/>/);
-  assert.match(preview, /<ChatOrb className=\{styles\.orbVisual\} spinning=\{false\} \/>/);
   assert.match(orb, /data-chat-orb/);
   assert.match(orb, /conic-gradient\(from 0deg, #e8cdaf, #c49074, #9a6e54, #fff3df, #e8cdaf, #9a6e54, #e8cdaf\)/);
   assert.match(orb, /0 16px 36px rgba\(130,95,70,0\.3\), 0 4px 10px rgba\(80,40,15,0\.18\)/);
@@ -40,20 +38,17 @@ test("the landing and floating control share the original chat icon without a ne
   assert.match(css, /width: 64px/);
   assert.match(css, /scale\(var\(--chat-orb-scale, 1\)\)/);
   assert.match(css, /prefers-reduced-motion: reduce/);
-  assert.doesNotMatch(section + preview + orb, /ConciergeOrb|<canvas|WebGL|ORB_FRAGMENT_SHADER/);
+  assert.doesNotMatch(section, /<ChatOrb|<AiConversationPreview/);
+  assert.doesNotMatch(section + orb, /ConciergeOrb|<canvas|WebGL|ORB_FRAGMENT_SHADER/);
 });
 
-test("the preview keeps the original icon small with a thin rim without changing the floating control", () => {
+test("the original icon retains configurable rim width without section-specific overrides on the floating control", () => {
   const orb = readFileSync(new URL("../components/ChatOrb.tsx", import.meta.url), "utf8");
   const css = readFileSync(new URL("../app/[locale]/(site)/_components/AiConcierge.module.css", import.meta.url), "utf8");
   const widget = readFileSync(new URL("../components/ChatWidget.tsx", import.meta.url), "utf8");
   assert.match(orb, /inset: "var\(--chat-orb-rim-width, 2px\)"/);
   assert.match(orb, /var\(--chat-orb-rim-filter, drop-shadow\(0 0 6px/);
-  assert.match(css, /--chat-orb-rim-width: 0\.65px/);
-  assert.match(css, /--chat-orb-rim-filter: drop-shadow\(0 0 1\.5px/);
-  assert.match(css, /--chat-orb-size: 48px/);
-  assert.match(css, /--chat-orb-scale: 0\.75/);
-  assert.doesNotMatch(css, /--chat-orb-size: (?:256|320)px/);
+  assert.doesNotMatch(css, /--chat-orb-(?:size|scale|rim-width|rim-filter):/);
   assert.doesNotMatch(widget, /--chat-orb-rim-width|--chat-orb-rim-filter/);
 });
 
@@ -99,7 +94,7 @@ test("localized copy has complete matching content without Korean leaking abroad
   }
 });
 
-test("all locales have the same complete sample conversation topics and localized UI labels", () => {
+test("retained unrendered sample data has the same complete topics and localized labels", () => {
   const labels = ["label", "assistantLabel", "greeting", "hint", "inputHint", "inputActionLabel"] as const;
   const ids = ["first-visit", "treatments", "directions"];
   for (const locale of AI_CONCIERGE_LOCALES) {
@@ -115,22 +110,16 @@ test("all locales have the same complete sample conversation topics and localize
   }
 });
 
-test("the preview is a small interactive boundary, while the landing stays server-rendered", () => {
+test("the particle scene and single real-chat action are the only interactive landing boundaries", () => {
   const section = readFileSync(new URL("../app/[locale]/(site)/_components/AiConcierge.tsx", import.meta.url), "utf8");
-  const preview = readFileSync(new URL("../app/[locale]/(site)/_components/AiConversationPreview.tsx", import.meta.url), "utf8");
+  const action = readFileSync(new URL("../components/OpenClinicChatButton.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(section, /^['"]use client['"]/m);
-  assert.match(section, /<AiConversationPreview/);
-  assert.match(section, /copy=\{copy\.preview\}/);
-  assert.match(preview, /^['"]use client['"]/);
-  assert.match(preview, /AiConciergePreviewCopy/);
-  assert.match(preview, /data-ai-conversation-preview/);
-  assert.match(preview, /data-ai-preview-question/);
-  assert.match(preview, /data-ai-preview-answer/);
-  assert.match(preview, /aria-live="polite"/);
-  assert.match(preview, /aria-pressed=/);
-  assert.match(preview, /requestClinicChatOpen\(window\)/);
-  assert.match(preview, /data-ai-preview-open-chat/);
-  assert.doesNotMatch(preview, /fetch\(|XMLHttpRequest|WebSocket|localStorage|sessionStorage|setInterval|setTimeout|<input\b|<textarea\b|contentEditable/);
+  assert.match(section, /<AiConciergeScene\s*\/>/);
+  assert.equal((section.match(/<OpenClinicChatButton\b/g) ?? []).length, 1);
+  assert.doesNotMatch(section, /AiConversationPreview|copy\.preview|copy\.steps|<(?:ol|ul|li|input|textarea)\b/);
+  assert.match(action, /^['"]use client['"]/);
+  assert.match(action, /requestClinicChatOpen\(window\)/);
+  assert.doesNotMatch(action, /fetch\(|XMLHttpRequest|WebSocket|localStorage|sessionStorage|setInterval|setTimeout|<input\b|<textarea\b|contentEditable/);
 });
 
 test("the landing CTA requests the existing chat without transmitting a question", () => {
@@ -161,13 +150,16 @@ test("the home composes the section without adding it to all shared pages", () =
 
 test("the AI section appears once directly before equipment, ahead of philosophy", () => {
   const page = readFileSync(new URL("../app/[locale]/(site)/home/page.tsx", import.meta.url), "utf8");
+  const hero = page.indexOf("<HomeHeroVideo");
   const standard = page.indexOf("<SunshineStandardSplit");
   const concierge = page.indexOf("<AiConcierge");
   const equipment = page.indexOf("<SignatureShowcase");
   const philosophy = page.indexOf("<PhilosophyLines");
-  assert.ok(standard >= 0 && standard < concierge);
+  assert.ok(hero >= 0 && hero < standard && standard < concierge);
   assert.ok(concierge < equipment && equipment < philosophy);
   assert.equal((page.match(/<AiConcierge\b/g) ?? []).length, 1);
+  assert.equal((page.match(/<SunshineStandardSplit\b/g) ?? []).length, 1);
+  assert.doesNotMatch(page, /<HomeStandard\b|<AiConversationPreview\b/);
   assert.match(page, /data-ai-before-equipment className="[^"]*pb-10[^"]*lg:pb-14"/);
 });
 
@@ -177,28 +169,28 @@ test("the section uses localized content and Chinese-only model attribution", ()
   assert.match(source, /if \(!copy\) return null/);
   assert.match(source, /locale === "zh" && copy\.provider/);
   assert.match(source, /<OpenClinicChatButton/);
-  assert.match(source, /<AiConversationPreview/);
+  assert.match(source, /<AiConciergeScene\s*\/>/);
+  assert.doesNotMatch(source, /AiConversationPreview|copy\.preview/);
+  assert.match(source, /copy\.disclaimer/);
+  assert.match(source, /copy\.provider\.note/);
   assert.match(source, /data-ai-concierge/);
   assert.match(source, /aria-labelledby="ai-concierge-title"/);
   assert.match(source, /id="chinese-ai-concierge"/);
   assert.doesNotMatch(source, /process\.env|QWEN_API_KEY|fetch\(/);
 });
 
-test("all four locales use the original light Sunshine palette with AA text contrast", () => {
+test("all four locales share the black AI surface and white foreground without changing other Sunshine tokens", () => {
   const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
   const sectionCss = readFileSync(new URL("../app/[locale]/(site)/_components/AiConcierge.module.css", import.meta.url), "utf8");
-  assert.match(css, /--ai-concierge-surface: var\(--sunshine-cream\)/);
-  assert.match(css, /--ai-concierge-foreground: var\(--sunshine-ink\)/);
+  assert.match(css, /--ai-concierge-surface:\s*#000000\b/);
+  assert.match(css, /--ai-concierge-foreground:\s*#ffffff\b/);
   for (const name of ["cream", "ink", "ink-soft", "brand", "brand-dark", "brand-soft"]) {
     assert.match(css, new RegExp(`--sunshine-${name}: var\\(--color-${name}\\)`));
   }
-  assert.match(sectionCss, /--concierge-background: var\(--ai-concierge-surface\)/);
-  assert.match(sectionCss, /--concierge-muted: color-mix\(in srgb, var\(--sunshine-ink\) 78%, var\(--concierge-background\)\)/);
-  assert.match(sectionCss, /--concierge-gold: color-mix\(in srgb, var\(--sunshine-brand-dark\) 80%, var\(--sunshine-ink\)\)/);
-  assert.match(sectionCss, /--concierge-button-ink: var\(--sunshine-cream\)/);
+  assert.match(sectionCss, /var\(--ai-concierge-surface\)/);
+  assert.match(sectionCss, /var\(--ai-concierge-foreground\)/);
   assert.doesNotMatch(sectionCss, /var\(--color-(?:brand|cream|ink)/);
   const rgb = (hex: string) => hex.slice(1).match(/.{2}/g)!.map((channel) => parseInt(channel, 16) / 255);
-  const mix = (first: number[], second: number[], ratio: number) => first.map((value, i) => value * ratio + second[i] * (1 - ratio));
   function luminance(rgb: number[]) {
     const channels = rgb.map((value) => {
       return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
@@ -207,20 +199,7 @@ test("all four locales use the original light Sunshine palette with AA text cont
   }
   for (const locale of AI_CONCIERGE_LOCALES) {
     const block = css.match(new RegExp(`\\[data-theme="${locale}"\\]\\s*\\{([^}]+)\\}`))?.[1] ?? "";
-    assert.doesNotMatch(block, /--sunshine-/, `${locale} must not override the clinic palette`);
-    const color = (name: string) => {
-      const pattern = new RegExp(`--color-${name}:\\s*(#[0-9a-f]{6})`);
-      return rgb(css.match(pattern)![1]);
-    };
-    const surface = color("cream");
-    const foreground = color("ink");
-    const accent = mix(color("brand-dark"), foreground, 0.8);
-    const muted = mix(foreground, surface, 0.78);
-    const assistant = mix(color("brand-soft"), surface, 0.18);
-    const paper = mix(surface, [1, 1, 1], 0.5);
-    for (const [light, dark] of [[foreground, surface], [muted, surface], [accent, surface], [accent, color("cream")], [color("ink"), color("cream")], [foreground, assistant], [muted, paper], [accent, assistant]]) {
-      const values = [luminance(light), luminance(dark)].sort((a, b) => b - a);
-      assert.ok((values[0] + 0.05) / (values[1] + 0.05) >= 4.5, `${locale} text contrast`);
-    }
+    assert.doesNotMatch(block, /--sunshine-|--ai-concierge-(?:surface|foreground)/, `${locale} must not override the shared AI palette`);
+    assert.ok((luminance(rgb("#ffffff")) + 0.05) / (luminance(rgb("#000000")) + 0.05) >= 4.5, `${locale} foreground contrast`);
   }
 });

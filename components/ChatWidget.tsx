@@ -588,7 +588,7 @@ export function ChatWidget() {
               : "pointer-events-none translate-y-2 opacity-0"
           }`}
         >
-          {actions.filter((a) => a.key !== "booking").map((a) => (
+          {actions.filter((a) => a.key !== "booking" && a.key !== "phone").map((a) => (
             <ActionChip
               key={a.key}
               action={a}
@@ -987,8 +987,9 @@ export function ChatWidget() {
         );
       })()}
 
-      {/* ════════════ MOBILE — bottom glass bar with 4 chips ════════════ */}
+      {/* ════════════ MOBILE — bottom glass bar with 3 chips ════════════ */}
       <div
+        data-mobile-contact-bar
         className={`pointer-events-none fixed inset-x-0 bottom-0 z-40 lg:hidden ${
           chatOpen ? "hidden" : ""
         }`}
@@ -996,7 +997,7 @@ export function ChatWidget() {
         <div className="relative mx-auto mb-3 mt-3 w-[calc(100%-3rem)] max-w-[480px]">
           {/* 예약 방식 선택 팝업 — 예약 버튼 위 */}
           {bookingMenuOpen && (
-            <div className="pointer-events-auto absolute bottom-[calc(100%+10px)] left-[37.5%] z-10 -translate-x-1/2">
+            <div data-mobile-booking-menu className="pointer-events-auto absolute bottom-[calc(100%+10px)] left-1/2 z-10 -translate-x-1/2">
               <div className="flex flex-col gap-1.5 rounded-2xl border border-white/50 bg-white/85 p-2 shadow-xl shadow-ink/20 backdrop-blur-xl">
                 <button
                   type="button"
@@ -1068,7 +1069,7 @@ export function ChatWidget() {
             }}
           >
             <div className="px-3.5 pb-3 pt-3">
-              <div className="grid grid-cols-4 gap-1.5">
+              <div className="grid grid-cols-3 gap-1.5">
                 {/* AI 채팅 — 기존 예약 버튼 자리 */}
                 <button
                   type="button"
@@ -1093,7 +1094,7 @@ export function ChatWidget() {
                   {t("ctaBookingShort")}
                 </button>
                 {actions
-                  .filter((a) => a.key === "kakao" || a.key === "phone")
+                  .filter((a) => a.key === "kakao")
                   .map((a) => (
                     <ActionChip key={a.key} action={a} chipClass="!py-1.5 !text-[10px]" />
                   ))}

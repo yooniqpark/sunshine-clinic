@@ -54,14 +54,14 @@ test("route changes cannot retain a stale concierge or closing color", () => {
   }
 });
 
-test("the header uses the shared Sunshine surface and cleans up its observers and listeners", () => {
+test("the dark AI header keeps light navigation, cream dropdown tokens and cleans up its observers and listeners", () => {
   const source = readFileSync(new URL("../app/[locale]/(site)/_components/PreviewHeader.tsx", import.meta.url), "utf8");
   assert.match(source, /data-concierge-tone=\{concierge \? locale : undefined\}/);
   assert.match(source, /backgroundColor: "var\(--ai-concierge-surface\)"/);
   assert.match(source, /"--color-cream": "var\(--sunshine-cream\)"/);
   assert.match(source, /"--color-ink": "var\(--sunshine-ink\)"/);
-  assert.match(source, /const darkSurface = closing;/);
-  assert.match(source, /const lightText = !concierge && \(darkSurface \|\| !solid\);/);
+  assert.match(source, /const darkSurface = closing \|\| concierge;/);
+  assert.match(source, /const lightText = darkSurface \|\| !solid;/);
   assert.match(source, /header\.getBoundingClientRect\(\)\.bottom/);
   assert.match(source, /observer\.disconnect\(\)/);
   assert.match(source, /cancelAnimationFrame\(frame\)/);

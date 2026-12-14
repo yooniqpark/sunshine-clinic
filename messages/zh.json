@@ -1,4 +1,40 @@
 {
+  "homeFaq": {
+    "label": "常见问题",
+    "booking": {
+      "question": "如何预约就诊？",
+      "answer": "您可以通过Naver预约，或致电{phone}咨询面诊及预约事宜。"
+    },
+    "hours": {
+      "question": "工作日和周六的门诊时间是怎样的？",
+      "answer": "门诊时间为{weekdays}、{saturday}。到院前请确认门诊安排。"
+    },
+    "holidays": {
+      "question": "周日和公众假日也接诊吗？",
+      "answer": "常规门诊安排为：{closed}。每月具体安排及变动请查看医院公告。"
+    },
+    "location": {
+      "question": "医院在哪里？可以停车吗？",
+      "answer": "医院地址为{address}。{directions}。"
+    },
+    "inquiry": {
+      "question": "到院前可以通过KakaoTalk咨询吗？",
+      "answer": "您可以通过Sunshine Clinic的KakaoTalk频道或电话，咨询治疗、预约及到院前需要确认的事项。"
+    },
+    "prices": {
+      "question": "在哪里可以查看治疗费用和活动？",
+      "answer": "自费诊疗价目表列有各项目费用。活动页面提供活动日期及适用条件，敬请一并确认。个人治疗方案与费用将在与医护人员面诊后说明。"
+    },
+    "links": {
+      "booking": "Naver预约",
+      "hours": "查看门诊信息",
+      "notices": "查看医院公告",
+      "location": "查看路线",
+      "kakao": "KakaoTalk咨询",
+      "prices": "自费诊疗价目表",
+      "events": "查看活动"
+    }
+  },
   "homeClosing": {
     "careNote": "从肌肤困扰\n到日常的细微变化\n我们愿意倾听您的故事",
     "treatmentNavigation": "了解诊疗项目",
@@ -8,7 +44,8 @@
     "newsTitle": "Sunshine最新动态",
     "visitTitle": "前往Sunshine",
     "mapLabel": "查看地图",
-    "kakaoLabel": "通过KakaoTalk咨询"
+    "kakaoLabel": "通过KakaoTalk咨询",
+    "blogLabel": "医生博客（韩语）"
   },
   "brand": {
     "name": "SUNSHINE",

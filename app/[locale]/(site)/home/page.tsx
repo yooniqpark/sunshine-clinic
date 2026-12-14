@@ -16,6 +16,7 @@ import { homeCopy, homeMetadata } from "@/lib/home-seo";
 import { getManagedPopupEvents } from "@/lib/managed-events";
 import { AiConcierge } from "../_components/AiConcierge";
 import { PatientReviews } from "../_components/PatientReviews";
+import { HomeFaq } from "../_components/HomeFaq";
 
 export const dynamic = "force-dynamic";
 
@@ -91,7 +92,7 @@ export default async function PreviewHome({
         </div>
       </section>
 
-      {/* ═══════ 1.2 THE SUNSHINE STANDARD — 참고 사이트 스플릿 레이아웃 (모델 자리 + 챕터 아코디언) ═══════ */}
+      {/* ═══════ 2. THE SUNSHINE STANDARD — 기존 피부 레이어와 진료 챕터 ═══════ */}
       <SunshineStandardSplit />
 
       {/* ═══════ 2. TRUST BAR (removed) ═══════ */}
@@ -193,6 +194,8 @@ export default async function PreviewHome({
       </GlassRise>
 
       <PatientReviews locale={locale} preview={process.env.NODE_ENV === "development" && process.env.CLINIC_FACTORY_PREVIEW === "true"} />
+
+      <HomeFaq locale={locale as AppLocale} />
 
       {/* The home-only treatment / contact ending is composed outside main in the locale shell. */}
     </>

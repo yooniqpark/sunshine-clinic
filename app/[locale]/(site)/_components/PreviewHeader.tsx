@@ -92,8 +92,8 @@ export function PreviewHeader() {
   });
   const concierge = surface === "concierge";
   const closing = surface === "care" || surface === "contact";
-  const darkSurface = closing;
-  const lightText = !concierge && (darkSurface || !solid);
+  const darkSurface = closing || concierge;
+  const lightText = darkSurface || !solid;
   const nameColor = lightText ? "text-cream drop-shadow-md" : "text-ink";
   const subColor = lightText ? "text-cream/80 drop-shadow" : "text-ink-soft/80";
   const linkColor = lightText ? "text-cream drop-shadow-md" : "text-ink";
