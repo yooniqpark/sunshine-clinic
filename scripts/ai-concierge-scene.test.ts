@@ -8,7 +8,7 @@ const css = read("app/[locale]/(site)/_components/AiConcierge.module.css");
 
 test("the original second-section diagram precedes the third-section AI scene and all existing sections", () => {
   const page = read("app/[locale]/(site)/home/page.tsx");
-  const order = ["<HomeHeroVideo", "<SunshineStandardSplit", "<AiConcierge", "<SignatureShowcase", "<PhilosophyLines", "<PatientReviews", "<HomeFaq"];
+  const order = ["<HomeHeroVideo", "<SunshineStandardSplit", "<PhilosophyLines", "<SignatureShowcase", "<AiConcierge", "<PatientReviews", "<HomeFaq"];
   for (let i = 1; i < order.length; i++) {
     assert.ok(page.indexOf(order[i - 1]) >= 0 && page.indexOf(order[i - 1]) < page.indexOf(order[i]));
   }

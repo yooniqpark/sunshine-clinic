@@ -118,9 +118,30 @@ export default async function PreviewHome({
       </section>
       )}
 
-      {/* Keep a brand-colored overlap beneath the equipment panel's rounded edge. */}
-      <div data-ai-before-equipment className="bg-[var(--ai-concierge-surface)] pb-10 lg:pb-14">
-        <AiConcierge locale={locale} />
+      {/* Preserve the equipment overlap after the philosophy section. */}
+      <div data-philosophy-before-equipment className="bg-cream pb-10 lg:pb-14">
+{/* ═══════ 6. OUR PHILOSOPHY — 유리 패널 + 스크럽 단어 리빌 ═══════ */}
+      <GlassRise className="relative z-20 -mt-8 rounded-t-[2.25rem] border-t border-white/60 bg-cream/80 py-28 backdrop-blur-xl lg:-mt-10 lg:py-36">
+        <div className="mx-auto max-w-4xl px-5 text-center lg:px-8">
+          <p className="text-[10px] font-medium tracking-[0.32em] text-brand-dark lg:text-[11px]">
+            OUR PHILOSOPHY
+          </p>
+          <PhilosophyLines />
+          <Link
+            href="/home#book"
+            className="mt-14 inline-flex items-center gap-2 text-xs font-medium tracking-[0.18em] text-ink transition hover:text-brand-dark"
+          >
+            {locale === "en"
+              ? "Your first consultation for your skin"
+              : locale === "ja"
+                ? "あなたの肌のための初回カウンセリング"
+                : locale === "zh"
+                  ? "为您的肌肤开启第一次咨询"
+                  : "당신의 피부를 위한 첫 상담"}
+            <span aria-hidden className="text-brand-dark">↗</span>
+          </Link>
+        </div>
+      </GlassRise>
       </div>
 
       {/* ═══════ 5. SIGNATURE SELECTION — 유리 패널로 떠오르는 제품 슬라이드 ═══════ */}
@@ -170,28 +191,8 @@ export default async function PreviewHome({
         </div>
       </GlassRise>
 
-      {/* ═══════ 6. OUR PHILOSOPHY — 유리 패널 + 스크럽 단어 리빌 ═══════ */}
-      <GlassRise className="relative z-20 -mt-8 rounded-t-[2.25rem] border-t border-white/60 bg-cream/80 py-28 backdrop-blur-xl lg:-mt-10 lg:py-36">
-        <div className="mx-auto max-w-4xl px-5 text-center lg:px-8">
-          <p className="text-[10px] font-medium tracking-[0.32em] text-brand-dark lg:text-[11px]">
-            OUR PHILOSOPHY
-          </p>
-          <PhilosophyLines />
-          <Link
-            href="/home#book"
-            className="mt-14 inline-flex items-center gap-2 text-xs font-medium tracking-[0.18em] text-ink transition hover:text-brand-dark"
-          >
-            {locale === "en"
-              ? "Your first consultation for your skin"
-              : locale === "ja"
-                ? "あなたの肌のための初回カウンセリング"
-                : locale === "zh"
-                  ? "为您的肌肤开启第一次咨询"
-                  : "당신의 피부를 위한 첫 상담"}
-            <span aria-hidden className="text-brand-dark">↗</span>
-          </Link>
-        </div>
-      </GlassRise>
+      {/* AI CHAT follows the equipment section. */}
+      <AiConcierge locale={locale} />
 
       <PatientReviews locale={locale} preview={process.env.NODE_ENV === "development" && process.env.CLINIC_FACTORY_PREVIEW === "true"} />
 

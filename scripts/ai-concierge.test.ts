@@ -148,19 +148,19 @@ test("the home composes the section without adding it to all shared pages", () =
   assert.doesNotMatch(layout, /<AiConcierge/);
 });
 
-test("the AI section appears once directly before equipment, ahead of philosophy", () => {
+test("philosophy precedes equipment and AI follows equipment", () => {
   const page = readFileSync(new URL("../app/[locale]/(site)/home/page.tsx", import.meta.url), "utf8");
   const hero = page.indexOf("<HomeHeroVideo");
   const standard = page.indexOf("<SunshineStandardSplit");
   const concierge = page.indexOf("<AiConcierge");
   const equipment = page.indexOf("<SignatureShowcase");
   const philosophy = page.indexOf("<PhilosophyLines");
-  assert.ok(hero >= 0 && hero < standard && standard < concierge);
-  assert.ok(concierge < equipment && equipment < philosophy);
+  assert.ok(hero >= 0 && hero < standard && standard < philosophy);
+  assert.ok(philosophy < equipment && equipment < concierge);
   assert.equal((page.match(/<AiConcierge\b/g) ?? []).length, 1);
   assert.equal((page.match(/<SunshineStandardSplit\b/g) ?? []).length, 1);
   assert.doesNotMatch(page, /<HomeStandard\b|<AiConversationPreview\b/);
-  assert.match(page, /data-ai-before-equipment className="[^"]*pb-10[^"]*lg:pb-14"/);
+  assert.match(page, /data-philosophy-before-equipment className="[^"]*pb-10[^"]*lg:pb-14"/);
 });
 
 test("the section uses localized content and Chinese-only model attribution", () => {
