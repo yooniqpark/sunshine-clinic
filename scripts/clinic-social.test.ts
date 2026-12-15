@@ -9,7 +9,7 @@ const read = (file: string) => readFileSync(new URL("../" + file, import.meta.ur
 
 test("both official destinations match the owner's exact HTTPS channel URLs", () => {
   assert.deepEqual(CLINIC_SOCIAL_LINKS.map(link => link.id), ["youtube", "instagram"]);
-  assert.equal(CLINIC_SOCIAL_LINKS[0].href, "https://www.youtube.com/@Dr.BK%EC%9D%98%EC%84%A0%EC%83%A4%EC%9D%B8%ED%81%B4%EB%A6%AC%EB%8B%89");
+  assert.equal(CLINIC_SOCIAL_LINKS[0].href, "https://youtube.com/@sunshineclinic.official");
   assert.equal(CLINIC_SOCIAL_LINKS[1].href, "https://www.instagram.com/sunshine_clinic_official/");
   for (const link of CLINIC_SOCIAL_LINKS) {
     assert.equal(new URL(link.href).protocol, "https:");
