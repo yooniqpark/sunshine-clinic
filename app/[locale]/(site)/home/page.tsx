@@ -15,6 +15,7 @@ import { ArrowUpRightIcon } from "@/components/icons";
 import { homeCopy, homeMetadata } from "@/lib/home-seo";
 import { getManagedPopupEvents } from "@/lib/managed-events";
 import { AiConcierge } from "../_components/AiConcierge";
+import { HomeMedia } from "../_components/HomeMedia";
 import { PatientReviews } from "../_components/PatientReviews";
 import { HomeFaq } from "../_components/HomeFaq";
 
@@ -145,7 +146,7 @@ export default async function PreviewHome({
       </div>
 
       {/* ═══════ 5. SIGNATURE SELECTION — 유리 패널로 떠오르는 제품 슬라이드 ═══════ */}
-      <GlassRise className="relative z-10 -mt-10 overflow-hidden rounded-t-[2.25rem] border-t border-white/50 bg-[#e9e0d5]/80 py-14 text-ink backdrop-blur-xl lg:-mt-14 lg:py-32">
+      <GlassRise id="signature-selection" className="relative z-10 -mt-10 overflow-hidden rounded-t-[2.25rem] border-t border-white/50 py-14 text-ink backdrop-blur-xl lg:-mt-14 lg:py-32">
         <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
           <SignatureShowcase
             items={[
@@ -193,6 +194,7 @@ export default async function PreviewHome({
 
       {/* AI CHAT follows the equipment section. */}
       <AiConcierge locale={locale} />
+      <HomeMedia locale={locale as AppLocale} />
 
       <PatientReviews locale={locale} preview={process.env.NODE_ENV === "development" && process.env.CLINIC_FACTORY_PREVIEW === "true"} />
 

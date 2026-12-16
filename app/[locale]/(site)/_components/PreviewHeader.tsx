@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from 'next/navigation';
-import { MenuIcon, CloseIcon, ChevronDownIcon } from "@/components/icons";
+import { MenuIcon, CloseIcon } from "@/components/icons";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { HOME_CLOSING_COLORS, HOME_CLOSING_EVENT, type HomeClosingPhase } from "@/lib/home-closing";
 import { conciergeIntersectsHeader, resolveHomeHeaderSurface } from "@/lib/ai-concierge-header";
@@ -34,6 +34,8 @@ export function PreviewHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [closingPhase, setClosingPhase] = useState<HomeClosingPhase>("paper");
   const [conciergeAtHeader, setConciergeAtHeader] = useState(false);
+  const [mediaAtHeader, setMediaAtHeader] = useState(false);
+  const [equipmentAtHeader, setEquipmentAtHeader] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -53,15 +55,30 @@ export function PreviewHeader() {
 
   useEffect(() => {
     const section = document.querySelector<HTMLElement>("[data-ai-concierge]");
+    const mediaSection = document.getElementById("sunshine-on-air");
+    const equipmentSection = document.getElementById("signature-selection");
     const header = headerRef.current;
     let frame = 0;
     const update = () => {
       frame = 0;
       const rect = section?.getBoundingClientRect();
+      const mediaRect = mediaSection?.getBoundingClientRect();
+      const equipmentRect = equipmentSection?.getBoundingClientRect();
+      const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
       setConciergeAtHeader(Boolean(rect && header && conciergeIntersectsHeader({
         sectionTop: rect.top,
         sectionBottom: rect.bottom,
-        headerBottom: header.getBoundingClientRect().bottom,
+        headerBottom,
+      })));
+      setMediaAtHeader(Boolean(mediaRect && header && conciergeIntersectsHeader({
+        sectionTop: mediaRect.top,
+        sectionBottom: mediaRect.bottom,
+        headerBottom,
+      })));
+      setEquipmentAtHeader(Boolean(equipmentRect && header && conciergeIntersectsHeader({
+        sectionTop: equipmentRect.top,
+        sectionBottom: equipmentRect.bottom,
+        headerBottom,
       })));
     };
     const schedule = () => {
@@ -69,6 +86,8 @@ export function PreviewHeader() {
     };
     const observer = new ResizeObserver(schedule);
     if (section) observer.observe(section);
+    if (mediaSection) observer.observe(mediaSection);
+    if (equipmentSection) observer.observe(equipmentSection);
     if (header) observer.observe(header);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule, { passive: true });
@@ -88,11 +107,13 @@ export function PreviewHeader() {
   // 최상단: 투명 + 크림 텍스트 / 스크롤 후: 크림 배경 + 다크 텍스트
   const solid = scrolled || open || pathname.includes('/journal');
   const surface = resolveHomeHeaderSurface({
-    pathname, menuOpen: open, conciergeAtHeader, closingPhase,
+    pathname, menuOpen: open, conciergeAtHeader, mediaAtHeader, equipmentAtHeader, closingPhase,
   });
   const concierge = surface === "concierge";
+  const media = surface === "media";
+  const equipment = surface === "equipment";
   const closing = surface === "care" || surface === "contact";
-  const darkSurface = closing || concierge;
+  const darkSurface = closing || concierge || media;
   const lightText = darkSurface || !solid;
   const nameColor = lightText ? "text-cream drop-shadow-md" : "text-ink";
   const subColor = lightText ? "text-cream/80 drop-shadow" : "text-ink-soft/80";
@@ -161,11 +182,13 @@ export function PreviewHeader() {
       ref={headerRef}
       data-site-header
       data-concierge-tone={concierge ? locale : undefined}
+      data-media-tone={media ? "on-air" : undefined}
+      data-equipment-tone={equipment ? "signature" : undefined}
       data-closing-tone={closing ? surface : undefined}
-      style={concierge
+      style={concierge || media
         ? {
-            backgroundColor: "var(--ai-concierge-surface)",
-            color: "var(--ai-concierge-foreground)",
+            backgroundColor: media ? "var(--home-media-surface)" : "var(--ai-concierge-surface)",
+            color: media ? "#f8f2e9" : "var(--ai-concierge-foreground)",
             "--color-cream": "var(--sunshine-cream)",
             "--color-ink": "var(--sunshine-ink)",
             "--color-ink-soft": "var(--sunshine-ink-soft)",
@@ -173,6 +196,7 @@ export function PreviewHeader() {
             "--color-brand-dark": "var(--sunshine-brand-dark)",
             "--color-brand-soft": "var(--sunshine-brand-soft)",
           } as CSSProperties
+        : equipment ? { backgroundColor: "var(--home-equipment-surface)" }
         : closing ? { backgroundColor: HOME_CLOSING_COLORS[surface] } : undefined}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         darkSurface

@@ -1,0 +1,30 @@
+.section { background: var(--home-media-surface); color: #f8f2e9; scroll-margin-top: 78px; }
+.frame { max-width: 1280px; margin: 0 auto; padding: 72px 40px 88px; }
+.header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 22px; border-bottom: 1px solid #5c5044; }
+.header h2 { margin: 0; font-family: var(--font-serif), Georgia, serif; font-size: 20px; font-weight: 400; line-height: 1.4; letter-spacing: .12em; }
+.header span { font-size: 10px; letter-spacing: .2em; color: #d2c4b6; }
+.rows { display: flex; flex-direction: column; }
+.row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-areas: "player copy"; align-items: center; gap: clamp(36px,6vw,80px); padding: 54px 0; border-bottom: 1px solid #5c5044; }
+.row[data-layout="text-first"] { grid-template-areas: "copy player"; }
+.copy { grid-area: copy; min-width: 0; padding: 16px 24px; }
+.player { grid-area: player; min-width: 0; overflow: hidden; border: 1px solid rgb(248 242 233 / 12%); border-radius: 2px; background: #11100f; }
+.player iframe { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; }
+.source { margin: 0 0 18px; color: #d5b99b; font-size: 11px; letter-spacing: .04em; line-height: 1.8; }
+.copy h3 { margin: 0; font-family: var(--font-serif), Georgia, serif; font-size: clamp(28px,2.8vw,38px); font-weight: 400; line-height: 1.4; letter-spacing: -.035em; word-break: keep-all; }
+.description { margin: 22px 0 0; color: #e4d9cd; font-size: 15px; line-height: 1.9; white-space: pre-line; word-break: keep-all; overflow-wrap: anywhere; }
+.detail { margin: 26px 0 0; color: #bdad9d; font-size: 11px; line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
+/* Keep anchor entry just inside the real header edge, including subpixel rounding. */
+@media (min-width: 1280px) {
+  .section { scroll-margin-top: 110px; }
+}
+@media (max-width: 767px) {
+  .frame { padding: 48px 24px 64px; }
+  .row, .row[data-layout="text-first"] { grid-template-columns: minmax(0,1fr); grid-template-areas: "copy" "player"; gap: 26px; padding: 36px 0; }
+  .copy { padding: 0; }
+  .header h2 { font-size: 17px; }
+  .header span { font-size: 8px; }
+  .copy h3 { font-size: 29px; }
+  .source { margin-bottom: 12px; }
+  .description { margin-top: 17px; font-size: 14px; }
+  .detail { margin-top: 18px; }
+}

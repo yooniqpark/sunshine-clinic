@@ -51,6 +51,17 @@
   --sunshine-brand: var(--color-brand);
   --sunshine-brand-dark: var(--color-brand-dark);
   --sunshine-brand-soft: var(--color-brand-soft);
+  --home-media-surface: #241e19;
+  --home-equipment-surface: #e9e0d5;
+}
+
+#signature-selection {
+  background-color: color-mix(in srgb, var(--home-equipment-surface) 80%, transparent);
+  scroll-margin-top: 78px;
+}
+
+@media (min-width: 1280px) {
+  #signature-selection { scroll-margin-top: 110px; }
 }
 
 /* ===== Locale-specific themes ===== */
