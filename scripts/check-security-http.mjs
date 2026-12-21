@@ -24,6 +24,16 @@ const request = async (path, options = {}, authenticated = true) => {
   if (authenticated) remember(response);
   return response;
 };
+// Emulate TLS termination: locale rewrites must remain internal even though
+// the standalone server receives plain HTTP over a loopback socket.
+for (const path of ['/', '/home', '/en/home', '/ja/home', '/zh/home', '/journal']) {
+  const response = await fetch(origin+path, {
+    headers: { host: 'mysunshineclinic.com', 'x-forwarded-proto': 'https' },
+    redirect: 'manual',
+  });
+  assert.equal(response.status, 200, `Public locale route behind TLS edge: ${path}`);
+  await response.arrayBuffer();
+}
 for (const path of ['/admin','/admin/login','/admin/chats','/api/admin/blog']) {
   assert.equal((await request(path,{},false)).status,404,`Private route without entry: ${path}`);
 }

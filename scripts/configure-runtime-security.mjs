@@ -17,11 +17,17 @@ export async function configureRuntimeSecurity(file) {
   };
   const path = read('ADMIN_ENTRY_PATH');
   const secret = read('ADMIN_GATE_SECRET');
+  const nodeOptions = read('NODE_OPTIONS');
   if (path && !/^\/staff-[a-z0-9-]{24,80}$/.test(path)) throw new Error('Invalid administrator entry configuration; refusing to change it automatically');
   if (secret && (secret.length < 32 || secret.length > 256)) throw new Error('Invalid administrator gate secret; refusing automatic rotation');
+  if (nodeOptions && nodeOptions !== '--dns-result-order=ipv4first') throw new Error('Existing Node options require manual review; refusing to overwrite them');
   if (!path) set('ADMIN_ENTRY_PATH', `/staff-${randomBytes(16).toString('hex')}`);
   if (!secret) set('ADMIN_GATE_SECRET', randomBytes(48).toString('base64url'));
-  set('HOSTNAME', '127.0.0.1');
+  // NextURL normalizes 127.0.0.1 to localhost. Using the same hostname for
+  // the server avoids treating locale rewrites as external HTTPS requests.
+  // IPv4-first resolution keeps this strictly on nginx's 127.0.0.1 upstream.
+  set('HOSTNAME', 'localhost');
+  set('NODE_OPTIONS', '--dns-result-order=ipv4first');
   set('TZ', 'Asia/Seoul');
   const temporary = `${dirname(envPath)}/.runtime-security-${randomBytes(8).toString('hex')}`;
   await writeFile(temporary, text, { mode: 0o600, flag: 'wx' });
