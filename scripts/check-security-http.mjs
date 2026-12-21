@@ -45,7 +45,7 @@ const chats = await request('/admin/chats');
 assert.equal(chats.status,200);
 const html = await chats.text();
 assert.ok(html.includes('합성 시간 테스트'));
-assert.ok(/오후\s*3:52:26/.test(html) || /15:52:26/.test(html),'Core chat time must display KST');
+assert.ok(/(?:오후|PM)\s*3:52:26/.test(html) || /15:52:26/.test(html),'Core chat time must display KST');
 assert.ok((await request('/api/admin/blog')).status===200);
 const db = new PrismaClient();
 try {

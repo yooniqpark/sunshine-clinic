@@ -197,12 +197,16 @@ test("Core chat timestamps use Korean time at Node startup, including midnight r
   assert.equal(result.status, 0, result.stderr);
   const output = JSON.parse(result.stdout);
   assert.equal(output.timeZone, "Asia/Seoul");
-  assert.deepEqual(output.dateTimes, [
+  // Node's bundled ICU differs across supported runtimes: ko-KR may use
+  // AM/PM or 오전/오후. Assert the same Korean clock time in either build.
+  const normalizeDayPeriod = (value: string) =>
+    value.replace(/\bAM\b/g, "오전").replace(/\bPM\b/g, "오후");
+  assert.deepEqual(output.dateTimes.map(normalizeDayPeriod), [
     "2026. 12. 18. 오후 3:52:26",
     "2026. 12. 19. 오전 12:05:00",
     "Invalid Date",
   ]);
-  assert.deepEqual(output.times, [
+  assert.deepEqual(output.times.map(normalizeDayPeriod), [
     "오후 3:52:26",
     "오전 12:05:00",
     "Invalid Date",
