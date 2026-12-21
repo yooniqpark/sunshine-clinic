@@ -7,7 +7,7 @@ import type { AdminLoginText } from "@yooniqpark/clinic-core/clinic";
 import styles from "./login.module.css";
 
 type LoginFormText = Pick<AdminLoginText, "usernameLabel" | "passwordLabel" | "submitLabel" | "submittingLabel" | "invalidCredentialsMessage" | "rateLimitMessage">;
-const RETRY_MESSAGE = "로그인 요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+const RETRY_MESSAGE = "로그인 요청을 처리하지 못했습니다. 안내받은 전용 관리자 주소로 다시 접속하거나 잠시 후 다시 시도해 주세요.";
 
 /** Only return an administrator route on this site's own origin. */
 export function safeAdminCallback(requested: string | undefined | null, origin: string): string {

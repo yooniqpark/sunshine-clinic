@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "locale:check": "node scripts/check-locales.mjs && tsx scripts/check-event-locales.ts",
-    "postinstall": "clinic-core sync"
+    "postinstall": "clinic-core sync && node scripts/harden-core-auth.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.133.0",

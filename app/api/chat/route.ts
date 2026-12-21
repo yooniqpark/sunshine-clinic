@@ -2,11 +2,12 @@
 import OpenAI from "openai";
 import clinic from "@/clinic";
 import { createClinicChatHandler } from "@/lib/clinic-chat-handler";
+import { withChatRequestLimits } from "@/lib/chat-request-limit";
 import { loadClinicChatKnowledge } from "@/lib/clinic-chat-knowledge.server";
 import { logChatMessage } from "@yooniqpark/clinic-core/lib/chatLog";
 import { logTokenUsage } from "@yooniqpark/clinic-core/lib/tokenLog";
 export const runtime = "nodejs";
-export const POST = createClinicChatHandler({
+export const POST = withChatRequestLimits(createClinicChatHandler({
   enabled: () => clinic.features?.chatbot !== false,
   knowledge: loadClinicChatKnowledge,
   complete: async messages => {
@@ -25,4 +26,4 @@ export const POST = createClinicChatHandler({
     await logChatMessage({ locale: record.locale, question: record.question, answer: record.answer, status: record.status, sessionId: record.sessionId, model: record.completion?.model });
     if (record.completion) await logTokenUsage({ source: "chat", model: record.completion.model, promptTokens: record.completion.promptTokens || 0, completionTokens: record.completion.completionTokens || 0, locale: record.locale, meta: JSON.stringify({ sources: record.sourceIds }).slice(0, 500) });
   },
-});
+}));
