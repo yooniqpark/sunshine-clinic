@@ -54,7 +54,7 @@ export function getNewYearGreetingSeed() {
   return {
     slug: NEW_YEAR_GREETING_MANAGED_SLUG, tag: "NEW YEAR GREETING", title: copy.ko.title,
     period: "2027 NEW YEAR", desc: copy.ko.intro, body: copy.ko.body.join("\n\n"),
-    bgColor: "#f6f3ed", photoUrl: null, bannerFocus: "center",
+    bgColor: "#f6f3ed", photoUrl: "", bannerFocus: "center",
     templateData: null, published: false, sortIndex: -4,
     startsAt: "2026-12-27T15:00:00.000Z", endsAt: "2027-01-31T14:59:59.999Z",
     translations: (["en", "ja", "zh"] as const).map(locale => ({

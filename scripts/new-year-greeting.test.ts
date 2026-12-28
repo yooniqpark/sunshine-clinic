@@ -22,7 +22,7 @@ test("the greeting is retained as a private draft without changing the January o
   const rows = JSON.parse(read("prisma/current-events.json"));
   assert.deepEqual(rows.find((row: { slug: string }) => row.slug === NEW_YEAR_GREETING_MANAGED_SLUG), seed);
   assert.equal(seed.templateData, null);
-  assert.equal(seed.photoUrl, null);
+  assert.equal(seed.photoUrl, "");
   assert.notEqual(NEW_YEAR_GREETING_POSTER, JANUARY_EVENT_POSTER);
   assert.equal(existsSync(new URL(`../public${NEW_YEAR_GREETING_POSTER}`, import.meta.url)), false);
   assert.equal(seed.published, false);
@@ -30,6 +30,8 @@ test("the greeting is retained as a private draft without changing the January o
   assert.ok(seed.translations.length === 3);
   for (const locale of ["en", "ja", "zh"]) assert.doesNotMatch(JSON.stringify(newYearGreetingCopy(locale)), /[가-힣]/);
   assert.match(read("lib/managed-events.ts"), /templateData: \{ not: null \}/);
+  const workflow = read(".github/workflows/deploy.yml");
+  assert.match(workflow, /Verify event seeds against the generated production client/);
 });
 
 test("all localized public event boards omit the greeting and retain the yellow offer", () => {

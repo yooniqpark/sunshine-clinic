@@ -97,6 +97,13 @@ jobs:
         env:
           DATABASE_URL: file:./dev.db
 
+      - name: Verify event seeds against the generated production client
+        run: |
+          node scripts/seed-current-events.mjs
+          node scripts/seed-current-events.mjs
+        env:
+          DATABASE_URL: file:./dev.db
+
       - name: Build Next.js (standalone)
         run: npm run build
         env:
