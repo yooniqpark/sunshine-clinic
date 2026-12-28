@@ -9,6 +9,7 @@ import {
 import type { PopupEvent, PopupTheme } from "@/lib/event-popup";
 import { EXAM_WINTER_POSTER, getExamWinterCover } from "./winter-notices";
 import { DECEMBER_LIFTING_LABEL } from "./december-event";
+import { getJanuaryEvent, JANUARY_EVENT_POSTER, JANUARY_MANAGED_SLUG } from "./january-event";
 
 function text(value: EventLocalizedText, locale: EventTemplateLocale) {
   return value[locale]?.trim() || value.ko;
@@ -81,7 +82,7 @@ export async function getManagedPopupEvents(localeInput: string): Promise<PopupE
     return {
       id: event.slug,
       tabLabel: text(document.tabLabel, locale),
-      tabShort: text(document.tabLabel, locale),
+      tabShort: event.slug === JANUARY_MANAGED_SLUG ? getJanuaryEvent(locale).tabShort : text(document.tabLabel, locale),
       poster: event.photoUrl || event.bannerUrl || event.imageUrl || "/events/first-visit-2026.svg",
       posterAlt: title,
       posterFit: document.posterFit,
@@ -89,7 +90,9 @@ export async function getManagedPopupEvents(localeInput: string): Promise<PopupE
       ctaFill: `${document.theme.panel}ee`,
       ctaBorder: "transparent",
       ctaLabel: text(document.ctaLabel, locale),
-      posterOverlay: event.slug === "managed-exam-special" || event.slug === "managed-december-winter-2026"
+      posterOverlay: event.slug === JANUARY_MANAGED_SLUG && event.photoUrl === JANUARY_EVENT_POSTER
+        ? getJanuaryEvent(locale).posterOverlay
+        : event.slug === "managed-exam-special" || event.slug === "managed-december-winter-2026"
         ? {
           kicker: event.tag,
           titleLines: event.slug === "managed-december-winter-2026" ? ["WINTER", "SPECIAL"] : [title],

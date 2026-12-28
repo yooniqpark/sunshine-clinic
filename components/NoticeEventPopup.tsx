@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { hideAllToday, isHiddenToday } from "@/lib/popup-prefs";
 import { tr } from "@/lib/event-popup-i18n";
 import { DecemberHoursDetail, DECEMBER_NOTICE_PALETTE } from "@/components/DecemberHoursDetail";
+import { JanuaryHoursDetail, JANUARY_NOTICE_PALETTE } from "@/components/JanuaryHoursDetail";
 
 /** 이벤트 팝업(그랜드 오픈)과 같은 지면 톤 — 아이보리 종이 · 잉크 · 더스티 로즈 */
 const PAPER = "#f6f3ed";
@@ -17,12 +18,13 @@ const TAB = "#282422";
 const TAB_TEXT = "#f0ece5";
 const FOOT = "#1c1917";
 
-type NoticeVariant = "holiday" | "sedation" | "december";
+type NoticeVariant = "holiday" | "sedation" | "december" | "january";
 
 const TAB_LABEL: Record<NoticeVariant, string> = {
   holiday: "NOTICE",
   sedation: "SAFETY",
   december: "DEC NOTICE",
+  january: "JAN NOTICE",
 };
 
 /**
@@ -43,6 +45,7 @@ export function NoticeEventPopup({
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(true);
   const locale = useLocale();
+  const calendarPalette = variant === "january" ? JANUARY_NOTICE_PALETTE : variant === "december" ? DECEMBER_NOTICE_PALETTE : null;
 
   useEffect(() => {
     setMounted(true);
@@ -90,8 +93,8 @@ export function NoticeEventPopup({
           <span
             className="rounded-t-[10px] px-[22px] pb-[7px] pt-4 text-[8.5px] font-bold tracking-[0.16em]"
             style={{
-              background: variant === "december" ? DECEMBER_NOTICE_PALETTE.tab : TAB,
-              color: variant === "december" ? DECEMBER_NOTICE_PALETTE.accent : TAB_TEXT,
+              background: calendarPalette?.tab ?? TAB,
+              color: calendarPalette?.accent ?? TAB_TEXT,
             }}
           >
             {TAB_LABEL[variant]}
@@ -102,16 +105,16 @@ export function NoticeEventPopup({
           aria-label={ariaLabel}
           // 모바일은 이벤트 팝업과 같은 크기(주소창 변화에 흔들리지 않도록 svh), 데스크톱은 세로 660px
           className="flex h-[86svh] max-h-[620px] min-h-[420px] flex-col overflow-hidden rounded-b-[1.5rem] shadow-2xl shadow-black/35 lg:h-auto lg:max-h-none lg:min-h-0 lg:flex-1"
-          style={{ background: variant === "december" ? DECEMBER_NOTICE_PALETTE.paper : PAPER }}
+          style={{ background: calendarPalette?.paper ?? PAPER }}
         >
-          <div data-notice-content className={`flex min-h-0 flex-1 flex-col overflow-y-auto ${variant === "december" ? "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : ""}`}>
-            {variant === "december" ? <DecemberHoursDetail /> : variant === "holiday" ? <HolidayDetail /> : <SedationDetail />}
+          <div data-notice-content className={`flex min-h-0 flex-1 flex-col overflow-y-auto ${variant === "december" || variant === "january" ? "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : ""}`}>
+            {variant === "january" ? <JanuaryHoursDetail /> : variant === "december" ? <DecemberHoursDetail /> : variant === "holiday" ? <HolidayDetail /> : <SedationDetail />}
           </div>
 
           <div
             className="flex shrink-0 items-center justify-between px-5 py-2.5 text-[11px]"
-            style={variant === "december"
-              ? { background: DECEMBER_NOTICE_PALETTE.paper, color: DECEMBER_NOTICE_PALETTE.muted, borderTop: `1px solid ${DECEMBER_NOTICE_PALETTE.rule}` }
+            style={calendarPalette
+              ? { background: calendarPalette.paper, color: calendarPalette.muted, borderTop: `1px solid ${calendarPalette.rule}` }
               : { background: FOOT, color: "rgba(240,235,228,0.75)" }}
           >
             <button type="button" onClick={closeToday} className="transition hover:opacity-80">
@@ -121,7 +124,7 @@ export function NoticeEventPopup({
               type="button"
               onClick={dismiss}
               className="font-semibold transition hover:opacity-80"
-              style={{ color: variant === "december" ? DECEMBER_NOTICE_PALETTE.ink : "#efe9e1" }}
+              style={{ color: calendarPalette?.ink ?? "#efe9e1" }}
             >
               {tr("닫기", locale)}
             </button>

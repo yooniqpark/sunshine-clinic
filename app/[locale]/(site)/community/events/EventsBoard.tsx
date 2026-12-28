@@ -9,6 +9,9 @@ import { EventPriceSheet } from "@/components/EventPriceTables";
 import { POPUP_EVENTS } from "@/lib/event-popup";
 import { DecemberHoursDetail } from "@/components/DecemberHoursDetail";
 import { getDecemberEvent } from "@/lib/december-event";
+import { getJanuaryEvent, JANUARY_EVENT_SLUG } from "@/lib/january-event";
+import { JanuaryHoursDetail } from "@/components/JanuaryHoursDetail";
+import { JanuaryEventCover } from "@/components/JanuaryEventCover";
 import { EXAM_POSTER_QUALITY, getExamWinterCover } from "@/lib/winter-notices";
 import { useLocale } from "next-intl";
 import { eventPeriodStatus } from "@/lib/event-period";
@@ -68,7 +71,7 @@ export function EventsBoard({
         const period = eventPeriodStatus(e.slug, asOfDate);
         const periodNotice = period.status === "ended" ? info.endedNotice : period.status === "upcoming" ? info.upcomingNotice : period.status === "inquire" ? info.inquireNotice : period.status === "always" ? info.alwaysNotice : null;
         const triggerId = `event-trigger-${e.slug}`, panelId = `event-panel-${e.slug}`;
-        const priceEvent = e.slug === "december-winter-2026" ? getDecemberEvent(locale) : POPUP_EVENTS.find(
+        const priceEvent = e.slug === JANUARY_EVENT_SLUG ? getJanuaryEvent(locale) : e.slug === "december-winter-2026" ? getDecemberEvent(locale) : POPUP_EVENTS.find(
           (p) => p.id === PRICE_SHEET_BY_SLUG[e.slug],
         );
         // 가격표를 실데이터로 그리는 항목은 커버 포스터만 이미지로 남긴다
@@ -188,6 +191,11 @@ export function EventsBoard({
                       <DecemberHoursDetail />
                     </div>
                   )}
+                  {e.slug === "january-hours-2027" && (
+                    <div className="mt-6 max-w-md rounded-2xl bg-[#faf8f2] md:ml-[110px]">
+                      <JanuaryHoursDetail />
+                    </div>
+                  )}
 
                   {/* 이벤트 이미지 — 커버 포스터 (가격표는 아래에서 실데이터로 렌더) */}
                   {coverImages.length > 0 && (
@@ -206,6 +214,9 @@ export function EventsBoard({
                             quality={e.slug === "exam-2026" ? EXAM_POSTER_QUALITY : undefined}
                             className="h-auto w-full max-w-2xl"
                           />
+                          {e.slug === JANUARY_EVENT_SLUG && priceEvent?.posterOverlay && (
+                            <JanuaryEventCover overlay={priceEvent.posterOverlay} period={priceEvent.period} />
+                          )}
                           {e.slug === "exam-2026" && (
                             <div data-exam-board-copy className="pointer-events-none absolute inset-x-0 top-0 px-5 pt-5 text-[#23344b] md:px-9 md:pt-9">
                               <p className="text-[9px] font-bold tracking-[0.2em] text-[#23344b]/75 md:text-xs">{examCover.kicker}</p>

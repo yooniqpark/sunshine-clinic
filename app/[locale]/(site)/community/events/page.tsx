@@ -3,6 +3,7 @@ import { EventsBoard, type EventEntry } from "./EventsBoard";
 import { pageSeo } from "@yooniqpark/clinic-core/lib/seo";
 import { getDecemberEvent } from "@/lib/december-event";
 import { koreanCalendarDate } from "@/lib/event-period";
+import { getJanuaryEvent, JANUARY_EVENT_POSTER_SIZE, JANUARY_EVENT_SLUG } from "@/lib/january-event";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +31,12 @@ export default async function EventsPage({
     tag: "EVENT", slug: "december-winter-2026", date: december.period,
     title: december.title, excerpt: december.subtitle, body: [december.closingCopy],
     images: [{ src: december.poster, label: december.posterAlt, width: 1129, height: 1393 }],
+  });
+  const january = getJanuaryEvent(locale);
+  items.unshift({
+    tag: "EVENT", slug: JANUARY_EVENT_SLUG, date: january.period,
+    title: january.title, excerpt: january.subtitle, body: [],
+    images: [{ src: january.poster, label: january.posterAlt, ...JANUARY_EVENT_POSTER_SIZE }],
   });
   const openTag = t("tagOpen");
   const asOfDate = koreanCalendarDate(new Date());

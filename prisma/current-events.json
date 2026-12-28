@@ -262,5 +262,77 @@
         "body": "正因为是第一次，更加用心。我们会从您当下肌肤与面部真正需要的项目开始建议。"
       }
     ]
+  },
+  {
+    "slug": "managed-january-new-year-2027",
+    "tag": "SUNSHINE NEW YEAR · 2027",
+    "title": "2027 새해맞이 특별 이벤트",
+    "period": "2027.01.01 – 01.31",
+    "desc": "원했던 시술, 기다렸던 가격.",
+    "body": "",
+    "bgColor": "#f5e5bc",
+    "photoUrl": "/events/new-year-sunrise-2027-v2.webp",
+    "bannerFocus": "center",
+    "published": true,
+    "sortIndex": -3,
+    "templateData": "{\"version\":1,\"template\":\"price-list\",\"tabLabel\":{\"ko\":\"JAN NEW YEAR\",\"en\":\"JAN NEW YEAR\",\"ja\":\"JAN NEW YEAR\",\"zh\":\"JAN NEW YEAR\"},\"ctaLabel\":{\"ko\":\"1월 혜택 · 가격 보기\",\"en\":\"View January offers\",\"ja\":\"1月の特別価格を見る\",\"zh\":\"查看一月优惠\"},\"vatNote\":{\"ko\":\"부가세(VAT) 별도\",\"en\":\"VAT not included\",\"ja\":\"VAT別途\",\"zh\":\"不含增值税\"},\"closingCopy\":{\"ko\":\"\",\"en\":\"\",\"ja\":\"\",\"zh\":\"\"},\"posterFit\":\"cover\",\"theme\":{\"accent\":\"#4b6b57\",\"background\":\"#f5e5bc\",\"panel\":\"#fcf8ef\",\"text\":\"#382f26\"},\"sections\":[{\"id\":\"lifting\",\"layout\":\"list\",\"menuLabel\":{\"ko\":\"리프팅\",\"en\":\"Lifting\",\"ja\":\"リフティング\",\"zh\":\"提拉\"},\"kicker\":{\"ko\":\"01 / LIFTING\",\"en\":\"01 / LIFTING\",\"ja\":\"01 / LIFTING\",\"zh\":\"01 / LIFTING\"},\"title\":{\"ko\":\"리프팅\",\"en\":\"Lifting\",\"ja\":\"リフティング\",\"zh\":\"提拉\"},\"description\":{\"ko\":\"탄력부터 피부결까지, 한 번에!\",\"en\":\"Firmness and skin texture, together.\",\"ja\":\"ハリから肌のキメまで、一度に。\",\"zh\":\"从弹性到肤质，一同护理。\"},\"columns\":[],\"rows\":[{\"id\":\"lifting-1\",\"name\":{\"ko\":\"울쎄라피 프라임 300샷\",\"en\":\"Ultherapy Prime 300 shots\",\"ja\":\"ウルセラプライム300ショット\",\"zh\":\"Ultherapy Prime 300发\"},\"description\":{\"ko\":\"커스텀 스킨보톡스 + 리쥬란 HB 2cc\",\"en\":\"Custom skin botox + Rejuran HB 2cc\",\"ja\":\"カスタムスキンボトックス + リジュランHB 2cc\",\"zh\":\"定制水光肉毒 + 丽珠兰HB 2cc\"},\"originalPrice\":\"155만원\",\"eventPrice\":\"100만원\",\"prices\":[]},{\"id\":\"lifting-2\",\"name\":{\"ko\":\"울쎄라피 프라임 400샷\",\"en\":\"Ultherapy Prime 400 shots\",\"ja\":\"ウルセラプライム400ショット\",\"zh\":\"Ultherapy Prime 400发\"},\"description\":{\"ko\":\"커스텀 스킨보톡스 + 리쥬란 HB 2cc\",\"en\":\"Custom skin botox + Rejuran HB 2cc\",\"ja\":\"カスタムスキンボトックス + リジュランHB 2cc\",\"zh\":\"定制水光肉毒 + 丽珠兰HB 2cc\"},\"originalPrice\":\"195만원\",\"eventPrice\":\"140만원\",\"prices\":[]},{\"id\":\"lifting-3\",\"name\":{\"ko\":\"울쎄라 600샷\",\"en\":\"Ulthera 600 shots\",\"ja\":\"ウルセラ600ショット\",\"zh\":\"Ulthera 600发\"},\"description\":{\"ko\":\"커스텀 스킨보톡스 + 리쥬란 HB 2cc\",\"en\":\"Custom skin botox + Rejuran HB 2cc\",\"ja\":\"カスタムスキンボトックス + リジュランHB 2cc\",\"zh\":\"定制水光肉毒 + 丽珠兰HB 2cc\"},\"originalPrice\":\"255만원\",\"eventPrice\":\"200만원\",\"prices\":[]},{\"id\":\"lifting-4\",\"name\":{\"ko\":\"슈링크 600샷 + 리쥬란 HB 2cc\",\"en\":\"Shurink 600 shots + Rejuran HB 2cc\",\"ja\":\"シュリンク600ショット + リジュランHB 2cc\",\"zh\":\"Shurink 600发 + 丽珠兰HB 2cc\"},\"description\":{\"ko\":\"\",\"en\":\"\",\"ja\":\"\",\"zh\":\"\"},\"originalPrice\":\"94만원\",\"eventPrice\":\"35만원\",\"prices\":[]}]},{\"id\":\"premium-filler\",\"layout\":\"list\",\"menuLabel\":{\"ko\":\"수입 필러\",\"en\":\"Premium Filler\",\"ja\":\"輸入フィラー\",\"zh\":\"进口填充\"},\"kicker\":{\"ko\":\"02 / PREMIUM FILLER\",\"en\":\"02 / PREMIUM FILLER\",\"ja\":\"02 / PREMIUM FILLER\",\"zh\":\"02 / PREMIUM FILLER\"},\"title\":{\"ko\":\"수입 필러\",\"en\":\"Premium Filler\",\"ja\":\"輸入フィラー\",\"zh\":\"进口填充\"},\"description\":{\"ko\":\"자연스러운 볼륨, 섬세하게 완성하는 아름다운 균형.\",\"en\":\"Natural-looking volume and carefully balanced contours.\",\"ja\":\"自然なボリュームで、繊細に整える美しいバランス。\",\"zh\":\"自然丰盈，细致塑造美丽平衡。\"},\"columns\":[],\"rows\":[{\"id\":\"premium-filler-1\",\"name\":{\"ko\":\"프리미엄 수입 필러 쥬비덤 · 벨로테로\",\"en\":\"Premium filler · Juvederm / Belotero\",\"ja\":\"プレミアム輸入フィラー ジュビダーム・ベロテロ\",\"zh\":\"高端进口填充 乔雅登 · 保柔缇\"},\"description\":{\"ko\":\"1cc 기준\",\"en\":\"Per 1cc\",\"ja\":\"1ccあたり\",\"zh\":\"每1cc\"},\"originalPrice\":\"40만원\",\"eventPrice\":\"29만원\",\"prices\":[]}]},{\"id\":\"radiesse\",\"layout\":\"list\",\"menuLabel\":{\"ko\":\"레디어스 볼륨\",\"en\":\"Radiesse Volume\",\"ja\":\"レディエッセ ボリューム\",\"zh\":\"Radiesse 丰盈护理\"},\"kicker\":{\"ko\":\"03 / RADIESSE\",\"en\":\"03 / RADIESSE\",\"ja\":\"03 / RADIESSE\",\"zh\":\"03 / RADIESSE\"},\"title\":{\"ko\":\"레디어스 볼륨\",\"en\":\"Radiesse Volume\",\"ja\":\"レディエッセ ボリューム\",\"zh\":\"Radiesse 丰盈护理\"},\"description\":{\"ko\":\"볼륨과 탄력을 함께 생각하다.\",\"en\":\"Considering volume and firmness together.\",\"ja\":\"ボリュームとハリを一緒に考える。\",\"zh\":\"兼顾丰盈与弹性。\"},\"columns\":[],\"rows\":[{\"id\":\"radiesse-1\",\"name\":{\"ko\":\"레디어스 1병\",\"en\":\"Radiesse 1 vial\",\"ja\":\"レディエッセ1本\",\"zh\":\"Radiesse 1瓶\"},\"description\":{\"ko\":\"\",\"en\":\"\",\"ja\":\"\",\"zh\":\"\"},\"originalPrice\":\"80만원\",\"eventPrice\":\"49만원\",\"prices\":[]}]},{\"id\":\"gold-ptt\",\"layout\":\"list\",\"menuLabel\":{\"ko\":\"여드름 집중 케어\",\"en\":\"Focused Acne Care\",\"ja\":\"ニキビ集中ケア\",\"zh\":\"痘痘集中护理\"},\"kicker\":{\"ko\":\"04 / GOLD PTT\",\"en\":\"04 / GOLD PTT\",\"ja\":\"04 / GOLD PTT\",\"zh\":\"04 / GOLD PTT\"},\"title\":{\"ko\":\"여드름 집중 케어\",\"en\":\"Focused Acne Care\",\"ja\":\"ニキビ集中ケア\",\"zh\":\"痘痘集中护理\"},\"description\":{\"ko\":\"반복되는 여드름, 이제는 집중 관리.\",\"en\":\"Focused care for recurring acne.\",\"ja\":\"繰り返すニキビに、集中ケア。\",\"zh\":\"针对反复痘痘，集中护理。\"},\"columns\":[],\"rows\":[{\"id\":\"gold-ptt-1\",\"name\":{\"ko\":\"골드 PTT + LDM 진정관리\",\"en\":\"Gold PTT + LDM soothing care\",\"ja\":\"ゴールドPTT + LDM鎮静ケア\",\"zh\":\"黄金PTT + LDM舒缓护理\"},\"description\":{\"ko\":\"3회\",\"en\":\"3 sessions\",\"ja\":\"3回\",\"zh\":\"3次\"},\"originalPrice\":\"90만원\",\"eventPrice\":\"49만원\",\"prices\":[]}]},{\"id\":\"hydra-care\",\"layout\":\"list\",\"menuLabel\":{\"ko\":\"수분 집중 케어\",\"en\":\"Hydration Care\",\"ja\":\"保湿集中ケア\",\"zh\":\"集中补水护理\"},\"kicker\":{\"ko\":\"05 / HYDRA CARE\",\"en\":\"05 / HYDRA CARE\",\"ja\":\"05 / HYDRA CARE\",\"zh\":\"05 / HYDRA CARE\"},\"title\":{\"ko\":\"수분 집중 케어\",\"en\":\"Hydration Care\",\"ja\":\"保湿集中ケア\",\"zh\":\"集中补水护理\"},\"description\":{\"ko\":\"깨끗한 피부결, 촉촉한 수분을 더하다.\",\"en\":\"Refined skin texture with added hydration.\",\"ja\":\"すっきりした肌のキメに、うるおいを。\",\"zh\":\"细腻肤质，补充水润。\"},\"columns\":[],\"rows\":[{\"id\":\"hydra-care-1\",\"name\":{\"ko\":\"아쿠아필 + LDM 수분관리\",\"en\":\"Aqua peel + LDM hydration care\",\"ja\":\"アクアピール + LDM保湿ケア\",\"zh\":\"Aqua清洁焕肤 + LDM补水护理\"},\"description\":{\"ko\":\"5회\",\"en\":\"5 sessions\",\"ja\":\"5回\",\"zh\":\"5次\"},\"originalPrice\":\"115만원\",\"eventPrice\":\"45만원\",\"prices\":[]}]},{\"id\":\"iv-therapy\",\"layout\":\"list\",\"menuLabel\":{\"ko\":\"수액 테라피\",\"en\":\"IV Therapy\",\"ja\":\"点滴ケア\",\"zh\":\"静脉输液护理\"},\"kicker\":{\"ko\":\"06 / IV THERAPY\",\"en\":\"06 / IV THERAPY\",\"ja\":\"06 / IV THERAPY\",\"zh\":\"06 / IV THERAPY\"},\"title\":{\"ko\":\"수액 테라피\",\"en\":\"IV Therapy\",\"ja\":\"点滴ケア\",\"zh\":\"静脉输液护理\"},\"description\":{\"ko\":\"새해, 지친 일상 속 나를 위한 작은 휴식.\",\"en\":\"A small pause for yourself in the new year.\",\"ja\":\"新年、忙しい毎日に自分のためのひと休み。\",\"zh\":\"新的一年，在忙碌日常中给自己片刻休息。\"},\"columns\":[],\"rows\":[{\"id\":\"iv-therapy-1\",\"name\":{\"ko\":\"백옥주사\",\"en\":\"Baekok injection\",\"ja\":\"白玉注射\",\"zh\":\"白玉注射\"},\"description\":{\"ko\":\"1회\",\"en\":\"1 session\",\"ja\":\"1回\",\"zh\":\"1次\"},\"originalPrice\":\"5만원\",\"eventPrice\":\"3만원\",\"prices\":[]}]},{\"id\":\"redness-care\",\"layout\":\"list\",\"menuLabel\":{\"ko\":\"홍조 집중 패키지\",\"en\":\"Redness Care Package\",\"ja\":\"赤ら顔集中ケア\",\"zh\":\"泛红集中护理套餐\"},\"kicker\":{\"ko\":\"07 / REDNESS CARE\",\"en\":\"07 / REDNESS CARE\",\"ja\":\"07 / REDNESS CARE\",\"zh\":\"07 / REDNESS CARE\"},\"title\":{\"ko\":\"홍조 집중 패키지\",\"en\":\"Redness Care Package\",\"ja\":\"赤ら顔集中ケア\",\"zh\":\"泛红集中护理套餐\"},\"description\":{\"ko\":\"붉고 예민한 피부를 위한 섬세한 솔루션.\",\"en\":\"Carefully tailored care for red, sensitive skin.\",\"ja\":\"赤みのある敏感な肌のための繊細なケア。\",\"zh\":\"为泛红敏感肌提供细致护理。\"},\"columns\":[],\"rows\":[{\"id\":\"redness-care-1\",\"name\":{\"ko\":\"브이빔 + GA필링 + LDM 수분관리\",\"en\":\"Vbeam + GA peel + LDM hydration care\",\"ja\":\"Vビーム + GAピーリング + LDM保湿ケア\",\"zh\":\"Vbeam + GA焕肤 + LDM补水护理\"},\"description\":{\"ko\":\"5회\",\"en\":\"5 sessions\",\"ja\":\"5回\",\"zh\":\"5次\"},\"originalPrice\":\"\",\"eventPrice\":\"80만원\",\"prices\":[]}]},{\"id\":\"pigment-care\",\"layout\":\"list\",\"menuLabel\":{\"ko\":\"색소 집중 패키지\",\"en\":\"Pigmentation Care Package\",\"ja\":\"色素集中ケア\",\"zh\":\"色素集中护理套餐\"},\"kicker\":{\"ko\":\"08 / PIGMENT CARE\",\"en\":\"08 / PIGMENT CARE\",\"ja\":\"08 / PIGMENT CARE\",\"zh\":\"08 / PIGMENT CARE\"},\"title\":{\"ko\":\"색소 집중 패키지\",\"en\":\"Pigmentation Care Package\",\"ja\":\"色素集中ケア\",\"zh\":\"色素集中护理套餐\"},\"description\":{\"ko\":\"칙칙함은 덜고, 맑고 균일한 피부톤을 위해.\",\"en\":\"Care for a clearer, more even-looking skin tone.\",\"ja\":\"くすみをケアし、明るく均一な肌色へ。\",\"zh\":\"护理暗沉，打造清透均匀肤色。\"},\"columns\":[],\"rows\":[{\"id\":\"pigment-care-1\",\"name\":{\"ko\":\"스타워커 및 클라리티 II + 미백필링 + LDM 수분관리\",\"en\":\"StarWalker and Clarity II + brightening peel + LDM hydration care\",\"ja\":\"スターウォーカーおよびクラリティII + 美白ピーリング + LDM保湿ケア\",\"zh\":\"StarWalker及Clarity II + 提亮焕肤 + LDM补水护理\"},\"description\":{\"ko\":\"5회\",\"en\":\"5 sessions\",\"ja\":\"5回\",\"zh\":\"5次\"},\"originalPrice\":\"\",\"eventPrice\":\"60만원\",\"prices\":[]}]}]}",
+    "translations": [
+      {
+        "locale": "en",
+        "title": "2027 New Year Special",
+        "desc": "The treatments you wanted. The prices you waited for.",
+        "body": ""
+      },
+      {
+        "locale": "ja",
+        "title": "2027 新年特別イベント",
+        "desc": "気になっていた施術を、待ち望んだ価格で。",
+        "body": ""
+      },
+      {
+        "locale": "zh",
+        "title": "2027 迎新年特别优惠",
+        "desc": "心仪的项目，期待的价格。",
+        "body": ""
+      }
+    ],
+    "startsAt": "2026-12-27T15:00:00.000Z",
+    "endsAt": "2027-01-31T14:59:59.999Z"
+  },
+  {
+    "slug": "managed-new-year-greeting-2027",
+    "tag": "NEW YEAR GREETING",
+    "title": "2027 선샤인 새해 인사",
+    "period": "2027 NEW YEAR",
+    "desc": "2027년, 희망찬 새해가 밝았습니다.",
+    "body": "지난 2026년, 선샤인의원을 믿고 찾아주시고 따뜻한 응원을 보내주신 모든 분께 진심으로 감사드립니다.\n\n2027년에도 처음의 마음을 잊지 않고, 한 분 한 분의 작은 고민에도 귀 기울이며 세심한 진료와 따뜻한 진심으로 함께하겠습니다.\n\n새해에는 소중한 사람들과 건강하게 함께하며, 걱정보다는 설렘이, 아쉬움보다는 기쁨이 가득한 한 해가 되시기를 기원합니다.\n\n2027년, 여러분의 모든 날이 따뜻한 햇살처럼 빛나기를 바랍니다. 새해 복 많이 받으세요.\n\n감사와 진심을 담아, 선샤인의원 대표원장 김병현 드림",
+    "bgColor": "#f6f3ed",
+    "photoUrl": null,
+    "bannerFocus": "center",
+    "templateData": null,
+    "published": false,
+    "sortIndex": -4,
+    "startsAt": "2026-12-27T15:00:00.000Z",
+    "endsAt": "2027-01-31T14:59:59.999Z",
+    "translations": [
+      {
+        "locale": "en",
+        "title": "New Year Greetings from Sunshine · 2027",
+        "desc": "A hopeful new year has begun.",
+        "body": "Thank you to everyone who visited Sunshine Clinic and supported us throughout 2026.\n\nIn 2027, we will continue to listen carefully to each person's concerns and offer attentive care with sincerity.\n\nMay the new year bring health and happy moments with your loved ones. We hope every day shines like warm sunshine.\n\nWith gratitude, Dr. Kim Byung-hyun, Director of Sunshine Clinic. Happy New Year."
+      },
+      {
+        "locale": "ja",
+        "title": "サンシャインより新年のご挨拶 · 2027",
+        "desc": "希望に満ちた新しい年が始まりました。",
+        "body": "2026年、サンシャイン医院を信頼してご来院くださり、温かい応援をお寄せくださった皆さまに心より感謝申し上げます。\n\n2027年も初心を忘れず、お一人おひとりのお悩みに耳を傾け、丁寧な診療と真心で寄り添ってまいります。\n\n大切な方々と健やかで喜びに満ちた一年を過ごされますように。皆さまの毎日が温かな日差しのように輝くことを願っております。\n\n感謝を込めて、サンシャイン医院 代表院長 キム・ビョンヒョン。新年おめでとうございます。"
+      },
+      {
+        "locale": "zh",
+        "title": "Sunshine 新年问候 · 2027",
+        "desc": "充满希望的新一年已经到来。",
+        "body": "衷心感谢所有在2026年信任并到访Sunshine诊所、给予我们温暖支持的朋友。\n\n2027年，我们将不忘初心，认真倾听每一位的细微困扰，以细致的诊疗和温暖的真心与您同行。\n\n愿您与珍爱的人健康相伴，度过充满期待和喜悦的一年。愿每一天都如温暖阳光般闪耀。\n\n怀着感恩与真心，Sunshine诊所代表院长金炳贤敬上。新年快乐。"
+      }
+    ]
   }
 ]

@@ -8,6 +8,8 @@ import { ListTable, MatrixTable } from "@/components/EventPriceTables";
 import { localizeEvent, tr } from "@/lib/event-popup-i18n";
 import { hideAllToday, isHiddenToday } from "@/lib/popup-prefs";
 import { EXAM_POSTER_QUALITY, EXAM_WINTER_POSTER } from "@/lib/winter-notices";
+import { JANUARY_EVENT_POSTER, JANUARY_MANAGED_SLUG } from "@/lib/january-event";
+import { JanuaryEventCover } from "@/components/JanuaryEventCover";
 
 const POPUP_ID = "sunshine-events-2026-v4";
 
@@ -130,7 +132,7 @@ export function EventTabsPopup({
         </nav>
 
         {/* ── 모바일: 지면 위로 솟은 매거진 인덱스 탭 (겹쳐 물리고 선택된 탭이 앞으로) ── */}
-        <nav aria-label={tr("이벤트 전환", locale)} className="flex items-end lg:hidden">
+        <nav aria-label={tr("이벤트 전환", locale)} className={events.length > 3 ? "grid grid-cols-4 items-end lg:hidden" : "flex items-end lg:hidden"}>
           {events.map((e, i) => {
             const on = i === eventIdx;
             return (
@@ -139,14 +141,14 @@ export function EventTabsPopup({
                 type="button"
                 onClick={() => selectEvent(i)}
                 aria-current={on ? "true" : undefined}
-                className={`relative rounded-t-[10px] px-[22px] pb-[7px] text-[8.5px] font-bold tracking-[0.16em] transition-all ${
+                className={`relative min-w-0 rounded-t-[10px] pb-[7px] font-bold tracking-[0.16em] transition-all ${events.length > 3 ? "px-1.5 text-[7.5px]" : "px-[22px] text-[8.5px]"} ${
                   on ? "pt-4 shadow-[-3px_-2px_8px_rgba(20,14,8,0.28)]" : "pt-2"
                 }`}
                 style={{
                   background: e.theme.tab,
                   color: e.theme.tabText,
                   // 왼쪽 탭이 오른쪽 탭 위로 겹치도록 순서대로 쌓고, 선택된 탭만 맨 앞으로
-                  marginLeft: i === 0 ? 0 : -20,
+                  marginLeft: events.length > 3 || i === 0 ? 0 : -20,
                   zIndex: on ? events.length + 1 : events.length - i,
                 }}
               >
@@ -167,7 +169,9 @@ export function EventTabsPopup({
             style={{ background: ev.posterBg ?? t.panel }}
           >
             {/* 천장 여백을 쓰는 커버는 모든 폭에서 상단 유지. 다른 커버의 기존 배치는 유지한다. */}
-            {ev.posterOverlay && (
+            {ev.posterOverlay && ev.id === JANUARY_MANAGED_SLUG && ev.poster === JANUARY_EVENT_POSTER ? (
+              <JanuaryEventCover overlay={ev.posterOverlay} period={ev.period} />
+            ) : ev.posterOverlay && (
               <div
                 data-event-poster-copy
                 data-event-poster-copy-placement={ev.posterOverlay.placement ?? "responsive"}
@@ -306,7 +310,7 @@ export function EventTabsPopup({
             <div
               className="grid shrink-0 border-t"
               style={{
-                gridTemplateColumns: `repeat(${ev.categories.length}, minmax(0,1fr))`,
+                gridTemplateColumns: `repeat(${ev.categories.length > 6 ? 4 : ev.categories.length}, minmax(0,1fr))`,
                 borderColor: t.line,
               }}
             >

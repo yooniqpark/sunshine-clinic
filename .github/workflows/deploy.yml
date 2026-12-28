@@ -69,7 +69,7 @@ jobs:
           npx tsx --test scripts/event-prices.test.mjs
           npx tsx --test scripts/clinic-chat.test.ts
           npx tsx --test scripts/blog-seo.test.ts scripts/journal-body-images.test.ts
-          npx tsx --test scripts/december-event.test.ts scripts/winter-notices.test.ts
+          npx tsx --test scripts/december-event.test.ts scripts/winter-notices.test.ts scripts/january-event.test.ts scripts/january-notice.test.ts scripts/new-year-greeting.test.ts
           npx tsx --test scripts/patient-reviews.test.ts
           npx tsx --test scripts/home-media.test.ts scripts/offscreen-motion.test.ts scripts/blog-performance.test.ts
           npx tsx --test scripts/clinic-social.test.ts

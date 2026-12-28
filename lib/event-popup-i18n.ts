@@ -773,6 +773,7 @@ export function localizeEvent(ev: PopupEvent, locale: string): PopupEvent {
     pillLabel: tr(ev.pillLabel, locale),
     // 커버 위 타이틀도 화면에서 그리므로 함께 번역한다 (영문 줄은 사전에 없으면 그대로 통과)
     posterOverlay: ev.posterOverlay && {
+      ...ev.posterOverlay,
       kicker: tr(ev.posterOverlay.kicker, locale),
       titleLines: ev.posterOverlay.titleLines.map((line) => tr(line, locale)),
       sub: tr(ev.posterOverlay.sub, locale),
