@@ -11,7 +11,6 @@ import { DecemberHoursDetail } from "@/components/DecemberHoursDetail";
 import { getDecemberEvent } from "@/lib/december-event";
 import { getJanuaryEvent, JANUARY_EVENT_SLUG } from "@/lib/january-event";
 import { JanuaryHoursDetail } from "@/components/JanuaryHoursDetail";
-import { JanuaryEventCover } from "@/components/JanuaryEventCover";
 import { EXAM_POSTER_QUALITY, getExamWinterCover } from "@/lib/winter-notices";
 import { useLocale } from "next-intl";
 import { eventPeriodStatus } from "@/lib/event-period";
@@ -214,9 +213,6 @@ export function EventsBoard({
                             quality={e.slug === "exam-2026" ? EXAM_POSTER_QUALITY : undefined}
                             className="h-auto w-full max-w-2xl"
                           />
-                          {e.slug === JANUARY_EVENT_SLUG && priceEvent?.posterOverlay && (
-                            <JanuaryEventCover overlay={priceEvent.posterOverlay} period={priceEvent.period} />
-                          )}
                           {e.slug === "exam-2026" && (
                             <div data-exam-board-copy className="pointer-events-none absolute inset-x-0 top-0 px-5 pt-5 text-[#23344b] md:px-9 md:pt-9">
                               <p className="text-[9px] font-bold tracking-[0.2em] text-[#23344b]/75 md:text-xs">{examCover.kicker}</p>

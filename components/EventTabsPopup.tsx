@@ -8,8 +8,6 @@ import { ListTable, MatrixTable } from "@/components/EventPriceTables";
 import { localizeEvent, tr } from "@/lib/event-popup-i18n";
 import { hideAllToday, isHiddenToday } from "@/lib/popup-prefs";
 import { EXAM_POSTER_QUALITY, EXAM_WINTER_POSTER } from "@/lib/winter-notices";
-import { JANUARY_EVENT_POSTER, JANUARY_MANAGED_SLUG } from "@/lib/january-event";
-import { JanuaryEventCover } from "@/components/JanuaryEventCover";
 
 const POPUP_ID = "sunshine-events-2026-v4";
 
@@ -169,9 +167,7 @@ export function EventTabsPopup({
             style={{ background: ev.posterBg ?? t.panel }}
           >
             {/* 천장 여백을 쓰는 커버는 모든 폭에서 상단 유지. 다른 커버의 기존 배치는 유지한다. */}
-            {ev.posterOverlay && ev.id === JANUARY_MANAGED_SLUG && ev.poster === JANUARY_EVENT_POSTER ? (
-              <JanuaryEventCover overlay={ev.posterOverlay} period={ev.period} />
-            ) : ev.posterOverlay && (
+            {ev.posterOverlay && (
               <div
                 data-event-poster-copy
                 data-event-poster-copy-placement={ev.posterOverlay.placement ?? "responsive"}

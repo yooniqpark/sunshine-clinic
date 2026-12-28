@@ -2,9 +2,9 @@ import type { PopupEvent, PopupTheme } from "./event-popup";
 
 export const JANUARY_EVENT_SLUG = "january-new-year-2027";
 export const JANUARY_MANAGED_SLUG = "managed-january-new-year-2027";
-export const JANUARY_EVENT_POSTER = "/events/new-year-sunrise-2027-v2.webp";
-// The owner supplied a 472×662 screenshot. Preserve its native frame; overlay text is HTML.
-export const JANUARY_EVENT_POSTER_SIZE = { width: 472, height: 662 } as const;
+export const JANUARY_EVENT_POSTER = "/events/january-new-year-2027-blue-v1.webp";
+// The owner-supplied campaign poster already includes its typography. Keep the full frame.
+export const JANUARY_EVENT_POSTER_SIZE = { width: 1792, height: 2284 } as const;
 // Publication may precede the offer period. The visible terms remain January 1–31.
 export const JANUARY_ANNOUNCE_AT = "2026-12-27T15:00:00.000Z";
 export const JANUARY_EXPIRES_AT = "2027-01-31T14:59:59.999Z";
@@ -15,10 +15,6 @@ const localeOf = (value: string): Locale => JANUARY_EVENT_LOCALES.includes(value
 
 const title = words("2027 새해맞이 특별 이벤트", "2027 New Year Special", "2027 新年特別イベント", "2027 迎新年特别优惠");
 const subtitle = words("원했던 시술, 기다렸던 가격.", "The treatments you wanted. The prices you waited for.", "気になっていた施術を、待ち望んだ価格で。", "心仪的项目，期待的价格。");
-const coverTitle = {
-  ko: ["새해맞이", "특별 이벤트"], en: ["New Year", "Special Offers"],
-  ja: ["新年", "特別イベント"], zh: ["迎新年", "特别优惠"],
-};
 const sections = [
   {
     slug: "lifting", kicker: "01 / LIFTING",
@@ -108,7 +104,7 @@ const sections = [
   },
 ];
 
-const accent = "#4b6b57", ink = "#382f26", background = "#f5e5bc", panel = "#fcf8ef";
+const accent = "#4b6b57", ink = "#382f26", background = "#4a9bc4", panel = "#fcf8ef";
 const theme: PopupTheme = {
   tab: accent, tabText: "#ffffff", panel, line: `${accent}33`, accent, ink,
   sub: `${ink}bb`, meta: `${ink}99`, pill: accent, pillText: "#ffffff",
@@ -123,10 +119,9 @@ export function getJanuaryEvent(localeInput: string): PopupEvent {
   return {
     id: JANUARY_MANAGED_SLUG, tabLabel: "JAN NEW YEAR", tabShort: "NEW YEAR",
     poster: JANUARY_EVENT_POSTER,
-    posterAlt: words("황금빛 해돋이와 바다를 담은 2027 새해 이벤트", "2027 New Year event with a golden sunrise over the sea", "黄金色の日の出と海を描いた2027新年イベント", "金色海上日出的2027新年活动")[locale],
-    posterFit: "cover", posterBg: background, ctaFill: `${panel}ee`, ctaBorder: `${accent}66`,
+    posterAlt: words("파란 종이와 찢어진 종이로 표현한 2027 선샤인 클리닉 새해 캠페인", "Sunshine Clinic 2027 New Year campaign with blue torn-paper artwork", "青い紙と破れた紙で表現したサンシャイン2027新年キャンペーン", "蓝色撕纸风格的Sunshine诊所2027新年活动海报")[locale],
+    posterFit: "contain", posterBg: background, ctaFill: `${panel}ee`, ctaBorder: `${accent}66`,
     ctaLabel: words("1월 혜택 · 가격 보기", "View January offers", "1月の特別価格を見る", "查看一月优惠")[locale],
-    posterOverlay: { placement: "top", tone: "ink", kicker: "SUNSHINE SKIN CLINIC", titleLines: coverTitle[locale], sub: subtitle[locale] },
     eyebrow: "SUNSHINE NEW YEAR · 2027", title: title[locale], subtitle: subtitle[locale],
     period: "2027.01.01 – 01.31",
     vatNote: words("부가세(VAT) 별도", "VAT not included", "VAT別途", "不含增值税")[locale],

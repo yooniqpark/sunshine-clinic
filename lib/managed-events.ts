@@ -84,15 +84,13 @@ export async function getManagedPopupEvents(localeInput: string): Promise<PopupE
       tabLabel: text(document.tabLabel, locale),
       tabShort: event.slug === JANUARY_MANAGED_SLUG ? getJanuaryEvent(locale).tabShort : text(document.tabLabel, locale),
       poster: event.photoUrl || event.bannerUrl || event.imageUrl || "/events/first-visit-2026.svg",
-      posterAlt: title,
+      posterAlt: event.slug === JANUARY_MANAGED_SLUG && event.photoUrl === JANUARY_EVENT_POSTER ? getJanuaryEvent(locale).posterAlt : title,
       posterFit: document.posterFit,
       posterBg: document.theme.background,
       ctaFill: `${document.theme.panel}ee`,
       ctaBorder: "transparent",
       ctaLabel: text(document.ctaLabel, locale),
-      posterOverlay: event.slug === JANUARY_MANAGED_SLUG && event.photoUrl === JANUARY_EVENT_POSTER
-        ? getJanuaryEvent(locale).posterOverlay
-        : event.slug === "managed-exam-special" || event.slug === "managed-december-winter-2026"
+      posterOverlay: event.slug === "managed-exam-special" || event.slug === "managed-december-winter-2026"
         ? {
           kicker: event.tag,
           titleLines: event.slug === "managed-december-winter-2026" ? ["WINTER", "SPECIAL"] : [title],

@@ -38,8 +38,8 @@ test("four locales share row identities, doses and prices without Korean prose f
     assert.equal(event.closingCopy, "");
     const localized = localizeEvent(event, locale);
     assert.equal(JSON.stringify(localized.categories), JSON.stringify(event.categories));
-    assert.equal(localized.posterOverlay?.placement, "top");
-    assert.equal(localized.posterOverlay?.tone, "ink");
+    assert.equal(localized.posterOverlay, undefined);
+    assert.equal(localized.posterFit, "contain");
     if (locale !== "ko") {
       const prose = [event.title, event.subtitle, event.posterAlt, event.ctaLabel, event.vatNote, event.posterOverlay,
         event.categories.map(section => [section.name, section.copy, section.rows.map(row => [row.name, row.desc])])];
@@ -101,7 +101,7 @@ test("schedule copies reach both the event board and the existing chatbot notice
   }
 });
 
-test("the approved yellow screenshot stays native-size and separate from the greeting", async () => {
+test("the approved blue poster preserves its complete native frame without duplicate text", async () => {
   assert.notEqual(JANUARY_EVENT_POSTER, NEW_YEAR_GREETING_POSTER);
   const bytes = readFileSync(new URL(`../public${JANUARY_EVENT_POSTER}`, import.meta.url));
   assert.equal(existsSync(new URL(`../public${NEW_YEAR_GREETING_POSTER}`, import.meta.url)), false);
@@ -111,22 +111,22 @@ test("the approved yellow screenshot stays native-size and separate from the gre
   assert.equal(metadata.height, JANUARY_EVENT_POSTER_SIZE.height);
   assert.equal(metadata.exif, undefined);
   assert.ok(bytes.length < 350_000);
+  assert.equal(getJanuaryEvent("ko").posterOverlay, undefined);
+  assert.equal(getJanuaryEvent("ko").posterFit, "contain");
   assert.doesNotMatch(read("components/EventTabsPopup.tsx"), /data-january-artwork-pending/);
   assert.doesNotMatch(read("app/[locale]/(site)/community/events/EventsBoard.tsx"), /data-january-artwork-pending/);
 });
 
 test("new artwork, compact eight-category controls and January schedule are wired without replacing history", () => {
-  const cover = read("components/JanuaryEventCover.tsx");
-  assert.match(cover, /top-\[12%\]/);
-  assert.match(cover, /sm:top-\[17%\]/);
-  assert.doesNotMatch(cover, /pt-10|sm:pt-12/);
   const popup = read("components/EventTabsPopup.tsx");
-  assert.match(popup, /<JanuaryEventCover overlay=\{ev.posterOverlay\} period=\{ev.period\}/);
+  assert.doesNotMatch(popup, /JanuaryEventCover/);
+  assert.match(popup, /ev\.posterFit === "contain"/);
   assert.match(popup, /ev\.categories\.length > 6 \? 4 : ev\.categories\.length/);
   assert.match(popup, /events\.length > 3 \? "grid grid-cols-4/);
   const managed = read("lib/managed-events.ts");
   assert.match(managed, /event\.slug === JANUARY_MANAGED_SLUG && event\.photoUrl === JANUARY_EVENT_POSTER/);
   const board = read("app/[locale]/(site)/community/events/EventsBoard.tsx");
+  assert.doesNotMatch(board, /JanuaryEventCover/);
   assert.match(board, /getJanuaryEvent\(locale\)/);
   assert.match(board, /<JanuaryHoursDetail\s*\/>/);
   assert.match(board, /<DecemberHoursDetail\s*\/>/);
