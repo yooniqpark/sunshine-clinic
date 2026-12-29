@@ -2,27 +2,28 @@
 
 import { useEffect, useRef } from "react";
 import { useLocale } from "next-intl";
+import styles from "./PhilosophyLines.module.css";
 
 /**
  * OUR PHILOSOPHY — 스크롤 스크럽 단어 리빌.
  * 스크롤 진행에 맞춰 단어가 앞에서부터 순서대로 흐릿함(블러·저채도) → 선명한 색으로
  * 살아난다. 강조 단어는 브랜드 컬러로 마무리.
  */
-type Token = { w: string; suffix?: string; accent?: boolean; br?: boolean };
+type Token = { w: string; suffix?: string; accent?: boolean; br?: boolean; keepWithNext?: boolean };
 
 const TOKENS_BY_LOCALE: Record<string, Token[]> = {
   ko: [
     { w: "과잉" },
     { w: "진료보다" },
-    { w: "필요한", accent: true },
+    { w: "필요한", accent: true, keepWithNext: true },
     { w: "진료", suffix: "를", accent: true, br: true },
     { w: "화려한" },
     { w: "광고보다" },
-    { w: "검증된", accent: true },
+    { w: "검증된", accent: true, keepWithNext: true },
     { w: "결과", suffix: "를", accent: true, br: true },
     { w: "일시적" },
     { w: "개선보다" },
-    { w: "건강한", accent: true },
+    { w: "건강한", accent: true, keepWithNext: true },
     { w: "변화", suffix: "를", accent: true },
   ],
   en: [
@@ -66,6 +67,18 @@ const TOKENS_BY_LOCALE: Record<string, Token[]> = {
     { w: "健康改变", accent: true },
   ],
 };
+
+function renderWord(token: Token, index: number) {
+  return (
+    <span
+      data-wi={index}
+      className={token.accent ? "philo-word text-brand-dark" : "philo-word text-ink"}
+    >
+      {token.w}
+      {token.suffix ? <span className="text-ink">{token.suffix}</span> : null}
+    </span>
+  );
+}
 
 export function PhilosophyLines() {
   const ref = useRef<HTMLHeadingElement>(null);
@@ -127,18 +140,20 @@ export function PhilosophyLines() {
       ref={ref}
       className="mt-8 font-title text-3xl font-normal leading-[1.35] tracking-tight lg:text-[3rem] lg:leading-[1.3]"
     >
-      {TOKENS.map((tk, i) => (
-        <span key={i}>
-          <span
-            data-wi={i}
-            className={tk.accent ? "philo-word text-brand-dark" : "philo-word text-ink"}
-          >
-            {tk.w}
-            {tk.suffix ? <span className="text-ink">{tk.suffix}</span> : null}
+      {TOKENS.map((tk, i) => {
+        if (TOKENS[i - 1]?.keepWithNext) return null;
+        const next = tk.keepWithNext ? TOKENS[i + 1] : undefined;
+        return (
+          <span key={i}>
+            {next ? (
+              <span className={styles.phrase}>
+                {renderWord(tk, i)}{" "}{renderWord(next, i + 1)}
+              </span>
+            ) : renderWord(tk, i)}
+            {(next ?? tk).br ? <br /> : " "}
           </span>
-          {tk.br ? <br /> : " "}
-        </span>
-      ))}
+        );
+      })}
     </h2>
   );
 }

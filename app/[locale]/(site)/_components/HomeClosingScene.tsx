@@ -25,13 +25,15 @@ export function HomeClosingScene({ children }: { children: ReactNode }) {
 
     const update = () => {
       frame = 0;
+      const sectionTop = root.getBoundingClientRect().top;
       const phase = homeClosingPhase({
-        sectionTop: root.getBoundingClientRect().top,
+        sectionTop,
         contactTop: contact.getBoundingClientRect().top,
         viewportHeight: window.innerHeight,
       });
       const shift = homeClosingRailShift({
         phase,
+        sectionTop,
         contactFrameTop: contactFrame.getBoundingClientRect().top,
         headerHeight: header?.getBoundingClientRect().height ?? 112,
         viewportWidth: window.innerWidth,

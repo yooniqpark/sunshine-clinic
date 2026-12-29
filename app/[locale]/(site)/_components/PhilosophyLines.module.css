@@ -1,0 +1,7 @@
+/* Keep the existing desktop flow; only the Korean emphasized pairs are grouped. */
+@media (max-width: 639px) {
+  .phrase {
+    display: inline-block;
+    white-space: nowrap;
+  }
+}

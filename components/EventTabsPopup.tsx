@@ -139,8 +139,8 @@ export function EventTabsPopup({
                 type="button"
                 onClick={() => selectEvent(i)}
                 aria-current={on ? "true" : undefined}
-                className={`relative min-w-0 rounded-t-[10px] pb-[7px] font-bold tracking-[0.16em] transition-all ${events.length > 3 ? "px-1.5 text-[7.5px]" : "px-[22px] text-[8.5px]"} ${
-                  on ? "pt-4 shadow-[-3px_-2px_8px_rgba(20,14,8,0.28)]" : "pt-2"
+                className={`relative min-w-0 whitespace-normal rounded-t-[10px] pb-2 text-balance text-[10.5px] font-bold leading-[1.25] tracking-[0.04em] transition-all ${events.length > 3 ? "px-1.5" : "px-[22px]"} ${
+                  on ? "min-h-[52px] pt-4 shadow-[-3px_-2px_8px_rgba(20,14,8,0.28)]" : "min-h-[44px] pt-2"
                 }`}
                 style={{
                   background: e.theme.tab,

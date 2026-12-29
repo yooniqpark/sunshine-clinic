@@ -5,6 +5,8 @@
   --closing-gutter: clamp(20px, 4.2vw, 72px);
   --closing-header-gap: 104px;
   display: grid;
+  /* The pinned rail belongs to this surface, never the preceding FAQ chapter. */
+  overflow: clip;
   grid-template-columns: minmax(0, 1fr) clamp(216px, 18vw, 280px);
   column-gap: 24px;
   padding: 48px 24px 0 var(--closing-gutter);

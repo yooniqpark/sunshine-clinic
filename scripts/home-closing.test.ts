@@ -41,6 +41,13 @@ test("the rail stays in normal flow before entry and on tablet, mobile or short 
   assert.equal(homeClosingRailShift({ ...input, viewportHeight: 639 }), 0);
 });
 
+test("the approaching rail starts inside its own scene instead of over the FAQ", () => {
+  const base = { phase: "care" as const, contactFrameTop: 1800, headerHeight: 112, viewportWidth: 1440, viewportHeight: 1000 };
+  assert.equal(base.contactFrameTop + homeClosingRailShift({ ...base, sectionTop: 372 }), 420);
+  assert.equal(base.contactFrameTop + homeClosingRailShift({ ...base, sectionTop: 160 }), 208);
+  assert.equal(base.contactFrameTop + homeClosingRailShift({ ...base, sectionTop: -100 }), 136);
+});
+
 test("the home popup flow keeps promotions and no longer mounts the sedation notice", () => {
   const source = readFileSync(new URL("../components/HomePopups.tsx", import.meta.url), "utf8");
   assert.match(source, /EventTabsPopup/);

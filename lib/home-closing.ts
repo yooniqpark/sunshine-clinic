@@ -23,20 +23,23 @@ export function homeClosingPhase({
   return contactTop <= viewportHeight * 0.55 ? "contact" : "care";
 }
 
-/** Pin the rail above its footer slot, then let both columns leave the viewport together. */
+/** Pin within this scene, then let both columns leave the viewport together. */
 export function homeClosingRailShift({
   phase,
+  sectionTop = 0,
   contactFrameTop,
   headerHeight,
   viewportWidth,
   viewportHeight,
 }: {
   phase: HomeClosingPhase;
+  sectionTop?: number;
   contactFrameTop: number;
   headerHeight: number;
   viewportWidth: number;
   viewportHeight: number;
 }) {
   if (phase === "paper" || viewportWidth <= 1100 || viewportHeight < 640) return 0;
-  return Math.min(0, headerHeight + 24 - contactFrameTop);
+  const railTop = Math.max(headerHeight + 24, sectionTop + 48);
+  return Math.min(0, railTop - contactFrameTop);
 }

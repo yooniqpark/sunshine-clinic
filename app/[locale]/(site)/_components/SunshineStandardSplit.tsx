@@ -88,11 +88,11 @@ export function SunshineStandardSplit() {
                   }}
                 />
                 {/* 층 라벨 (좌측) — 데스크탑은 영문+국문, 모바일은 국문만 */}
-                <div className="absolute left-6 top-2 flex flex-col text-[9px] font-medium tracking-[0.28em] text-cream/35 lg:left-10 lg:text-cream/30">
+                <div data-layer-label={l.label} className="absolute left-6 top-2 flex flex-col text-[10px] font-medium tracking-[0.16em] text-cream/55 lg:left-10 lg:text-cream/50">
                   <span className="hidden font-serif not-italic lg:inline">
                     {l.label}
                   </span>
-                  <span className="lg:text-cream/25">{l.sub}</span>
+                  <span className="lg:text-cream/45">{l.sub}</span>
                 </div>
               </div>
             ))}
@@ -138,8 +138,9 @@ export function SunshineStandardSplit() {
                   {/* 챕터 라벨 (좌측) — 데스크탑은 영문 + 활성 시 국문,
                       모바일은 국문만 상시 노출 */}
                   <div
-                    className={`mt-1.5 flex items-center gap-3 px-6 text-[9px] font-medium tracking-[0.28em] transition-all duration-700 lg:px-10 ${
-                      isActive ? "text-cream" : "text-cream/25"
+                    data-chapter-label={ch.key}
+                    className={`mt-1.5 flex items-center gap-3 px-6 text-[10px] font-medium tracking-[0.16em] transition-all duration-700 lg:px-10 ${
+                      isActive ? "text-cream" : "text-cream/50"
                     }`}
                   >
                     <span
@@ -291,7 +292,7 @@ export function SunshineStandardSplit() {
           </svg>
 
           {/* 하단 라벨 */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-6 z-10 flex items-center justify-between px-6 text-[10px] font-medium tracking-[0.32em] text-cream/60 lg:px-10">
+          <div data-standard-cue className="pointer-events-none absolute inset-x-0 bottom-14 z-10 flex items-center justify-between px-6 text-[10px] font-medium tracking-[0.24em] text-cream/70 lg:px-10">
             <span>TAP TO CONTINUE</span>
             <span className="font-serif tabular-nums text-cream">
               {String(active + 1).padStart(2, "0")} / 04
