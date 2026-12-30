@@ -1,19 +1,55 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { EventTabsPopup } from "@/components/EventTabsPopup";
 import type { PopupEvent } from "@/lib/event-popup";
 import { useLocale } from "next-intl";
 import { NoticeEventPopup } from "@/components/NoticeEventPopup";
 import { decemberNoticeCopy, isDecemberNoticeActive } from "@/lib/winter-notices";
 import { isJanuaryNoticeActive, januaryNoticeCopy } from "@/lib/january-notice";
+import { NewYearGreetingPopup } from "@/components/NewYearGreetingPopup";
+import { isNewYearGreetingActive, nextNewYearGreetingBoundary } from "@/lib/new-year-greeting";
 
-/** Offers first, followed by the newest announced monthly schedule. */
+type HomePopupStage = "pending" | "greeting" | "events" | "december" | "january" | "done";
+
+/** Scheduled greeting first, then the unchanged offers and monthly schedule. */
 export function HomePopups({ events }: { events?: PopupEvent[] }) {
   const locale = useLocale();
-  const [stage, setStage] = useState<"events" | "december" | "january" | "done">("events");
+  // Decide after hydration so an old server/browser snapshot cannot flash the wrong popup.
+  const [stage, setStage] = useState<HomePopupStage>("pending");
+  const closeGreeting = useCallback(() => setStage("events"), []);
 
-  if (stage === "done") return null;
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let wasActive: boolean | undefined;
+    function recheck() {
+      const now = new Date();
+      const active = isNewYearGreetingActive(now);
+      const becameActive = active && wasActive === false;
+      wasActive = active;
+      setStage(current => {
+        if (current === "pending" || becameActive) return active ? "greeting" : "events";
+        if (current === "greeting" && !active) return "events";
+        return current;
+      });
+      clearTimeout(timer);
+      const boundary = nextNewYearGreetingBoundary(now);
+      if (boundary !== null) {
+        timer = setTimeout(recheck, Math.min(boundary - now.getTime(), 2_147_483_647));
+      }
+    }
+    recheck();
+    window.addEventListener("focus", recheck);
+    document.addEventListener("visibilitychange", recheck);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("focus", recheck);
+      document.removeEventListener("visibilitychange", recheck);
+    };
+  }, []);
+
+  if (stage === "pending" || stage === "done") return null;
+  if (stage === "greeting") return <NewYearGreetingPopup onClose={closeGreeting} />;
   if (stage === "january") return <NoticeEventPopup
     popupId="january-hours-2027-v1" variant="january"
     ariaLabel={januaryNoticeCopy(locale).title} onClose={() => setStage("done")} />;

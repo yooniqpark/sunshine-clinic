@@ -1,7 +1,24 @@
-/** Retained only as an unpublished admin draft, not public popup or board content. */
+/** The scheduled home greeting is independent of the unpublished admin draft. */
 export const NEW_YEAR_GREETING_SLUG = "new-year-greeting-2027";
 export const NEW_YEAR_GREETING_MANAGED_SLUG = "managed-new-year-greeting-2027";
-export const NEW_YEAR_GREETING_POSTER = "/events/new-year-greeting-2027.webp";
+export const NEW_YEAR_GREETING_POPUP_ID = "new-year-greeting-2027-week-v1";
+export const NEW_YEAR_GREETING_POSTER = "/events/new-year-greeting-2027-v2.webp";
+export const NEW_YEAR_GREETING_POSTER_SIZE = { width: 861, height: 1152 } as const;
+export const NEW_YEAR_GREETING_STARTS_AT = "2027-01-01T00:00:00+09:00";
+export const NEW_YEAR_GREETING_ENDS_AT = "2027-01-08T00:00:00+09:00";
+
+/** January 1–7 inclusive in Korea, independent of the visitor's timezone. */
+export function isNewYearGreetingActive(date = new Date()) {
+  return date.getTime() >= Date.parse(NEW_YEAR_GREETING_STARTS_AT)
+    && date.getTime() < Date.parse(NEW_YEAR_GREETING_ENDS_AT);
+}
+
+/** Recheck at each boundary without a polling interval or build-time date. */
+export function nextNewYearGreetingBoundary(date = new Date()): number | null {
+  return [NEW_YEAR_GREETING_STARTS_AT, NEW_YEAR_GREETING_ENDS_AT]
+    .map(value => Date.parse(value)).find(value => value > date.getTime()) ?? null;
+}
+
 const copy = {
   ko: {
     title: "2027 선샤인 새해 인사",

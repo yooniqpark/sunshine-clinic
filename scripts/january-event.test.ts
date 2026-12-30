@@ -104,7 +104,7 @@ test("schedule copies reach both the event board and the existing chatbot notice
 test("the approved blue poster preserves its complete native frame without duplicate text", async () => {
   assert.notEqual(JANUARY_EVENT_POSTER, NEW_YEAR_GREETING_POSTER);
   const bytes = readFileSync(new URL(`../public${JANUARY_EVENT_POSTER}`, import.meta.url));
-  assert.equal(existsSync(new URL(`../public${NEW_YEAR_GREETING_POSTER}`, import.meta.url)), false);
+  assert.equal(existsSync(new URL(`../public${NEW_YEAR_GREETING_POSTER}`, import.meta.url)), true);
   const metadata = await sharp(bytes).metadata();
   assert.equal(metadata.format, "webp");
   assert.equal(metadata.width, JANUARY_EVENT_POSTER_SIZE.width);
