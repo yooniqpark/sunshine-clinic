@@ -69,10 +69,10 @@ jobs:
           npx tsx --test scripts/event-prices.test.mjs
           npx tsx --test scripts/clinic-chat.test.ts
           npx tsx --test scripts/blog-seo.test.ts scripts/journal-body-images.test.ts
-          npx tsx --test scripts/december-event.test.ts scripts/winter-notices.test.ts scripts/january-event.test.ts scripts/january-notice.test.ts scripts/new-year-greeting.test.ts scripts/january-poster.test.ts
+          npx tsx --test scripts/december-event.test.ts scripts/winter-notices.test.ts scripts/january-event.test.ts scripts/january-notice.test.ts scripts/new-year-greeting.test.ts scripts/january-poster.test.ts scripts/january-tab-theme.test.ts
           npx tsx --test scripts/patient-reviews.test.ts
           npx tsx --test scripts/home-media.test.ts scripts/offscreen-motion.test.ts scripts/blog-performance.test.ts
-          npx tsx --test scripts/clinic-social.test.ts
+          npx tsx --test scripts/clinic-social.test.ts scripts/floating-controls.test.ts
           npx tsx --test scripts/entry-performance.test.ts scripts/site-seo.test.tsx scripts/treatment-content.test.mjs scripts/public-information.test.ts scripts/journal-presentation.test.ts
 
       - name: Audit production dependencies

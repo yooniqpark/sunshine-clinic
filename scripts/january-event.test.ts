@@ -111,6 +111,7 @@ test("the approved blue poster preserves its complete native frame without dupli
   assert.equal(metadata.height, JANUARY_EVENT_POSTER_SIZE.height);
   assert.equal(metadata.exif, undefined);
   assert.ok(bytes.length < 350_000);
+  assert.ok(Math.abs(metadata.width! / metadata.height! - 410 / 660) < 0.001, "The supplied poster matches the desktop frame without cropping");
   assert.equal(getJanuaryEvent("ko").posterOverlay, undefined);
   assert.equal(getJanuaryEvent("ko").posterFit, "contain");
   assert.doesNotMatch(read("components/EventTabsPopup.tsx"), /data-january-artwork-pending/);
@@ -121,6 +122,8 @@ test("new artwork, compact eight-category controls and January schedule are wire
   const popup = read("components/EventTabsPopup.tsx");
   assert.doesNotMatch(popup, /JanuaryEventCover/);
   assert.match(popup, /ev\.posterFit === "contain"/);
+  assert.ok(popup.includes("lg:max-h-[calc(100svh-4rem)]"), "Short desktop windows retain the popup controls");
+  assert.ok(popup.includes("lg:h-full lg:cursor-default"), "The poster follows the available popup height");
   assert.match(popup, /ev\.categories\.length > 6 \? 4 : ev\.categories\.length/);
   assert.match(popup, /events\.length > 3 \? "grid grid-cols-4/);
   const managed = read("lib/managed-events.ts");

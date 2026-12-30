@@ -36,8 +36,8 @@ test("social shortcuts follow the orb state, hide accessibly during chat and sta
   assert.match(nav, /inert=\{!desktopOpen \|\| chatOpen\}/);
   assert.match(nav, /desktopOpen && !chatOpen/);
   assert.match(nav, /<ClinicSocialLinks placement="floating"/);
-  assert.match(widget, /bottom-\[calc\(164px\+env\(safe-area-inset-bottom\)\)\]/);
-  assert.match(widget, /lg:bottom-7 lg:right-6/);
+  assert.match(widget, /data-floating-control-rail className=\{`\$\{floatingStyles\.rail\}/);
+  assert.match(widget, /observeMobileContactHeight\(mobileContactRef\.current\)/);
   const actions = widget.slice(widget.indexOf("const actions = ["), widget.indexOf("function ActionChip"));
   assert.doesNotMatch(actions, /youtube|instagram|ClinicSocialLinks/i);
   const panel = widget.slice(widget.indexOf("{chatOpen && (() =>"));

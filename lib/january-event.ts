@@ -2,9 +2,9 @@ import type { PopupEvent, PopupTheme } from "./event-popup";
 
 export const JANUARY_EVENT_SLUG = "january-new-year-2027";
 export const JANUARY_MANAGED_SLUG = "managed-january-new-year-2027";
-export const JANUARY_EVENT_POSTER = "/events/january-new-year-2027-blue-v1.webp";
+export const JANUARY_EVENT_POSTER = "/events/january-new-year-2027-blue-v2.webp";
 // The owner-supplied campaign poster already includes its typography. Keep the full frame.
-export const JANUARY_EVENT_POSTER_SIZE = { width: 1792, height: 2284 } as const;
+export const JANUARY_EVENT_POSTER_SIZE = { width: 1590, height: 2560 } as const;
 // Publication may precede the offer period. The visible terms remain January 1–31.
 export const JANUARY_ANNOUNCE_AT = "2026-12-27T15:00:00.000Z";
 export const JANUARY_EXPIRES_AT = "2027-01-31T14:59:59.999Z";
@@ -106,11 +106,11 @@ const sections = [
 
 const accent = "#4b6b57", ink = "#382f26", background = "#4a9bc4", panel = "#fcf8ef";
 const theme: PopupTheme = {
-  tab: accent, tabText: "#ffffff", panel, line: `${accent}33`, accent, ink,
+  tab: "#f7efda", tabText: ink, panel, line: `${accent}33`, accent, ink,
   sub: `${ink}bb`, meta: `${ink}99`, pill: accent, pillText: "#ffffff",
   tableBg: "#fffdf8", tableLine: `${accent}24`, headBg: `${accent}14`, headText: ink,
   price: accent, unit: `${ink}99`, noteBg: `${accent}12`, noteText: `${ink}bb`,
-  catBg: "#ede8da", catText: `${ink}cc`, catOnBg: accent, catOnText: "#ffffff",
+  catBg: "#f7efda", catText: ink, catOnBg: accent, catOnText: "#ffffff",
   footBg: ink, footText: "#ffffffbb", footStrong: "#ffffff",
 };
 

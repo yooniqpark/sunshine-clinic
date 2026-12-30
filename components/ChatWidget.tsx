@@ -17,6 +17,8 @@ import { LocalizedDatePicker } from "./LocalizedDatePicker";
 import { OPEN_CLINIC_CHAT_EVENT } from "@/lib/clinic-chat-events";
 import { ChatOrb } from "./ChatOrb";
 import { ClinicSocialLinks } from "./ClinicSocialLinks";
+import { observeMobileContactHeight } from "./floating-control-layout";
+import floatingStyles from "./FloatingControls.module.css";
 
 /* ────────────────────────────────────────────────────────────
    Quick-action launcher and the shared AI conversation / booking panel.
@@ -42,6 +44,9 @@ export function ChatWidget() {
   const [chatOpen, setChatOpen] = useState(false);
   const [chatMinimized, setChatMinimized] = useState(false);
   const [bookingMenuOpen, setBookingMenuOpen] = useState(false);
+  const mobileContactRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => observeMobileContactHeight(mobileContactRef.current), []);
 
   // AI chat state (desktop)
   type Msg = { role: "bot" | "user"; text: string; booking?: boolean };
@@ -560,7 +565,7 @@ export function ChatWidget() {
   return (
     <>
       {/* ════════════ DESKTOP — orb + speed-dial (default) ════════════ */}
-      <div className="pointer-events-none fixed bottom-[calc(164px+env(safe-area-inset-bottom))] right-4 z-50 flex flex-col items-center gap-2 lg:bottom-7 lg:right-6">
+      <div data-floating-control-rail className={`${floatingStyles.rail} pointer-events-none fixed z-50 flex flex-col items-center gap-2`}>
         {/* SNS stays in the right launcher only, never in either chat toolbar. */}
         <nav
           data-social-speed-dial
@@ -627,7 +632,7 @@ export function ChatWidget() {
           onClick={closeChat}
         />
         <div
-          className="pointer-events-none fixed inset-x-0 bottom-0 z-[55] flex justify-center transition-transform duration-200 ease-out"
+          className={`${floatingStyles.chatDock} pointer-events-none fixed inset-x-0 bottom-0 z-[55] flex justify-center transition-transform duration-200 ease-out`}
           style={kbOffset ? { transform: `translateY(-${kbOffset}px)` } : undefined}
         >
           <div className="chat-in pointer-events-auto relative mb-3 w-[calc(100vw-1.5rem)] max-w-[560px] lg:mb-6 lg:w-auto">
@@ -989,8 +994,9 @@ export function ChatWidget() {
 
       {/* ════════════ MOBILE — bottom glass bar with 3 chips ════════════ */}
       <div
+        ref={mobileContactRef}
         data-mobile-contact-bar
-        className={`pointer-events-none fixed inset-x-0 bottom-0 z-40 lg:hidden ${
+        className={`${floatingStyles.mobileBar} pointer-events-none fixed inset-x-0 bottom-0 z-40 lg:hidden ${
           chatOpen ? "hidden" : ""
         }`}
       >
@@ -1069,7 +1075,7 @@ export function ChatWidget() {
             }}
           >
             <div className="px-3.5 pb-3 pt-3">
-              <div className="grid grid-cols-3 gap-1.5">
+              <div className={`${floatingStyles.mobileActions} grid grid-cols-3 gap-1.5`}>
                 {/* AI 채팅 — 기존 예약 버튼 자리 */}
                 <button
                   type="button"

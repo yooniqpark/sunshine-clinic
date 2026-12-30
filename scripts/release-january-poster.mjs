@@ -4,15 +4,15 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const slug = "managed-january-new-year-2027";
-const approvedPoster = "/events/january-new-year-2027-blue-v1.webp";
-const previousPoster = "/events/new-year-sunrise-2027-v2.webp";
+const approvedPoster = "/events/january-new-year-2027-blue-v2.webp";
+const previousPosters = ["/events/new-year-sunrise-2027-v2.webp", "/events/january-new-year-2027-blue-v1.webp"];
 
 /** Only replace the approved cover and framing, preserving every offer and admin setting. */
 export function buildJanuaryPosterPatch(current, source) {
   if (source?.slug !== slug || current?.slug !== slug || source.photoUrl !== approvedPoster) {
     throw new Error("Unexpected January artwork target.");
   }
-  if (![previousPoster, approvedPoster].includes(current.photoUrl)) {
+  if (![...previousPosters, approvedPoster].includes(current.photoUrl)) {
     throw new Error("January artwork was customized; review before replacing it.");
   }
   const document = JSON.parse(current.templateData);

@@ -1,0 +1,68 @@
+/* One viewport docking system for the side shortcuts and the return control. */
+.rail,
+.scrollTop {
+  --dock-right: max(16px, env(safe-area-inset-right, 0px));
+  --dock-gap: 8px;
+  --dock-control-size: 44px;
+  --dock-bar-height: var(--sunshine-mobile-contact-height, calc(96px + env(safe-area-inset-bottom, 0px)));
+  --dock-bar-gap: 16px;
+}
+
+.rail {
+  right: var(--dock-right);
+  bottom: calc(var(--dock-bar-height) + var(--dock-bar-gap) + var(--dock-control-size) + var(--dock-gap));
+  width: var(--dock-control-size);
+}
+
+.scrollTop {
+  right: var(--dock-right);
+  bottom: calc(var(--dock-bar-height) + var(--dock-bar-gap));
+  width: var(--dock-control-size);
+  height: var(--dock-control-size);
+}
+
+.mobileBar {
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.mobileActions > :is(a, button) {
+  position: relative;
+  touch-action: manipulation;
+}
+
+.mobileActions > :is(a, button)::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+  border-radius: inherit;
+}
+
+.chatDock {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (min-width: 1024px) {
+  .rail,
+  .scrollTop {
+    --dock-right: max(24px, env(safe-area-inset-right, 0px));
+    --dock-bottom: max(28px, env(safe-area-inset-bottom, 0px));
+    --dock-orb-size: 64px;
+  }
+
+  .rail {
+    right: var(--dock-right);
+    bottom: var(--dock-bottom);
+    width: var(--dock-orb-size);
+  }
+
+  .scrollTop {
+    right: calc(var(--dock-right) + var(--dock-orb-size) + var(--dock-gap));
+    bottom: calc(var(--dock-bottom) + 8px);
+    width: 48px;
+    height: 48px;
+  }
+}

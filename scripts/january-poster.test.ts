@@ -43,3 +43,14 @@ test("unknown administrator photos, wrong slugs and malformed templates fail wit
     assert.deepEqual(current, before);
   }
 });
+
+test("the previous blue artwork upgrades to the new poster without changing its stored offers", () => {
+  const source = getJanuaryEventSeed();
+  const current = { ...source, photoUrl: "/events/january-new-year-2027-blue-v1.webp" };
+  const before = structuredClone(current);
+  const patch = buildJanuaryPosterPatch(current, source);
+  assert.equal(patch.photoUrl, "/events/january-new-year-2027-blue-v2.webp");
+  assert.deepEqual(JSON.parse(patch.templateData).sections, JSON.parse(current.templateData).sections);
+  assert.deepEqual(current, before);
+  assert.deepEqual(buildJanuaryPosterPatch({ ...current, ...patch }, source), patch);
+});

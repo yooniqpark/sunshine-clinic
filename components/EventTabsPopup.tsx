@@ -95,7 +95,7 @@ export function EventTabsPopup({
         className="absolute inset-0 h-full w-full cursor-default"
       />
 
-      <div className="pointer-events-auto relative flex w-full max-w-[480px] flex-col sm:max-w-[520px] lg:h-[660px] lg:max-w-[1180px] lg:flex-row lg:overflow-hidden lg:rounded-[1.5rem] lg:shadow-2xl lg:shadow-black/40">
+      <div className="pointer-events-auto relative flex w-full max-w-[480px] flex-col sm:max-w-[520px] lg:h-[660px] lg:max-h-[calc(100svh-4rem)] lg:max-w-[1180px] lg:flex-row lg:overflow-hidden lg:rounded-[1.5rem] lg:shadow-2xl lg:shadow-black/40">
         {/* ── 데스크톱: 좌측 세로 탭 레일 ── */}
         <nav aria-label={tr("이벤트 전환", locale)} className="hidden w-[42px] shrink-0 flex-col lg:flex">
           {events.map((e, i) => {
@@ -195,7 +195,7 @@ export function EventTabsPopup({
               type="button"
               onClick={() => setShowPrice(true)}
               aria-label={`${ev.tabLabel} ${tr("가격표 보기", locale)}`}
-              className="relative block min-h-0 w-full flex-1 overflow-hidden lg:h-[660px] lg:cursor-default"
+              className="relative block min-h-0 w-full flex-1 overflow-hidden lg:h-full lg:cursor-default"
             >
               <Image
                 src={ev.poster}

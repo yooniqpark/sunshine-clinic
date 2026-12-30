@@ -19,6 +19,6 @@ const metadata = await sharp(output).metadata();
 assert.equal(metadata.exif, undefined, "Do not publish location or source EXIF");
 assert.ok(Math.abs(metadata.width / metadata.height - input.width / input.height) < 0.001, "Preserve the complete frame");
 assert.ok(output.length < 350_000, "Keep the event artwork below 350KB");
-await writeFile(new URL("../public/events/january-new-year-2027-blue-v1.webp", import.meta.url), output);
+await writeFile(new URL("../public/events/january-new-year-2027-blue-v2.webp", import.meta.url), output);
 console.log(JSON.stringify({ width: metadata.width, height: metadata.height, bytes: output.length,
   sourceBytes: original.length, reductionPercent: Math.round((1 - output.length / original.length) * 100) }));

@@ -78,6 +78,14 @@ export async function getManagedPopupEvents(localeInput: string): Promise<PopupE
       document.theme.panel,
       document.theme.text,
     );
+    // The campaign's paper-colored tab stays legible without changing saved price/category colors.
+    if (event.slug === JANUARY_MANAGED_SLUG) {
+      const januaryTheme = getJanuaryEvent(locale).theme;
+      popupTheme.tab = januaryTheme.tab;
+      popupTheme.tabText = januaryTheme.tabText;
+      popupTheme.catBg = januaryTheme.catBg;
+      popupTheme.catText = januaryTheme.catText;
+    }
 
     return {
       id: event.slug,
