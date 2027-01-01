@@ -846,6 +846,7 @@
         {
           "tag": "EVENT",
           "slug": "exam-2026",
+          "published": false,
           "date": "2026.09.30",
           "title": "선샤인 수능 Event",
           "excerpt": "수능생 및 수능생 가족 모두 포함 · 수험표 지참",

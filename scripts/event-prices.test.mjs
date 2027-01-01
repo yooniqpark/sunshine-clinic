@@ -37,11 +37,12 @@ test('every locale keeps its event cover beside the localized price sheet', () =
 test('the board uses the server date, labels archive periods, excludes drafts and connects accordion controls', () => {
   const messages=JSON.parse(readFileSync(new URL('../messages/ko.json',import.meta.url),'utf8'));
   const items=['november-2026','exam-2026','first-visit-2026'].map(slug=>messages.v2.events.items.find(item=>item.slug===slug));
-  const html=renderPrice('ko',createElement(EventsBoard,{items:[{...items[0],slug:'hidden-draft',title:'Hidden unpublished entry',published:false},...items],openTag:'EVENT',asOfDate:'2026-12-08'}));
+  const undated={...items[0],slug:'synthetic-undated-event',title:'Synthetic undated event'};
+  const html=renderPrice('ko',createElement(EventsBoard,{items:[{...items[0],slug:'hidden-draft',title:'Hidden unpublished entry',published:false},...items,undated],openTag:'EVENT',asOfDate:'2026-12-08'}));
   assert.match(html,/data-event-status="ended"/);assert.match(html,/혜택 적용은 종료되었습니다/);
   assert.match(html,/data-event-status="inquire"/);assert.match(html,/data-event-status="always"/);
-  assert.doesNotMatch(html,/hidden-draft|Hidden unpublished entry/);
-  for(const item of items){assert.ok(html.includes(`aria-controls="event-panel-${item.slug}"`));assert.ok(html.includes(`id="event-panel-${item.slug}"`));assert.ok(html.includes(`aria-labelledby="event-trigger-${item.slug}"`));}
+  assert.doesNotMatch(html,/hidden-draft|Hidden unpublished entry|exam-2026|선샤인 수능 Event/);
+  for(const item of [...items.filter(item=>item.published!==false),undated]){assert.ok(html.includes(`aria-controls="event-panel-${item.slug}"`));assert.ok(html.includes(`id="event-panel-${item.slug}"`));assert.ok(html.includes(`aria-labelledby="event-trigger-${item.slug}"`));}
 });
 
 test('mobile event popups start on the photo for every locale and reset it on tab changes', () => {
@@ -56,15 +57,17 @@ test('mobile event popups start on the photo for every locale and reset it on ta
   assert.doesNotMatch(source, /locale\s*[!=]==?\s*["']ko["']/);
 });
 
-test('only the restored exam cover requests the high-quality image variant', () => {
+test('the retired exam is absent while other public covers retain their standard image quality', () => {
   assert.match(readFileSync(new URL('../next.config.ts',import.meta.url),'utf8'), /qualities:\s*\[75,\s*95\]/);
   for (const locale of ['ko','en','ja','zh']) {
     const messages=JSON.parse(readFileSync(new URL(`../messages/${locale}.json`,import.meta.url),'utf8'));
     for (const slug of ['exam-2026','november-2026']) {
       const item=messages.v2.events.items.find(event=>event.slug===slug);
       const html=renderPrice(locale,createElement(EventsBoard,{items:[item],openTag:item.tag,asOfDate:'2026-12-08'}));
-      assert.ok(html.includes(slug==='exam-2026'?'q=95':'q=75'));
-      if (slug==='exam-2026') assert.ok(html.includes('exam-celebration-sharp-2026-v2.webp'));
+      if (slug==='exam-2026') {
+        assert.equal(item.published,false);
+        assert.doesNotMatch(html,/exam-celebration-sharp-2026-v2.webp|data-exam-board-copy|q=95/);
+      } else assert.ok(html.includes('q=75'));
     }
   }
 });

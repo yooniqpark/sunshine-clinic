@@ -846,6 +846,7 @@
         {
           "tag": "EVENT",
           "slug": "exam-2026",
+          "published": false,
           "date": "2026.09.30",
           "title": "Sunshine 考生优惠",
           "excerpt": "考生及家属均可参加 · 请携带准考证",

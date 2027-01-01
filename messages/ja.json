@@ -846,6 +846,7 @@
         {
           "tag": "EVENT",
           "slug": "exam-2026",
+          "published": false,
           "date": "2026.09.30",
           "title": "サンシャイン 受験生イベント",
           "excerpt": "受験生ご本人・ご家族対象 · 受験票をご持参ください",

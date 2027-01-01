@@ -68,7 +68,7 @@ const rows = POPUP_EVENTS.map((event, sortIndex) => {
     bannerFocus: "center",
     imageUrl: null,
     templateData: JSON.stringify(toTemplate(event)),
-    published: event.id !== "october-best",
+    published: !["october-best", "exam-special"].includes(event.id),
     startsAt: periods[event.id]?.startsAt ?? null,
     endsAt: periods[event.id]?.endsAt ?? null,
     sortIndex,

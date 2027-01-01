@@ -846,6 +846,7 @@
         {
           "tag": "EVENT",
           "slug": "exam-2026",
+          "published": false,
           "date": "2026.09.30",
           "title": "Sunshine Exam Event",
           "excerpt": "For exam students and their families · Bring your exam admission ticket",

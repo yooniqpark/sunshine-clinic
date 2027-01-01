@@ -15,8 +15,10 @@ import {
 const seed = JSON.parse(readFileSync(new URL("../prisma/current-events.json", import.meta.url), "utf8"))
   .find((row: { slug: string }) => row.slug === "managed-exam-special");
 
-test("Exam popup, board and admin seed match the new source and all four exclusions", () => {
+test("Archived exam content and all four exclusions remain intact without public publication", () => {
   const event = POPUP_EVENTS.find(item => item.id === "exam-special")!;
+  assert.equal(event.showInPopup, false);
+  assert.equal(seed.published, false);
   assert.equal(event.poster, EXAM_WINTER_POSTER);
   assert.equal(event.posterFit, "cover");
   assert.ok(event.posterOverlay);
@@ -34,6 +36,7 @@ test("Exam popup, board and admin seed match the new source and all four exclusi
     assert.equal(localized.posterOverlay?.tone, "ink");
     const messages = JSON.parse(readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"));
     const board = messages.v2.events.items.find((row: { slug: string }) => row.slug === "exam-2026");
+    assert.equal(board.published, false);
     assert.deepEqual(board.body, [source.subtitle, source.closingCopy]);
     assert.equal(board.images[0].src, EXAM_WINTER_POSTER);
     assert.equal(board.images[0].width, 1122);

@@ -70,6 +70,7 @@ jobs:
           npx tsx --test scripts/clinic-chat.test.ts
           npx tsx --test scripts/blog-seo.test.ts scripts/journal-body-images.test.ts
           npx tsx --test scripts/december-event.test.ts scripts/winter-notices.test.ts scripts/january-event.test.ts scripts/january-notice.test.ts scripts/new-year-greeting.test.ts scripts/january-poster.test.ts scripts/january-tab-theme.test.ts
+          node --import tsx --test scripts/retire-exam-event.test.mjs
           npx tsx --test scripts/patient-reviews.test.ts
           npx tsx --test scripts/home-media.test.ts scripts/offscreen-motion.test.ts scripts/blog-performance.test.ts
           npx tsx --test scripts/clinic-social.test.ts scripts/floating-controls.test.ts
@@ -103,6 +104,8 @@ jobs:
           node scripts/seed-current-events.mjs
           node scripts/release-january-poster.mjs --apply
           node scripts/release-january-poster.mjs --apply
+          node scripts/retire-exam-event.mjs --apply
+          node scripts/retire-exam-event.mjs --apply
         env:
           DATABASE_URL: file:./dev.db
 
@@ -174,6 +177,7 @@ jobs:
           cp scripts/release-exam-poster.mjs release/scripts/
           cp scripts/release-december-supplement.mjs release/scripts/
           cp scripts/release-january-poster.mjs release/scripts/
+          cp scripts/retire-exam-event.mjs release/scripts/
           cp scripts/collect-ai-access.py release/scripts/
           mkdir -p release/deployment
           cp deployment/sunshine-ai-access.service deployment/sunshine-ai-access.timer release/deployment/
@@ -278,6 +282,9 @@ jobs:
 
           # Update only the approved January cover; preserve administrator-edited offers.
           node scripts/release-january-poster.mjs --apply
+
+          # Retire only the exam offer; retain its content/translations and other events.
+          node scripts/retire-exam-event.mjs --apply
 
           # 4.7) 공개 페이지 콘텐츠 — 없는 행만 최초 생성
           #      관리자에서 수정한 기존 값은 migrate-content가 덮어쓰지 않는다.

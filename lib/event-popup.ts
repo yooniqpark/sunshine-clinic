@@ -617,6 +617,8 @@ export const POPUP_EVENTS: PopupEvent[] = [
     id: "exam-special",
     tabLabel: "EXAM SPECIAL",
     tabShort: "EXAM",
+    // Retired at the owner's request; retain the template and artwork for admin history.
+    showInPopup: false,
     ctaFill: "rgba(248,245,239,0.94)",
     ctaBorder: "transparent",
     ctaLabel: "수험생 할인 자세히 보기",
